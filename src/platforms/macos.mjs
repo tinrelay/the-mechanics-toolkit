@@ -4,7 +4,7 @@ import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { inspectAppBundle } from "../app-bundle.mjs";
-import {prepareComputerUsePermissions} from "./macos-computer-use.mjs";
+import {prepareComputerUsePermissions, prepareMainAppScreenCapture} from "./macos-computer-use.mjs";
 
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const toolkitIcon = path.resolve(directory, "../../assets/TheMechanicsToolkit.icns");
@@ -490,12 +490,22 @@ export function replaceApplicationWithVerifiedSource({
     fs.renameSync(staging, target);
     replacementInstalled = true;
     requireVerifiedSourceMatch(appInspector(target), verifiedSource, "installed application");
+    let screenCapturePermission = {state: "no-previous-app"};
+    if (targetDisplaced) {
+      try {
+        screenCapturePermission = prepareMainAppScreenCapture({previousApp: displaced, nextApp: target, processRunner});
+      } catch (error) {
+        // Optional permission readiness must not roll back a valid Desktop replacement.
+        screenCapturePermission = {state: "failed", error: String(error.message).slice(0, 1000)};
+      }
+    }
     if (targetDisplaced) fs.rmSync(displaced, {recursive: true, force: true});
     return {
       app: target,
       version: verifiedSource.version,
       build: verifiedSource.build,
-      archiveSha256: verifiedSource.archiveSha256
+      archiveSha256: verifiedSource.archiveSha256,
+      screenCapturePermission
     };
   } catch (error) {
     try {

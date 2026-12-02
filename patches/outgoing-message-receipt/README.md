@@ -26,6 +26,11 @@ was accepted into the private presentation cache.
 The receipt stays in the causal order of the turn: after the user message that requested the send,
 and before the assistant activity and response that followed it.
 
+On the current macOS target, the source turn captures completed successful sends even if their
+activity rows never mount. Rows recover a missing history turn ID from the matching native activity
+key. The turn registers saved cards before collapsible activity; expanding a command is not needed
+to create the receipt. Other platform targets retain their existing qualified integration.
+
 After the send tool reports success, a bounded private presentation cache records the call ID,
 source task and turn, destination, and message text. The assistant-turn renderer reattaches that
 receipt after reload or restart, and it remains visible when the surrounding activity group is

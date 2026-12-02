@@ -5,6 +5,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { inspectAppBundle } from "./app-bundle.mjs";
 import { asarHeaderSha256, patchEmbeddedAsarIntegrity } from "./asar-integrity.mjs";
+import {signingRequirement, validateMainAppSigningRequirement} from "./platforms/macos-computer-use.mjs";
 import {
   applyPatchFleet,
   equalRecords,
@@ -119,6 +120,9 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
       }
     }
     run("/usr/bin/codesign", ["--force", "--sign", signingIdentity, destination]);
+    if (selected.some(definition => definition.name === "macos-computer-use-service")) {
+      validateMainAppSigningRequirement(signingRequirement(destination));
+    }
 
     const finalInspection = inspectAppBundle(destination);
     if (finalInspection.signature.state !== "valid" || finalInspection.asarIntegrity.state !== "valid") {

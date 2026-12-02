@@ -1,10 +1,30 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.32` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.33` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.33
+
+The macOS target remains Desktop `26.1120.50957` / build `30866`. This repairs intermittent missing
+outgoing task-message cards. A successful send is captured by its source turn even when native
+activity is already collapsed. The activity row uses the matching native activity key when the
+optional history `turnId` is absent, and the saved receipt registers before collapsible activity.
+No receipt cache reset, chat-history change, message resend or authentication migration is needed.
+
+The external macOS replacement adapter also handles the main app's Screen Recording identity,
+separately from the Computer Use helper. It clears the main app's `ScreenCapture` grant only on
+an actual certificate-based signer transition. Same-signer updates and ordinary restarts preserve
+consent. Staging the optional Computer Use repair validates the main app's stable requirement too.
+Previously stale vendor-bound grants need a one-time operator-authorized migration; see
+[stable signing](docs/macos-local-signing.md). This is macOS privacy consent, not account auth.
+
+The same stock CLI, Computer Use signing identity and native browser launch remain selected.
+Complete candidate proof and live acceptance are recorded in the macOS qualification runbook.
+After supervised adoption, check an existing completed send in a collapsed chat, then a new send
+through completion, collapse and reopen. Transport success alone does not prove card visibility.
 
 ## 0.2.32
 

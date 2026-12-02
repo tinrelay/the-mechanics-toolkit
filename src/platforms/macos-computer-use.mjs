@@ -42,16 +42,41 @@ export function prepareComputerUsePermissions({app, codexHome, processRunner = s
   if (typeof codexHome !== "string" || !codexHome.trim()) throw new Error("Computer Use launch requires the configured Codex home");
   const previous = path.join(codexHome, "computer-use", helperName);
   return resetComputerUsePermissionsForSignerChange({
-    previousRequirement: fs.existsSync(previous) ? requirement(previous) : null,
-    nextRequirement: requirement(next),
+    previousRequirement: fs.existsSync(previous) ? signingRequirement(previous, processRunner) : null,
+    nextRequirement: signingRequirement(next, processRunner),
     processRunner
   });
+}
 
-  function requirement(bundle) {
-    const result = processRunner("/usr/bin/codesign", ["--display", "--requirements", "-", bundle], {encoding: "utf8"});
-    if (result.status !== 0 || result.error) throw new Error("Cannot inspect Computer Use helper signing requirement");
-    const matches = `${result.stdout ?? ""}\n${result.stderr ?? ""}`.match(/^designated => (.+)$/gm) ?? [];
-    if (matches.length !== 1) throw new Error("Missing unique Computer Use helper designated requirement");
-    return matches[0].slice("designated => ".length).trim();
+export function signingRequirement(bundle, processRunner = spawnSync) {
+  const result = processRunner("/usr/bin/codesign", ["--display", "--requirements", "-", bundle], {encoding: "utf8"});
+  if (result.status !== 0 || result.error) throw new Error("Cannot inspect application signing requirement");
+  const matches = `${result.stdout ?? ""}\n${result.stderr ?? ""}`.match(/^designated => (.+)$/gm) ?? [];
+  if (matches.length !== 1) throw new Error("Missing unique application designated requirement");
+  return matches[0].slice("designated => ".length).trim();
+}
+
+export function validateMainAppSigningRequirement(requirement) {
+  if (!requirement?.startsWith('identifier "com.openai.codex" and ')) {
+    throw new Error("Main application signing identifier changed");
   }
+  if (!/\bcertificate\b/.test(requirement) || /\bcdhash\b/.test(requirement)) {
+    throw new Error("Main application requires a stable certificate-based designated requirement");
+  }
+}
+
+// Called only after an actual verified replacement, while its displaced app still exists.
+// Plain restarts cannot repeat this migration, and no TCC database access is needed.
+export function prepareMainAppScreenCapture({previousApp, nextApp, processRunner = spawnSync}) {
+  const nextRequirement = signingRequirement(nextApp, processRunner);
+  // The default ad-hoc fleet does not promise privacy-grant continuity.
+  if (!/\bcertificate\b/.test(nextRequirement)) return {state: "not-selected"};
+  validateMainAppSigningRequirement(nextRequirement);
+  const previousRequirement = signingRequirement(previousApp, processRunner);
+  if (previousRequirement === nextRequirement) return {state: "preserved"};
+  const result = processRunner("/usr/bin/tccutil", ["reset", "ScreenCapture", "com.openai.codex"], {encoding: "utf8"});
+  if (result.status !== 0 || result.error) {
+    throw new Error(`Could not reset stale main-app ScreenCapture permission: ${result.error?.message ?? result.stderr ?? "tccutil failed"}`);
+  }
+  return {state: "reset"};
 }

@@ -38,6 +38,24 @@ still grant macOS access themselves; TMTK neither writes the TCC database nor fa
 If macOS refuses the targeted reset, TMTK records that Computer Use remains unready and still
 launches Desktop; an optional permission repair must not become a Desktop startup outage.
 
+Screen capture by terminal descendants may instead be attributed to the responsible **main app**,
+`com.openai.codex`. Helper consent does not authorize that separate identity. With the optional
+Computer Use repair selected, staging also validates that the main app has a stable certificate
+requirement. After a verified app replacement, the macOS adapter compares the displaced and new
+main-app requirements. A certificate-based identity transition resets only the main app's
+`ScreenCapture` grant; matching identities preserve it. Plain restarts do not run this migration.
+The adoption receipt records `screenCapturePermission`, including a failed reset; permission
+failure does not roll back a valid Desktop replacement. The default ad-hoc fleet has no
+privacy-grant continuity guarantee.
+
+An older installation may already have the same local signer on disk while its saved macOS grant
+still requires the vendor signer. The old/new app comparison cannot detect that stale database
+entry. Once a TCC validation log confirms this mismatch, an operator can authorize the one-time
+supported repair `tccutil reset ScreenCapture com.openai.codex`, then grant the current app access
+in macOS. Do not repeat this command on ordinary updates. A checked Settings entry alone is not
+proof that its stored signing requirement matches. Qualify preflight and actual capture through
+the affected execution chain, then repeat capture after a changed build with the same certificate.
+
 ## Trust boundary
 
 This does not make the patched application OpenAI-signed or restore OpenAI's Team ID. It establishes

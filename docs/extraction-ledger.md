@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1120.50957` / `30866` | 18 default; 19 with Computer Use | Signed complete fleet, post-repack probes and byte-identical reapplication passed; live acceptance pending. |
+| macOS ARM64 application | `26.1120.50957` / `30866` | 18 default; 19 with Computer Use | Signed proof, supervised adoption and same-signer capture passed; outgoing-card visual acceptance pending. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -27,9 +27,25 @@ select a generated-JavaScript profile.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.32 ports the current macOS fleet to exact `build30866` profiles. Native startup and the
+TMTK 0.2.33 maintains the current macOS fleet to exact `build30866` profiles. Native startup and the
 bundled CLI are byte-identical to the preceding authenticated target. Renderer assets and local
 transcript variables changed; exact profile bindings follow their current semantic owners.
+
+Outgoing task receipts are now captured from the source turn's canonical successful send items,
+independently of whether its activity children mount. The activity row derives its source turn
+from the matching native activity key when the optional history turn ID is absent. Saved cards
+register before collapsible activity. The regression probe covers cold collapsed history,
+acknowledged cache persistence, native turn binding and send failures/in-progress/foreign tools.
+Complete signed staging, reapplication, post-repack probes and repository checks passed for the
+correction. Only two renderer assets differ from the preceding accepted app. Supervised adoption
+passed; outgoing-card visual acceptance remains pending.
+
+The macOS replacement adapter separately migrates the main app's ScreenCapture grant on an actual
+certificate-based identity change. Same-signer replacement preserves it; the adoption receipt
+reports permission readiness independently of successful Desktop replacement. The optional
+Computer Use stage now validates the main app's stable certificate requirement as well as the
+helper's. Main-app capture passed after fresh consent and again after changed-build same-certificate
+adoption without another reset; see the macOS runbook.
 
 The protected permanent-delete guard, wait identity paint, original-output TinRelay classifier and
 send-before-return-before-reply registration remain. Native browser launch stays upstream-owned.

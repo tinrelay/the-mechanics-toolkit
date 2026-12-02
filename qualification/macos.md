@@ -15,6 +15,59 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.33 — source-turn ownership of outgoing receipts
+
+Target remains `26.1120.50957` / `30866`; use the same authenticated vendor ZIP documented below.
+This is a same-build receipt repair. Candidate ASAR:
+`db12a03ff45547b710acea5a1b924a349f5585f9e06466e09e59b3807054b6e7`. Complete signed 19-patch
+staging, actual initializer/export and render probes, native source-turn memo transition,
+byte-identical reapplication, post-repack probes, signature/seal and native preservation passed.
+`npm run check`, full `npm test` and hygiene passed; Linux production staging fixtures were
+platform-skipped on macOS. Only two renderer assets differ from the preceding accepted app. Stock CLI,
+helper repair and permission identity are unchanged; the read-only codesign preview reported
+preserved without a privacy reset.
+
+Live diagnosis found completed, successful sends already normalized by Codex into dynamic tool
+items. The history row's optional turn ID was absent, although its native activity key carried the
+actual source turn. No durable receipt was captured; collapsed activity hid the transient row.
+The source turn now captures canonical successful sends without mounting activity children, and
+registers the saved cards before activity. Matching activity keys supply the row's missing turn ID.
+
+The regression first failed against the installed package: cold, collapsed history produced no
+remember request. It now requires acknowledged persistence and a visible saved card, excludes
+failed/in-progress/foreign calls, and exercises actual native source-turn/registration bindings.
+After supervised adoption, check existing completed sends in an affected chat while activity is collapsed,
+then qualify a new send through collapse and reopen. Do not resend old messages to create receipts.
+The corrected candidate was adopted under supervision on December 2 and reached renderer
+readiness. Installed ASAR matches the candidate above. A native result message to the requesting
+chat succeeded after restart. Visual acceptance of restored historical cards and new sends through
+collapse/reopen remains pending.
+
+### Main-app Screen Recording identity
+
+The external replacement adapter now compares the displaced and installed main-app designated
+requirements after successful verification. A certificate-based transition resets only
+`ScreenCapture` for `com.openai.codex`; matching identities preserve consent. Failed replacement
+does not reset the grant, and a denied reset is reported without rolling back a valid app.
+Focused causal fixtures cover these transitions. The optional Computer Use stage rejects an
+unstable main-app requirement. The current installed app and signed candidate satisfy the same
+certificate-based requirement; no rebuild is needed for this external lifecycle change.
+
+`npm run check` and full `npm test` passed; production Linux staging fixtures were platform-skipped.
+On December 2, the operator approved the current main app and restarted it after a one-time
+supported ScreenCapture reset. Preflight returned true. Native window-video capture through the
+Desktop terminal chain exited zero and produced a valid H.264 stream: 1.005 seconds, 57 decoded
+frames. TCC attributed the request to responsible `com.openai.codex` and reported Allowed.
+The operator also approved the direct-capture picker-bypass prompt. The temporary test recording
+was deleted. Main-app capture is now live-qualified on the current installation.
+
+The subsequent supervised same-build renderer replacement preserved the main-app grant in its
+adoption receipt. Preflight stayed true; native window-video capture again exited zero, producing
+a valid H.264 stream of 1.008333 seconds and 32 decoded frames. TCC Allowed the restarted responsible
+main app. No second reset was performed, and the temporary recording was deleted. This qualifies
+the changed-build same-certificate transition on this installation; it does not promise continuity
+after changing the certificate or switching back to a vendor-signed application.
+
 ## TMTK 0.2.32 — Desktop 30866
 
 Candidate target: `26.1120.50957` / `30866`, with 18 default patches or 19 including the optional

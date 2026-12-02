@@ -33,6 +33,17 @@ export async function probeReceipts30866(root){
  const nativeActions=readRendererModule({file:o.conversation.file,id:'yQHm',parameters:['e','t','n']});
  assert.ok(conversation.includes('ev=n("yQHm")'),'receipt reuses the existing native actions import');
  assert.ok(nativeActions.includes('m:()=>nb')&&nativeActions.includes('copyText:T')&&nativeActions.includes('sentAtMs:U')&&nativeActions.includes('timestampHoverOnly:V'),'native action component retains the receipt props');
+ let turnResolver;walk(parse(conversation,{ecmaVersion:'latest',sourceType:'module'}),node=>{if(node.type==='FunctionDeclaration'&&node.id?.name==='MTKoutboundSourceTurnId')turnResolver=node});assert.ok(turnResolver);
+ const resolveTurn=Function('return ('+conversation.slice(turnResolver.start,turnResolver.end)+');')();
+ assert.equal(resolveTurn('source',undefined,'source'+String.fromCharCode(0)+'turn'),'turn','activity identity survives absent native turnId');
+ assert.equal(resolveTurn('source','native','other'+String.fromCharCode(0)+'turn'),'native');
+ assert.equal(resolveTurn('source',undefined,'source'+String.fromCharCode(0)),undefined);
+ let rowPublication;walk(parse(conversation,{ecmaVersion:'latest',sourceType:'module'}),node=>{if(node.type==='ConditionalExpression'&&conversation.slice(node.start,node.end).includes('B[465]!==MTKoutboundSourceTurnId'))rowPublication=node});assert.ok(rowPublication);
+ const renderRow=Function('B','tH','ei','tT','W','eM','e4','a','e1','MTKOutboundReceiptLifecycle','MTKoutboundSourceTurnId','let e;return ('+conversation.slice(rowPublication.start,rowPublication.end)+');');
+ const rowCache=[],nativeItem={callId:'same-item'},rowArgs=[rowCache,null,'source',false,nativeItem,undefined];
+ const firstRow=renderRow(...rowArgs,'source'+String.fromCharCode(0)+'first',jsx,{w:Receipt},()=>{},resolveTurn);
+ const secondRow=renderRow(...rowArgs,'source'+String.fromCharCode(0)+'second',jsx,{w:Receipt},()=>{},resolveTurn);
+ assert.equal(firstRow.props.sourceTurnId,'first');assert.equal(secondRow.props.sourceTurnId,'second','reused native item publishes a changed activity source turn');
  const initialized=Function('n','ev',conversation.slice(injectedStart,injectedEnd)+';return {Receipt:MTKoutboundReceipt,Actions:MTKReceiptActions};')(loadInitial,loadInitial('yQHm'));
  assert.equal(initialized.Receipt,Receipt);assert.equal(initialized.Actions,Actions);
  const api=Function('MTKReceiptBus','MTKOutboundReceiptReact','MTKReceiptJsx','MTKReceiptActions','MTKoutboundReceipt','globalThis','crypto',conversation.slice(start,end)+';return {remember:MTKoutboundRemember,list:MTKoutboundReceiptValues,state:MTKoutboundReceiptState,lifecycle:MTKOutboundReceiptLifecycle,view:MTKOutboundTurnReceipts};')({subscribe:(k,f)=>listeners.set(k,f),dispatchMessage:(type,payload)=>dispatches.push({type,payload})},react,jsx,Actions,Receipt,realm,{randomUUID});
@@ -42,6 +53,17 @@ export async function probeReceipts30866(root){
   const makeCache=()=>Function('require','process','Buffer','td',native.slice(begin,last.end)+';return {remember:MTKoutboundReceiptRemember,list:MTKoutboundReceiptList};')(createRequire(import.meta.url),process,Buffer,{app:{getPath:()=>scratch}});
   const cache=makeCache(),record={callId:'accepted-call',contract:'outgoing-message-receipt-v1',prompt:'Coordinator → Engineer — hello',recordedAtMs:100,sourceThreadId:'source',sourceTurnId:'turn',targetHostId:'local',targetThreadId:'ada'};
   const live=api.lifecycle({item:{completed:true,success:true},record});assert.equal(live.type,Receipt);assert.equal(live.props.Actions,Actions);for(const f of effects.splice(0))f();assert.equal(dispatches.length,1);assert.equal(api.remember(record),false);assert.equal(dispatches.length,1);assert.deepEqual(api.list(api.state('source')),[]);
+  const coldSend={type:'dynamic-tool-call',callId:'cold-send',namespace:'codex_app',tool:'send_message_to_thread',arguments:{threadId:'ada',hostId:'local',prompt:'hello from collapsed activity'},completed:true,success:true};
+  assert.equal(api.view({conversationId:'cold-source',turnId:'cold-turn',items:[coldSend,{...coldSend,callId:'failed-send',success:false},{...coldSend,callId:'pending-send',completed:false},{...coldSend,callId:'foreign-send',namespace:'other'}]}),null);
+  for(const effect of effects.splice(0))effect();
+  const coldWrite=dispatches.find(d=>d.type==='mtk-outbound-receipt-remember'&&d.payload.record.callId==='cold-send');
+  assert.ok(coldWrite,'a successful send is persisted from its source turn even when its activity row never mounts');
+  assert.equal(dispatches.filter(d=>d.type==='mtk-outbound-receipt-remember'&&d.payload.record.sourceThreadId==='cold-source').length,1,'only the completed successful local send is captured');
+  assert.equal(coldWrite.payload.record.sourceThreadId,'cold-source');assert.equal(coldWrite.payload.record.sourceTurnId,'cold-turn');
+  const coldSaved=cache.remember(coldWrite.payload.record);
+  listeners.get('mtk-outbound-receipt-remember-result')({requestId:coldWrite.payload.requestId,ok:true,record:coldSaved});
+  const coldView=api.view({conversationId:'cold-source',turnId:'cold-turn',items:[coldSend]});assert.equal(coldView.props.children.length,1);
+  assert.equal(coldView.props.children[0].props.item.arguments.prompt,coldSend.arguments.prompt);
   const saved=cache.remember(record);assert.deepEqual(saved,record);assert.deepEqual(makeCache().list('source'),[record],'receipt survives a new native helper realm');
   listeners.get('mtk-outbound-receipt-remember-result')({requestId:dispatches[0].payload.requestId,ok:true,record:saved});assert.equal(api.lifecycle({item:{},record}),null);const view=api.view({conversationId:'source',turnId:'turn'});assert.equal(view.props.children.length,1);assert.equal(view.props.children[0].props.item.recordedAtMs,100);
   assert.deepEqual(cache.remember({...record,prompt:'different'}),record,'same call identity returns its first durable record');assert.deepEqual(makeCache().list('source'),[record]);
@@ -69,6 +91,11 @@ export async function probeReceipts30866(root){
    title='ticket-inbox';button=collect(render({item})).find(x=>x.type==='button');assert.equal(button.props.children,'example-search/ticket-inbox','project comes from recipient summary');
   }
   const turn=readRendererModule(o.turn),dynamic=readRendererModule(o.dynamic);assert.ok(turn.includes('canOwnLatestTurnFollowContent:!1,isResponseContent:!1'));assert.ok(turn.includes('conversationId:ty,turnId:tw'));assert.ok(dynamic.includes('turnId:MTKsourceTurnId,ReceiptLifecycle:MTKReceiptLifecycle'));
+  const registrationTree=parse(turn,{ecmaVersion:'latest',sourceType:'module'}),registrations=[];
+  walk(registrationTree,node=>{if(node.type==='CallExpression'&&node.callee.name==='oi'&&['mtk-outbound-turn-receipts','agent-activity'].includes(node.arguments[0]?.value))registrations.push(node)});
+  registrations.sort((a,b)=>a.start-b.start);assert.equal(registrations[0].arguments[0].value,'mtk-outbound-turn-receipts','receipt owner precedes collapsible activity');
+  const registration=registrations[0],items=[coldSend],registered=Function('s','MTKOutboundTurnReceipts','ty','tw','tC','return ('+turn.slice(registration.arguments[1].start,registration.arguments[1].end)+');')(jsx,Receipt,'source','turn',{items});
+  assert.equal(registered.props.items,items,'actual turn registration supplies canonical send items independently of child rendering');
   console.log('outgoing receipts 30866 behavior and persistence probe passed');
  }finally{fs.rmSync(scratch,{recursive:true,force:true})}
 }

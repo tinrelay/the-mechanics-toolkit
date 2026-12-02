@@ -158,6 +158,13 @@ fresh macOS access themselves. Permission preparation failure is logged without 
 launch. A restart-ready marker does not prove Computer Use readiness; qualify an actual read after
 the permissions are granted.
 
+The main app is a separate permission owner for captures attributed to terminal descendants.
+During verified replacement, a changed certificate-based main-app requirement triggers a scoped
+`ScreenCapture` reset for `com.openai.codex`; same-identity replacements and plain restarts preserve
+consent. The adoption receipt's `screenCapturePermission` reports the result without making
+permission failure a Desktop startup blocker. See [stable signing](macos-local-signing.md) for
+the one-time repair of a grant already bound to an older signer and actual capture qualification.
+
 The rollback source is not inferred from filenames, neighboring applications, or version order.
 On macOS it is the exact canonical application inspected and copied before candidate adoption. On
 Linux `--candidate-source` must be the pristine vendor DEB or RPM identified by the candidate
