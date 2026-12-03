@@ -27,9 +27,9 @@ export function probeClassification30866(root,item,acceptance){
  assert.equal(registrations.length,3,'native activity, reply and outgoing-card registrations');registrations.sort((a,b)=>a.start-b.start);
  const program=registrations.map(n=>'oi('+turn.slice(n.arguments[0].start,n.arguments[0].end)+','+(n.arguments[0].value==='mtk-tinrelay-outgoing-turn-presentations'?turn.slice(n.arguments[1].start,n.arguments[1].end)+','+turn.slice(n.arguments[2].start,n.arguments[2].end):'null')+');').join('');
  const register=Function('oi','s','MTKtinrelayOutgoingTurnPresentations','ty','tw','sg','tC','rm','sW','n',program);
- for(const active of[true,false]){const rows=[];register((key,node,options)=>rows.push({key,node,options}),{jsx:(type,props)=>({type,props})},()=>{},'source-task','source-turn',active,{status:active?'inProgress':'completed'},{completed:!active,phase:'final_answer'},false,'final');
+ for(const active of[true,false]){const rows=[];register((key,node,options)=>rows.push({key,node,options}),{jsx:(type,props)=>({type,props})},()=>{},'source-task','source-turn',active,{items:[item],status:active?'inProgress':'completed'},{completed:!active,phase:'final_answer'},false,'final');
   assert.deepEqual(rows.map(r=>r.key),['mtk-tinrelay-outgoing-turn-presentations','agent-activity','assistant-item'],'collapsing activity keeps sends before incoming activity and the assistant reply');
-  assert.equal(rows[0].node.props.turnFinished,!active);assert.deepEqual(rows[0].options,{canOwnLatestTurnFollowContent:false,isResponseContent:false});
+  assert.equal(rows[0].node.props.turnFinished,!active);assert.deepEqual(rows[0].node.props.items,[item],'actual turn registration supplies canonical commands without mounting activity');assert.deepEqual(rows[0].options,{canOwnLatestTurnFollowContent:false,isResponseContent:false});
  }
 }
 function walk(n,f){if(!n||typeof n!=='object')return;if(typeof n.type==='string')f(n);for(const x of Object.values(n)){if(Array.isArray(x)){for(const y of x)walk(y,f);}else if(x&&typeof x==='object')walk(x,f)}}

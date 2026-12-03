@@ -21,15 +21,16 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.33` supports macOS Desktop `26.1120.50957` / build `30866`. It repairs outgoing
-task receipts missing after collapse and preserves main-app Screen Recording consent across
+TMTK `0.2.34` supports macOS Desktop `26.1120.50957` / build `30866`. Source turns now capture
+accepted TinRelay sends even when command activity never mounts. It retains the outgoing
+task-receipt repair and preserves main-app Screen Recording consent across
 same-signer updates. Protected menus, wait colors and TinRelay order remain. The stock CLI,
 Computer Use repair and native browser launch retain their existing contracts. Static candidate
 qualification and live acceptance remain separate.
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1120.50957`, build `30866` | Signed proof, supervised adoption and same-signer capture passed; outgoing-card visual acceptance pending. |
+| macOS ARM64 application | `26.1120.50957`, build `30866` | TinRelay source-turn correction: signed proof and full checks passed; restart pending. |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |
@@ -59,7 +60,7 @@ consent; ordinary same-identity updates preserve those grants.
 Main-app Screen Recording consent is separate from helper consent. Verified replacement handles
 main-app signer transitions; [stable signing](docs/macos-local-signing.md) explains stale-grant
 repair and capture qualification.
-The default macOS example selects 18 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0233).
+The default macOS example selects 18 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0234).
 
 ## Ordinary use
 

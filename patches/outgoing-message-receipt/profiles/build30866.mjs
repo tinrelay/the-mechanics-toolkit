@@ -39,4 +39,4 @@ export function runBuild30866({root,command,buildHelper,conversationHelpers,main
 function count(s,v){return s.split(v).length-1}function one(s,v){if(count(s,v)!==1)throw Error('Upstream changed: outgoing module contract '+v)}
 
 // Exact later TinRelay edits extend the same memo caches and timeline props.
-function receiptCanonical(source){return source.replace('B=(0,i.c)(467),','B=(0,i.c)(466),').replace('oi("mtk-tinrelay-outgoing-turn-presentations",(0,s.jsx)(MTKtinrelayOutgoingTurnPresentations,{conversationId:ty,turnId:tw,turnFinished:!sg&&(tC.status==="cancelled"||rm?.completed===!0&&rm?.phase==="final_answer")}),{canOwnLatestTurnFollowContent:!1,isResponseContent:!1});','');}
+function receiptCanonical(source){return source.replace('B=(0,i.c)(467),','B=(0,i.c)(466),').replace('oi("mtk-tinrelay-outgoing-turn-presentations",(0,s.jsx)(MTKtinrelayOutgoingTurnPresentations,{conversationId:ty,turnId:tw,turnFinished:!sg&&(tC.status==="cancelled"||rm?.completed===!0&&rm?.phase==="final_answer"),items:tC.items}),{canOwnLatestTurnFollowContent:!1,isResponseContent:!1});','');}

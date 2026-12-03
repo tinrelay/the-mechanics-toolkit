@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1120.50957` / `30866` | 18 default; 19 with Computer Use | Signed proof, supervised adoption and same-signer capture passed; outgoing-card visual acceptance pending. |
+| macOS ARM64 application | `26.1120.50957` / `30866` | 18 default; 19 with Computer Use | TinRelay source-turn correction: signed proof and full checks passed; restart pending. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -27,9 +27,14 @@ select a generated-JavaScript profile.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.33 maintains the current macOS fleet to exact `build30866` profiles. Native startup and the
+TMTK 0.2.34 maintains the current macOS fleet to exact `build30866` profiles. Native startup and the
 bundled CLI are byte-identical to the preceding authenticated target. Renderer assets and local
 transcript variables changed; exact profile bindings follow their current semantic owners.
+
+TinRelay now resolves canonical accepted exec items at the source turn, independently of activity
+row mounting. Matching observer evidence and acknowledged source-turn anchors remain required;
+acceptance parsing, transport and persistent-cache formats are unchanged. Cold collapsed history
+is the regression gate. Signed qualification and adoption status are in the macOS runbook.
 
 Outgoing task receipts are now captured from the source turn's canonical successful send items,
 independently of whether its activity children mount. The activity row derives its source turn

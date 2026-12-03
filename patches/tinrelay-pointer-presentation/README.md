@@ -20,6 +20,12 @@ visibly hitches between cycles.
 Incoming cards and their sender labels are right-aligned with Codex's constrained bubble width.
 Outgoing cards remain left-aligned.
 
+On the current macOS target, the source turn resolves accepted command results even if collapsed
+activity never mounts their rows. Code-mode command wrappers need no special stdout parsing:
+Codex already projects their nested command executions. The same strict acceptance check and
+matching observer event are required. This restores cached historical sends without replaying them;
+other platform profiles retain their existing integration.
+
 ![A two-way Tinrelay exchange rendered inline in a color-mapped Codex room, with distinct incoming and outgoing radio-wake cards](tinrelay-exchange-browser-render.webp)
 
 *Outside correspondence belongs in the conversation without pretending it came from inside the room.*

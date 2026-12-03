@@ -168,6 +168,28 @@ const normalizedUnlabeledEvent = {...unlabeledEvent, author_label: null};
 const item = execItem(acceptance);
 assert.deepEqual(rendererApi.acceptance(item), acceptance);
 assert.equal(rendererApi.matches(event, acceptance), true);
+if (current) {
+  const coldAcceptance = {...acceptance,transmission_id:"90909090-9090-4090-8090-909090909090"};
+  const coldEvent = {...event,transmission_id:coldAcceptance.transmission_id};
+  const coldProps = {conversationId:"cold-source",turnId:"cold-turn",turnFinished:true,
+    items:[execItem(coldAcceptance),execItem(acceptance,{exitCode:1}),
+      {type:"exec",output:null},{...execItem(acceptance),type:"dynamic-tool-call"}]};
+  dispatches.length = 0;
+  renderWithHooks("cold-collapsed-turn",rendererApi.turn,coldProps);
+  const lookup = dispatches.find(e => e.type === "mtk-tinrelay-outgoing-lookup");
+  assert.ok(lookup,"cold collapsed history resolves a TinRelay send without mounting its command row");
+  assert.equal(lookup.value.sourceThreadId,"cold-source");
+  assert.equal(lookup.value.sourceTurnId,"cold-turn");
+  assert.equal(lookup.value.transmissionId,coldAcceptance.transmission_id);
+  liveAnchorListeners[0]({type:"mtk-tinrelay-outgoing-result",requestId:lookup.value.requestId,ok:true,
+    event:coldEvent,anchor:{contract:"tinrelay-outgoing-anchor-v1",sourceThreadId:"cold-source",
+      sourceTurnId:"cold-turn",transmissionId:coldAcceptance.transmission_id,recordedAtMs:Date.now(),event:coldEvent}});
+  const saved = renderWithHooks("cold-collapsed-turn",rendererApi.turn,coldProps);
+  assert.equal(saved.props.children[0].props.event,coldEvent);
+  assert.equal(dispatches.filter(e => e.type === "mtk-tinrelay-outgoing-lookup").length,1,
+    "rerendering the same source turn does not repeat observer lookups");
+  dispatches.length = 0;
+}
 
 function Stock() {}
 const componentProps = {Component: Stock, item, hostId: "local", isTurnInProgress: false,

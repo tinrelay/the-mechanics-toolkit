@@ -15,6 +15,31 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.34 — source-turn ownership of TinRelay capture
+
+Target remains `26.1120.50957` / build `30866`. The installed app is still the accepted 0.2.33
+candidate below. Two reported TinRelay sends had valid observer events but no source-turn anchors.
+Their nested code-mode commands are exposed by native history as ordinary command executions
+with bare accepted JSON; broadening stdout parsing would not repair the missing lifecycle.
+
+The new regression fails against installed 0.2.33: cold collapsed history performs no observer
+lookup when command children never mount. The repair passes canonical command items to the
+TinRelay turn presentation and requests existing observer evidence once per accepted send.
+Failed/pending commands and other item kinds do not trigger lookup. The existing observer join
+and acknowledged anchor channel populate the saved card; no new storage or transport is added.
+
+Complete signed 19-patch staging passed: composed and post-repack probes, byte-identical second
+application, changed-module syntax, signature/seal and native-payload preservation. Candidate ASAR:
+`5df4800fd8e9d30368f7efe09b8b774ec232227f39d40cc085e8511b0ed48484`. Only the two conversation/turn
+renderer assets differ from the installed 0.2.33 app; no files were added or removed. The read-only
+main-app permission preview reported preserved. `npm run check`, full `npm test` and repository
+hygiene passed; production Linux staging fixtures were platform-skipped on macOS.
+
+No adoption or live correction acceptance is claimed. After supervised adoption, check an existing
+cached send while activity is collapsed, then completion and reopen, without resending the old
+message. One authenticated vendor ZIP and the current signed candidate remain; temporary pristine,
+probe and superseded candidate trees were removed.
+
 ## TMTK 0.2.33 — source-turn ownership of outgoing receipts
 
 Target remains `26.1120.50957` / `30866`; use the same authenticated vendor ZIP documented below.

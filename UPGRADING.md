@@ -1,10 +1,24 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.33` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.34` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.34
+
+The macOS target remains Desktop `26.1120.50957` / build `30866`. TinRelay sends now resolve their
+existing observer evidence from the source turn's canonical command items, even if collapsed
+activity never mounts the command row. This includes nested code-mode commands that Codex already
+projects as ordinary command executions; the strict acceptance parser is unchanged. Matching
+observer evidence still owns the displayed body and route. Missing evidence leaves the ordinary
+command result available. No message resend, cache reset, transport change or new storage is needed.
+
+Stage the complete fleet, then use supervised adoption when convenient. Check an existing accepted
+TinRelay send while its activity is collapsed, then completion and reopen. Candidate proof and
+live acceptance remain separate; see the macOS qualification runbook. Main-app signing identity,
+permission migration and the stock CLI retain the 0.2.33 contract.
 
 ## 0.2.33
 
