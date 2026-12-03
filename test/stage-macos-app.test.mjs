@@ -172,6 +172,23 @@ try {
   assert.notEqual(failed.status, 0);
   assert.equal(fs.existsSync(failedDestination), false, "a failed new staging destination is removed");
 
+  const splitSource = path.join(scratch,"Split Source.app");
+  const splitDestination = path.join(scratch,"Split Staged.app");
+  makeSourceApp(splitSource,terminalFixture(),{splitRenderer:true});
+  const splitBefore = inspectAppBundle(splitSource);
+  const splitResult = runToolkit(["stage-macos",splitSource,splitDestination,"--config",config]);
+  const splitAfter = inspectAppBundle(splitDestination);
+  assert.equal(splitResult.asarIntegrityValid,true);
+  assert.equal(splitAfter.rendererArchive.asarIntegrity.state,"valid");
+  assert.notEqual(splitAfter.rendererArchive.sha256,splitBefore.rendererArchive.sha256,
+    "renderer changes are packed into the separate renderer archive");
+  assert.equal(inspectAppBundle(splitSource).rendererArchive.sha256,splitBefore.rendererArchive.sha256,
+    "the vendor renderer archive stays untouched");
+  assert.ok(!run(asar,["list",splitAfter.archive.path]).stdout.includes("/webview"),
+    "the native archive does not absorb the renderer payload");
+  assert.ok(!run(asar,["list",splitAfter.rendererArchive.path]).stdout.includes("/.vite"),
+    "the renderer archive does not absorb native startup code");
+
   process.stdout.write("staged application static-proof probe passed\n");
 } finally {
   fs.rmSync(scratch, {recursive: true, force: true});
@@ -187,7 +204,7 @@ function runToolkitRaw(args) {
   return spawnSync(process.execPath, [toolkit, ...args], {encoding: "utf8"});
 }
 
-function makeSourceApp(app, rendererSource) {
+function makeSourceApp(app, rendererSource, {splitRenderer = false} = {}) {
   const contents = path.join(app, "Contents");
   const resources = path.join(contents, "Resources");
   const sourceTree = path.join(scratch, `source-tree-${path.basename(app)}`);
@@ -223,6 +240,15 @@ function makeSourceApp(app, rendererSource) {
   const executable = path.join(contents, "MacOS/ChatGPT");
   fs.writeFileSync(executable, "#!/bin/sh\nexit 0\n", {mode: 0o755});
   const archive = path.join(resources, "app.asar");
+  let rendererHash = null;
+  if (splitRenderer) {
+    const rendererTree = path.join(scratch,`renderer-tree-${path.basename(app)}`);
+    fs.mkdirSync(rendererTree);
+    fs.renameSync(path.join(sourceTree,"webview"),path.join(rendererTree,"webview"));
+    const rendererArchive = path.join(resources,"webview.asar");
+    run(asar,["pack",rendererTree,rendererArchive]);
+    rendererHash = asarHeaderSha256(rendererArchive);
+  }
   run(asar, [
     "pack",
     sourceTree,
@@ -235,11 +261,11 @@ function makeSourceApp(app, rendererSource) {
   const externalOrphanFixture = path.join(`${archive}.unpacked`, "node_modules/node-pty/build/Release/fixture.node.dSYM/Contents/Info.plist");
   fs.mkdirSync(path.dirname(externalOrphanFixture), {recursive: true});
   fs.writeFileSync(externalOrphanFixture, "external debug metadata\n");
-  writeInfo(path.join(contents, "Info.plist"), asarHeaderSha256(archive));
+  writeInfo(path.join(contents, "Info.plist"), asarHeaderSha256(archive),rendererHash);
   run("/usr/bin/codesign", ["--force", "--deep", "--sign", "-", app]);
 }
 
-function writeInfo(file, hash) {
+function writeInfo(file, hash, rendererHash = null) {
   fs.writeFileSync(file, `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -255,6 +281,7 @@ function writeInfo(file, hash) {
       <key>algorithm</key><string>SHA256</string>
       <key>hash</key><string>${hash}</string>
     </dict>
+    ${rendererHash == null ? "" : `<key>Resources/webview.asar</key><dict><key>algorithm</key><string>SHA256</string><key>hash</key><string>${rendererHash}</string></dict>`}
   </dict>
 </dict></plist>
 `);

@@ -146,6 +146,12 @@ export function verifiedApplicationSource(applicationArgument, targetApp, {
     build: inspection.build,
     archiveSha256: inspection.archive?.sha256
   };
+  if (inspection.rendererArchive != null) {
+    if (!/^[0-9a-f]{64}$/.test(inspection.rendererArchive.sha256 ?? "")) {
+      throw new Error(`application renderer inspection is incomplete: ${app}`);
+    }
+    verified.rendererArchiveSha256 = inspection.rendererArchive.sha256;
+  }
   if (typeof inspection.artifact?.sha256 === "string") {
     verified.artifactSha256 = inspection.artifact.sha256;
   }

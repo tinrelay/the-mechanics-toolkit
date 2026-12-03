@@ -4,15 +4,15 @@ import fs from "node:fs";
 import {mainProcessAsset} from "../src/main-process-asset.mjs";
 import path from "node:path";
 
-import {matchesBuild30866} from "../patches/runtime-json-reload/profiles/build30866.mjs";
-import {tinrelayOwners30866} from "../patches/tinrelay-pointer-presentation/profiles/build30866.mjs";
+import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
+import {tinrelayOwners33106} from "../patches/tinrelay-pointer-presentation/profiles/build33106.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 import {parse} from "acorn";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: tinrelay-pointer-presentation.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const current=matchesBuild30866(root), moduleOwners=current?tinrelayOwners30866(root):null;
+const current=matchesBuild33106(root), moduleOwners=current?tinrelayOwners33106(root):null;
 const renderer = current?moduleOwners.renderer.file:unique(fs.readdirSync(assets).filter(name =>
   /^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/.test(name)
 ).map(name => path.join(assets, name)), "delegated message renderer");
@@ -34,10 +34,10 @@ if(current){
     id=>{assert.ok(modules[id],"injected binding resolves a current native module: "+id);return modules[id]},modules.M2br
   );
   assert.equal(component,NativeMessageBubble,"radio uses the stock delegated-message bubble");
-  const wrapper=tree.body.find(node=>node.type==="FunctionDeclaration"&&node.id.name==="Y");
+  const wrapper=tree.body.find(node=>node.type==="FunctionDeclaration"&&node.id.name==="ee");
   const cache=Array(25).fill(Symbol.for("react.memo_cache_sentinel"));let bubbleRenders=0;
   const jsx={jsx:(type,props)=>{if(type===NativeMessageBubble)bubbleRenders++;return{type,props}},jsxs:(type,props)=>({type,props})};
-  const render=Function("i","a","J","R","return ("+rendererSource.slice(wrapper.start,wrapper.end)+")")(
+  const render=Function("i","a","X","R","return ("+rendererSource.slice(wrapper.start,wrapper.end)+")")(
     {c:()=>cache},jsx,{A:(...values)=>values.join(" ")},{R:NativeMessageBubble}
   );
   const props={label:"Sender",message:"hello",compactActions:false};
@@ -420,7 +420,7 @@ assert.match(rendererHelpers,
   "incoming and outgoing bodies reuse Codex's stock user-message hover actions");
 assert.ok(!rendererHelpers.includes('maxWidth:"min(38rem,86%)"'),
   "Tinrelay does not maintain a competing message-width rule");
-assert.equal((rendererSource.match(current?/messageNode:MTKtinrelayPointerNode\(d,u\)/g:/messageNode:MTKtinrelayPointerNode\(i,a\)/g) ?? []).length, 1,
+assert.equal((rendererSource.match(current?/messageNode:MTKtinrelayPointerNode\(h,f\)/g:/messageNode:MTKtinrelayPointerNode\(i,a\)/g) ?? []).length, 1,
   "only delegated messages receive the pointer presentation seam and native event time");
 assert.ok(rendererHelpers.includes("function MTKtinrelayPointerNode(e,t)") &&
   rendererHelpers.includes("MTKtinrelayPointerView,{pointerText:e,sentAtMs:t}"),

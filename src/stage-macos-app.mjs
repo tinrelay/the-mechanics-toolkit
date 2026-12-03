@@ -59,7 +59,8 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
     destinationCreated = true;
     run("/usr/bin/ditto", [source, destination]);
     const copied = inspectAppBundle(destination);
-    if (copied.archive.sha256 !== sourceBefore.archive.sha256) {
+    if (copied.archive.sha256 !== sourceBefore.archive.sha256 ||
+        copied.rendererArchive?.sha256 !== sourceBefore.rendererArchive?.sha256) {
       throw new Error("Staged copy does not preserve the source ASAR bytes");
     }
     if (!equalRecords(sourceNativeSnapshot, treeSnapshot(`${copied.archive.path}.unpacked`))) {
@@ -69,6 +70,7 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
 
     const extracted = path.join(scratch, "extracted");
     run(asar, ["extract", copied.archive.path, extracted]);
+    extractRenderer(asar,copied,extracted);
     const roots = {app: destination, asar: extracted};
     const fleet = applyPatchFleet({
       selected,
@@ -89,6 +91,18 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
 
       const stagedArchive = `${copied.archive.path}.toolkit-new`;
       const stagedUnpacked = `${stagedArchive}.unpacked`;
+      const nextHeaders = integrityHeaders(sourceBefore);
+      if (copied.rendererArchive != null) {
+        const rendererTree = path.join(scratch,"renderer");
+        fs.mkdirSync(rendererTree);
+        fs.renameSync(path.join(extracted,"webview"),path.join(rendererTree,"webview"));
+        const stagedRenderer = `${copied.rendererArchive.path}.toolkit-new`;
+        run(asar,["pack",rendererTree,stagedRenderer]);
+        fs.renameSync(stagedRenderer,copied.rendererArchive.path);
+        const hash=asarHeaderSha256(copied.rendererArchive.path);
+        writeAsarIntegrity(destination,hash,"webview.asar");
+        nextHeaders["Resources/webview.asar"]=hash;
+      }
       fs.rmSync(stagedArchive, {force: true});
       fs.rmSync(stagedUnpacked, {recursive: true, force: true});
       run(asar, ["pack", extracted, stagedArchive, ...unpackArguments(unpackRules)]);
@@ -111,10 +125,11 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
       }
       const newHeaderHash = asarHeaderSha256(copied.archive.path);
       writeAsarIntegrity(destination, newHeaderHash);
+      nextHeaders["Resources/app.asar"]=newHeaderHash;
       const framework = path.join(destination, "Contents/Frameworks/Codex Framework.framework");
       const frameworkBinary = path.join(framework, "Versions/Current/Codex Framework");
       if (fs.existsSync(frameworkBinary) && patchEmbeddedAsarIntegrity(
-        frameworkBinary, sourceBefore.asarIntegrity.expectedHash, newHeaderHash
+        frameworkBinary, integrityHeaders(sourceBefore), nextHeaders
       )) {
         run("/usr/bin/codesign", ["--force", "--deep", "--sign", signingIdentity, framework]);
       }
@@ -140,6 +155,7 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
 
     const verified = path.join(scratch, "verified");
     run(asar, ["extract", finalInspection.archive.path, verified]);
+    extractRenderer(asar,finalInspection,verified);
     const finalRoots = {app: destination, asar: verified};
     const finalChecks = verifyPatchFleet({
       selected,
@@ -150,7 +166,8 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
     });
 
     const sourceAfter = inspectAppBundle(source);
-    if (sourceAfter.archive.sha256 !== sourceBefore.archive.sha256 || sourceAfter.signature.state !== "valid" ||
+    if (sourceAfter.archive.sha256 !== sourceBefore.archive.sha256 ||
+        sourceAfter.rendererArchive?.sha256 !== sourceBefore.rendererArchive?.sha256 || sourceAfter.signature.state !== "valid" ||
         !equalRecords(sourceNativeSnapshot, treeSnapshot(sourceUnpacked))) {
       throw new Error("Source application changed while staging");
     }
@@ -160,8 +177,10 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
       state: "staged-static-proof-green",
       version: finalInspection.version,
       build: finalInspection.build,
-      source: {app: source, asarSha256: sourceBefore.archive.sha256, untouched: true},
-      candidate: {app: destination, asarSha256: finalInspection.archive.sha256},
+      source: {app: source, asarSha256: sourceBefore.archive.sha256, untouched: true,
+        ...(sourceBefore.rendererArchive == null ? {} : {rendererAsarSha256:sourceBefore.rendererArchive.sha256})},
+      candidate: {app: destination, asarSha256: finalInspection.archive.sha256,
+        ...(finalInspection.rendererArchive == null ? {} : {rendererAsarSha256:finalInspection.rendererArchive.sha256})},
       patches: finalChecks.map(result => result.name),
       changedTargets: targets,
       invalidatedCodeCaches,
@@ -186,6 +205,21 @@ function configuredSigningIdentity(config) {
     throw new Error("Toolkit config signingIdentity must be a nonempty string");
   }
   return config.signingIdentity;
+}
+
+function integrityHeaders(inspection) {
+  return {"Resources/app.asar":inspection.asarIntegrity.expectedHash,
+    ...(inspection.rendererArchive == null ? {} : {"Resources/webview.asar":inspection.rendererArchive.asarIntegrity.expectedHash})};
+}
+
+function extractRenderer(asar,inspection,destination) {
+  if (inspection.rendererArchive == null) return;
+  if (fs.existsSync(path.join(destination,"webview"))) throw new Error("Ambiguous native and separate renderer archives");
+  const archive=inspection.rendererArchive.path;
+  const paths=run(asar,["list",archive]).stdout.trim().split("\n");
+  if (!paths.includes("/webview") || paths.some(name => name!=="/webview" && !name.startsWith("/webview/")) ||
+      unpackedHeaderPaths(asar,archive).length!==0) throw new Error("Unknown separate renderer archive layout");
+  run(asar,["extract",archive,destination]);
 }
 
 function validatePaths(source, destination) {
@@ -249,11 +283,11 @@ function restoreUnpackedModes(extracted, snapshot) {
   }
 }
 
-function writeAsarIntegrity(app, hash) {
+function writeAsarIntegrity(app, hash, resource = "app.asar") {
   const info = path.join(app, "Contents/Info.plist");
   run("/usr/libexec/PlistBuddy", [
     "-c",
-    `Set :ElectronAsarIntegrity:Resources/app.asar:hash ${hash}`,
+    `Set :ElectronAsarIntegrity:Resources/${resource}:hash ${hash}`,
     info
   ]);
 }

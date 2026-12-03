@@ -1,10 +1,25 @@
 import assert from 'node:assert/strict';
 import {parse} from 'acorn';
 import {readRendererModule} from '../src/renderer-module.mjs';
-import {waitOwners30866,waitProfiles30866} from '../patches/wait-thread-roster/profiles/build30866.mjs';
-export function probeWait30866(root){
- for(const[index,owner]of waitOwners30866(root).entries()){
-  const source=readRendererModule(owner),p=waitProfiles30866[index],ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+import {waitOwners33106,waitProfiles33106} from '../patches/wait-thread-roster/profiles/build33106.mjs';
+export function probeWait33106(root){
+ for(const[index,owner]of waitOwners33106(root).entries()){
+  const source=readRendererModule(owner),p=waitProfiles33106[index],ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+  let registryEntry;walk(ast,n=>{if(n.type==='ObjectExpression'&&n.properties.some(p=>p.key?.name==='tool'&&p.value?.value==='wait_threads'))registryEntry=n});assert.ok(registryEntry);
+  const flags=Object.fromEntries(registryEntry.properties.filter(p=>['persistentInCollapsedConversation','standaloneInConversation'].includes(p.key?.name)).map(p=>[p.key.name,Function('return '+source.slice(p.value.start,p.value.end))()]));
+  assert.equal(flags.standaloneInConversation,true,'named wait is a standalone activity unit');
+  assert.equal(flags.persistentInCollapsedConversation,true,'named wait stays visible when other activity collapses');
+  const classifier=readRendererModule({...owner,id:'NQNw'});let classifyNode;walk(parse(classifier,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(['FunctionDeclaration','FunctionExpression'].includes(n.type)&&classifier.slice(n.start,n.end).includes('case"dynamic-tool-call":'))classifyNode=n});assert.ok(classifyNode);
+  const classify=Function('c','u','return ('+classifier.slice(classifyNode.start,classifyNode.end)+')')({rF:()=>flags},(item,kind)=>({item,kind}));
+  assert.equal(classify({type:'dynamic-tool-call',tool:'wait_threads'}).kind,'standalone','native classifier honors the wait registry flags');
+  const activityOwner={file:owner.file.replace('990214.254d8a3a22.js','407859.5bc662e7bb.js'),parameters:['e','t','n']};
+  const persistence=readRendererModule({...activityOwner,id:'Usao'});let persistNode;walk(parse(persistence,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='FunctionDeclaration'&&n.id.name==='h')persistNode=n});assert.ok(persistNode);
+  const isPersistent=Function('return ('+persistence.slice(persistNode.start,persistNode.end)+')')();
+  const activity=readRendererModule({...activityOwner,id:'lAsD'});let partitionNode;walk(parse(activity,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='FunctionExpression'&&activity.slice(n.start,n.end).includes('return{collapsibleUnits:s,expandedUnits:r,persistentUnits:o,'))partitionNode=n});assert.ok(partitionNode);
+  const partition=Function('MTKtinrelayOutgoingAcceptance','m','h','p','return ('+activity.slice(partitionNode.start,partitionNode.end)+')')(()=>null,{HC:()=>false,Gx:isPersistent},{Q1:()=>flags.persistentInCollapsedConversation},{Yr:()=>false});
+  const waitUnit={kind:'standalone',item:{item:{type:'dynamic-tool-call',tool:'wait_threads'}}};
+  for(const inProgress of [true,false]){const result=partition([waitUnit],{hasFollowingFinalAnswer:true,isTurnInProgress:inProgress});assert.deepEqual(result.persistentUnits,[waitUnit],'running and completed named waits remain outside collapsed activity');assert.deepEqual(result.collapsibleUnits,[])}
+
   const helpers=ast.body.filter(x=>x.type==='FunctionDeclaration'&&x.id.name.startsWith('MTK')).map(x=>source.slice(x.start,x.end)).join('');
   const bindings=source.slice(source.indexOf('const MTKwaitStoreHook='),source.indexOf(';',source.indexOf('const MTKwaitStoreHook='))+1);
   const titleAtom={},threadAtom={},dispatched=[];let title='Ada — Coordinator';
@@ -12,7 +27,7 @@ export function probeWait30866(root){
   const makeElement=(type,props,key)=>{assert.ok(typeof type==='function'||typeof type==='string','wait card renders a defined component');return {type,props,key}};
   const jsx={jsx:makeElement,jsxs:makeElement};
   const nativeImports=new Map(ast.body.filter(x=>x.type==='VariableDeclaration').flatMap(x=>x.declarations).filter(x=>x.init?.type==='CallExpression'&&x.init.callee.name===p.loader&&typeof x.init.arguments[0]?.value==='string').map(x=>[x.id.name,x.init.arguments[0].value]));
-  const nativeOwners={dqpP:{file:owner.file,id:'dqpP',parameters:['e','t','a']},HOLv:{file:owner.file.replace('990214.12d3fdf6e7.js','972521.6cec9fea8c.js'),id:'HOLv',parameters:['e','t','i']},wbOy:{file:owner.file.replace('990214.12d3fdf6e7.js','49792.d8d33ace73.js'),id:'wbOy',parameters:['e','t','n']},MFk9:{file:owner.file,id:'MFk9',parameters:['e','t','a']}};
+  const nativeOwners={dqpP:{file:owner.file,id:'dqpP',parameters:['e','t','a']},HOLv:{file:owner.file.replace('990214.254d8a3a22.js','972521.6cec9fea8c.js'),id:'HOLv',parameters:['e','t','i']},wbOy:{file:owner.file.replace('990214.254d8a3a22.js','400187.2ef54b8a93.js'),id:'wbOy',parameters:['e','t','n']},MFk9:{file:owner.file,id:'MFk9',parameters:['e','t','a']}};
   for(const reference of [p.container,p.spinner,p.summaryWrapper]){
    const [local,key]=reference.split('.'),id=nativeImports.get(local),target=nativeOwners[id];assert.ok(target,'current native component owner '+reference);
    const body=readRendererModule(target),nodes=parse(body,{ecmaVersion:'latest',sourceType:'module'}),exports=new Set;
@@ -42,6 +57,6 @@ export function probeWait30866(root){
   realm.__MTK_PATCH_REGISTRY__.packages.taskVisualPalette.resolveTaskColor=()=>null;
   assert.equal(collect(render()).find(n=>n.type==='button').props.style,undefined,'removing the palette clears both text color properties');
  }
- console.log('wait-thread roster 30866 behavior probe passed');
+ console.log('wait-thread roster 33106 behavior probe passed');
 }
 function walk(n,f){if(!n||typeof n!=='object')return;if(n.type)f(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(x=>walk(x,f));else if(v&&typeof v==='object')walk(v,f)}

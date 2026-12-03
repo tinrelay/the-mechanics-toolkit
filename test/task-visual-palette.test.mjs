@@ -1,18 +1,18 @@
 #!/usr/bin/env node
-import {probePendingChatArchive30866} from "./task-visual-palette-30866.mjs";
+import {probePendingChatArchive33106} from "./task-visual-palette-33106.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-import {matchesBuild30866} from "../patches/runtime-json-reload/profiles/build30866.mjs";
-import {paletteOwners30866} from "../patches/task-visual-palette/profiles/build30866.mjs";
+import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
+import {paletteOwners33106} from "../patches/task-visual-palette/profiles/build33106.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 import {parse} from "acorn";
 const extractedRoot = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: task-visual-palette.test.mjs EXTRACTED_ASAR_ROOT");
 const assets = path.join(extractedRoot, "webview/assets");
 const assetNames = fs.readdirSync(assets);
-const current=matchesBuild30866(extractedRoot),moduleOwners=current?paletteOwners30866(extractedRoot):null;
+const current=matchesBuild33106(extractedRoot),moduleOwners=current?paletteOwners33106(extractedRoot):null;
 const appInitial = current?null:uniqueAsset(/^app-(?:initial|runtime)-.*\.js$/, "function MTKusePaletteBootstrap(");
 const localPage = current?null:uniqueAsset(/^local-conversation-page-.*\.js$/, '"data-mtk-palette-room-host":!0');
 const delegation = current?null:uniqueAsset(/^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/);
@@ -27,7 +27,7 @@ const rootProfiles = [
   {start: "function _0a(){", owner: "let e=(0,b0a.c)(12),"},
   {start: "function Dbu(){", owner: "let e=(0,Abu.c)(12),"},
   {start: "function PK(){", owner: "let e=(0,RK.c)(12),"},
-  {start: "function mA(){", owner: "let e,t,n,a,r=(0,d.c)(11),"}
+  {start: "function fU(){", owner: "let e,t,n,a,r=(0,d.c)(11),"}
 ].map(profile => {
   const index = source.indexOf(profile.start, current?0:helperStart);
   const ownerIndex = index < 0 ? -1 : source.indexOf(profile.owner, index + profile.start.length);
@@ -54,7 +54,7 @@ assert.ok(helperStart >= 0 && helperEnd > helperStart, "palette helper seam");
 const helper = source.slice(helperStart, helperEnd);
 assert.equal(rosterConsumer, true, "palette uses the shared agent roster");
 await testRosterConsumer(helper, source);
-if(current)probePendingChatArchive30866(extractedRoot);
+if(current)probePendingChatArchive33106(extractedRoot);
 process.stdout.write("task visual palette roster behavioral probe passed\n");
 function uniqueAsset(pattern, marker = null) {
   const matches = assetNames.filter(name => pattern.test(name) &&
@@ -99,8 +99,10 @@ async function testRosterConsumer(helperSource, appSource) {
     }
   };
   const row={attributes:new Map([["data-app-action-sidebar-thread-title","Tamsin — Coordinator"],["data-app-action-sidebar-thread-id",`local:${exactId}`]]),style:{values:new Map,setProperty(k,v){this.values.set(k,v)},removeProperty(k){this.values.delete(k)}},getAttribute(k){return this.attributes.get(k)},setAttribute(k,v){this.attributes.set(k,v)},removeAttribute(k){this.attributes.delete(k)},closest(){return null}};
-  const document={querySelectorAll:()=>[row]};
-  const api = Function("globalThis","document","MTKpaletteKeyDecode", `${helperSource};return {load:MTKloadPalette,match:MTKmatchPalette,archive:MTKsidebarArchiveProtected,sidebar:MTKapplySidebar}`)(realm,document,key=>typeof key==="string"&&key.startsWith("local:")?{kind:"local",threadId:key.slice(6)}:null);
+  const room={...row,attributes:new Map([['data-mtk-palette-thread-id',exactId]]),style:{...row.style,values:new Map}};
+  let sidebarRows=[row];
+  const document={documentElement:{style:{...row.style,values:new Map}},querySelectorAll:selector=>selector==='[data-app-action-sidebar-thread-row]'?sidebarRows:selector==='[data-mtk-palette-room-host]'?[room]:[]};
+  const api = Function("globalThis","document","MTKpaletteKeyDecode", `${helperSource};return {load:MTKloadPalette,match:MTKmatchPalette,archive:MTKsidebarArchiveProtected,sidebar:MTKapplySidebar,surfaces:MTKapplyPaletteSurfaces}`)(realm,document,key=>typeof key==="string"&&key.startsWith("local:")?{kind:"local",threadId:key.slice(6)}:null);
   const loaded = await api.load();
   assert.ok(loaded, "roster visual entries load");
   assert.equal(loaded.rules.length, 2);
@@ -120,6 +122,14 @@ async function testRosterConsumer(helperSource, appSource) {
     "matching names alone cannot protect archive");
   assert.match(api.match(loaded, "Tamsin", exactId).markDataUrl, /^data:image\/svg\+xml;base64,/,
     "mark bytes resolve through the roster owner");
+  if(current){
+    api.surfaces(loaded);let exact=api.match(loaded,null,exactId);assert.equal(room.style.values.get('--mtk-room-dark'),exact.dark.canvas);assert.equal(room.getAttribute('data-mtk-palette-mark'),'true');assert.ok(room.style.values.get('--mtk-mark-image').includes(exact.markDataUrl));
+    sidebarRows=[];api.surfaces(loaded);assert.equal(room.getAttribute('data-mtk-palette-mark'),'true','resolved room identity works without a mounted sidebar row');
+    sidebarRows=[row];row.setAttribute('data-app-action-sidebar-thread-id','local:ordinary-task');row.setAttribute('data-app-action-sidebar-thread-title','Tamsin — Temporary');room.setAttribute('data-mtk-palette-thread-id','ordinary-task');api.surfaces(loaded);
+    assert.equal(room.style.values.get('--mtk-room-dark'),api.match(loaded,'Tamsin — Temporary','ordinary-task').dark.canvas,'canonical room IDs retain title-only rules through encoded sidebar metadata');
+    assert.equal(room.getAttribute('data-mtk-palette-mark'),undefined,'an unmarked room clears the previous identity mark');
+    row.setAttribute('data-app-action-sidebar-thread-id','local:'+exactId);row.setAttribute('data-app-action-sidebar-thread-title','Tamsin — Coordinator');room.setAttribute('data-mtk-palette-thread-id',exactId);api.surfaces(loaded);assert.equal(row.style.values.get('--mtk-sidebar-chip'),'#55AA77','room identity changes preserve exact sidebar color priority');
+  }
   assert.deepEqual(diagnostics, []);
   assert.ok(appSource.includes("MTKuseAgentRoster();MTKusePaletteBootstrap();"),
     "palette bootstrap follows roster bootstrap");

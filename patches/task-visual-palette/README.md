@@ -46,6 +46,11 @@ before publication; a partial, invalid, or conflicting save leaves the last-good
 
 ## Owned seam
 
+On the current macOS build, the room uses the resolved conversation ID before its original client
+key. Codex can retain a `client-new-thread:` key after opening an existing chat; publishing that
+key instead leaves the correct roster entry unreachable. Sidebar metadata normalizes native
+thread keys too, preserving title fallback without requiring a sidebar row for exact-ID rules.
+
 The transform recognizes four renderer owners: the application/sidebar bootstrap, the task-room
 shell, the delegated-message wrapper, and the thread footer fade. The current composer footer
 uses pseudo-elements: its surface token is overridden only on those pseudo-elements, so the

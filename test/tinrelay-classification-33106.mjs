@@ -1,7 +1,8 @@
-import assert from 'node:assert/strict';import{parse}from'acorn';import{readRendererModule}from'../src/renderer-module.mjs';import{tinrelayOwners30866}from'../patches/tinrelay-pointer-presentation/profiles/build30866.mjs';
-export function probeClassification30866(root,item,acceptance){
- const o=tinrelayOwners30866(root),shape=(item,kind)=>({item,kind}),identity=e=>e,ordinary={LS:()=>false};
- const bindings=[{c:shape,u:identity}];
+import assert from 'node:assert/strict';import{parse}from'acorn';import{readRendererModule}from'../src/renderer-module.mjs';import{probeTranscript33106}from'./tinrelay-transcript-33106.mjs';import{tinrelayOwners33106}from'../patches/tinrelay-pointer-presentation/profiles/build33106.mjs';
+export function probeClassification33106(root,item,acceptance){
+ probeTranscript33106(root);
+ const o=tinrelayOwners33106(root),shape=(item,kind)=>({item,kind}),identity=e=>e,ordinary={LS:()=>false};
+ const bindings=[{u:shape,d:identity,s:ordinary}];
  for(const[index,target]of o.classifiers.entries()){
   const source=readRendererModule(target),nodes=[];walk(parse(source,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(['FunctionDeclaration','FunctionExpression'].includes(n.type)&&source.slice(n.start,n.end).includes('case"exec":return'))nodes.push(n)});const node=nodes.at(-1);assert.ok(node);
   const values=bindings[index],api=Function('MTKtinrelayOutgoingAcceptance',...Object.keys(values),'return ('+source.slice(node.start,node.end)+');')(acceptance,...Object.values(values));
@@ -13,8 +14,8 @@ export function probeClassification30866(root,item,acceptance){
  assert.deepEqual(partition([unit(item)],options).persistentUnits,[unit(item)]);
  assert.deepEqual(partition([unit({...item,output:'not a receipt'})],options).persistentUnits,[]);
  const history=readRendererModule({file:o.renderer.file,id:'fw8Z',parameters:['e','t','n']});let wrapper;
- walk(parse(history,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='FunctionDeclaration'&&n.id?.name==='C')wrapper=n});assert.ok(wrapper);
- const jsx={jsx:(type,props)=>({type,props})},native=()=>{},outgoing=()=>{},original={...item,callId:'send-call'};
+ walk(parse(history,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='FunctionDeclaration'&&n.id?.name==='j')wrapper=n});assert.ok(wrapper);
+ const jsx={jsx:(type,props)=>({type,props}),jsxs:(type,props)=>({type,props}),Fragment:'fragment'},native=()=>{},outgoing=()=>{},original={...item,callId:'send-call'};
  const render=Function('a','i','y','A','MTKtinrelayNativeHistoryItem','return ('+history.slice(wrapper.start,wrapper.end)+');')(jsx,{c:n=>Array(n).fill(Symbol.for('react.memo_cache_sentinel'))},{F:native,MTKtinrelayOutgoingExec:outgoing},native,native);
  const input={conversationId:'source-task',historyEntityKey:'history',toolActivityTurnKey:'source-task'+String.fromCharCode(0)+'source-turn',item:original,isReadOnly:false};
  const result=render(input);assert.equal(result.type,outgoing,'the original command output reaches presentation before native deferral');
@@ -22,14 +23,14 @@ export function probeClassification30866(root,item,acceptance){
  assert.equal(result.props.sourceThreadId,'source-task');assert.equal(result.props.sourceTurnId,'source-turn','derive the actual missing turnId from the native activity key');
  assert.equal(result.props.Component,native);assert.equal(render({...input,item:{type:'reasoning'}}).type,native);
  assert.equal(render({...input,toolActivityTurnKey:'another-task'+String.fromCharCode(0)+'turn'}).props.sourceTurnId,undefined,'a foreign activity key supplies no source turn');
- const turn=readRendererModule(o.turn);assert.ok(turn.includes('turnFinished:!sg&&(tC.status==="cancelled"||rm?.completed===!0&&rm?.phase==="final_answer")'));
- const registrations=[];walk(parse(turn,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='CallExpression'&&n.callee.name==='oi'&&(['mtk-tinrelay-outgoing-turn-presentations','agent-activity'].includes(n.arguments[0]?.value)||turn.slice(n.arguments[0]?.start,n.arguments[0]?.end).includes('"assistant-item"')))registrations.push(n)});
+ const turn=readRendererModule(o.turn);assert.ok(turn.includes('turnFinished:!sm&&(tC.status==="cancelled"||rf?.phase==="final_answer")'));
+ const registrations=[];walk(parse(turn,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='CallExpression'&&n.callee.name==='ol'&&(['mtk-tinrelay-outgoing-turn-presentations','agent-activity'].includes(n.arguments[0]?.value)||turn.slice(n.arguments[0]?.start,n.arguments[0]?.end).includes('"assistant-item"')))registrations.push(n)});
  assert.equal(registrations.length,3,'native activity, reply and outgoing-card registrations');registrations.sort((a,b)=>a.start-b.start);
- const program=registrations.map(n=>'oi('+turn.slice(n.arguments[0].start,n.arguments[0].end)+','+(n.arguments[0].value==='mtk-tinrelay-outgoing-turn-presentations'?turn.slice(n.arguments[1].start,n.arguments[1].end)+','+turn.slice(n.arguments[2].start,n.arguments[2].end):'null')+');').join('');
- const register=Function('oi','s','MTKtinrelayOutgoingTurnPresentations','ty','tw','sg','tC','rm','sW','n',program);
- for(const active of[true,false]){const rows=[];register((key,node,options)=>rows.push({key,node,options}),{jsx:(type,props)=>({type,props})},()=>{},'source-task','source-turn',active,{items:[item],status:active?'inProgress':'completed'},{completed:!active,phase:'final_answer'},false,'final');
+ const program=registrations.map(n=>'ol('+turn.slice(n.arguments[0].start,n.arguments[0].end)+','+(n.arguments[0].value==='mtk-tinrelay-outgoing-turn-presentations'?turn.slice(n.arguments[1].start,n.arguments[1].end)+','+turn.slice(n.arguments[2].start,n.arguments[2].end):'null')+');').join('');
+ const register=Function('ol','s','MTKtinrelayOutgoingTurnPresentations','ty','tw','sm','tC','rf','sq','n','tv','tx','MTKtinrelayCaptureSourceTurn',program);
+ for(const active of[true,false]){const rows=[];register((key,node,options)=>rows.push({key,node,options}),{jsx:(type,props)=>({type,props}),jsxs:(type,props)=>({type,props}),Fragment:'fragment'},()=>{},'source-task','source-turn',active,{items:[item],status:active?'inProgress':'completed'},{completed:!active,phase:'final_answer'},false,'final','local','history',()=>{});
   assert.deepEqual(rows.map(r=>r.key),['mtk-tinrelay-outgoing-turn-presentations','agent-activity','assistant-item'],'collapsing activity keeps sends before incoming activity and the assistant reply');
-  assert.equal(rows[0].node.props.turnFinished,!active);assert.deepEqual(rows[0].node.props.items,[item],'actual turn registration supplies canonical commands without mounting activity');assert.deepEqual(rows[0].options,{canOwnLatestTurnFollowContent:false,isResponseContent:false});
+  assert.equal(rows[0].node.props.children[0].props.historyEntityKey,'history');assert.equal(rows[0].node.props.children[1].props.turnFinished,!active);assert.deepEqual(rows[0].node.props.children[1].props.items,[item],'actual turn registration supplies canonical commands without mounting activity');assert.deepEqual(rows[0].options,{canOwnLatestTurnFollowContent:false,isResponseContent:false});
  }
 }
 function walk(n,f){if(!n||typeof n!=='object')return;if(typeof n.type==='string')f(n);for(const x of Object.values(n)){if(Array.isArray(x)){for(const y of x)walk(y,f);}else if(x&&typeof x==='object')walk(x,f)}}

@@ -60,11 +60,11 @@ function patchMain(value) {
 }
 
 function mainProfile(value) {
-  if (value.includes('ep=new ty.kec;ep.add(G),ep.add(ea)')) {
-    for(const contract of ['ep=new ty.kec;ep.add(G),ep.add(ea)', 'await td.app.whenReady(),', 'ec("main app.whenReady resolved",em)']) {
-      if(count(value,contract)!==1)throw Error("Upstream changed: build-30866 app-ready owner");
+  if (value.includes('em=new ty.kec;em.add(J),em.add(eo)')) {
+    for(const contract of ['em=new ty.kec;em.add(J),em.add(eo)', 'await td.app.whenReady(),', 'ed("main app.whenReady resolved",eg)']) {
+      if(count(value,contract)!==1)throw Error("Upstream changed: build-33106 app-ready owner");
     }
-    return {helperOwner:mainLoggerOwner(value)[0],startup:'ec("main app.whenReady resolved",em)',electron:"td",disposers:"ep"};
+    return {helperOwner:mainLoggerOwner(value)[0],startup:'ed("main app.whenReady resolved",eg)',electron:"td",disposers:"em"};
   }
   if (isWebpackMain(value)) {
     for (const contract of ['ex=new em.kec;ex.add(G),ex.add(eu),ex.add(eh)',

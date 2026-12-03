@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1120.50957` / `30866` | 18 default; 19 with Computer Use | TinRelay source-turn correction: signed proof and full checks passed; restart pending. |
+| macOS ARM64 application | `26.1123.101703` / `33106` | 18 default; 19 with Computer Use | Adopted: room, native messaging, named waits, radio reconstruction/order and notices accepted. Reasoning completion/manual-fold remains pending. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -27,47 +27,50 @@ select a generated-JavaScript profile.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.34 maintains the current macOS fleet to exact `build30866` profiles. Native startup and the
-bundled CLI are byte-identical to the preceding authenticated target. Renderer assets and local
-transcript variables changed; exact profile bindings follow their current semantic owners.
+TMTK 0.2.37 maintains exact `build33106` profiles and replaces the superseded macOS profile.
+Native and renderer code occupy separate ASARs; inspection, staging, seals and supervised identity
+cover both. The bundled stock CLI advances to `0.173.0-alpha.4.1`. The local compaction repair
+remains inactive; this does not establish general unmarked-output retention or handled-input
+replay correctness.
 
-TinRelay now resolves canonical accepted exec items at the source turn, independently of activity
-row mounting. Matching observer evidence and acknowledged source-turn anchors remain required;
-acceptance parsing, transport and persistent-cache formats are unchanged. Cold collapsed history
-is the regression gate. Signed qualification and adoption status are in the macOS runbook.
+App context and exact native MCP descriptions use `overrides/*.override.md`, paired with generated
+`.default.md` snapshots. Both catalog paths have packaged probes and actual messaging-description
+delivery was confirmed in sender and recipient chats. Native ACK and a later delegated result
+succeeded. All previously observed tool changes, including unoverridden tools, require individual
+OK in a persistent nonmodal review window. First encounters remain quiet. Unchanged snapshots and
+acknowledgments are not rewritten; close/failure leaves the prior baseline unacknowledged. The
+corrected first display has operator acceptance; the earlier automated discovery miss is kept
+separate. The real two-entry OK channel has direct live evidence.
 
-Outgoing task receipts are now captured from the source turn's canonical successful send items,
-independently of whether its activity children mount. The activity row derives its source turn
-from the matching native activity key when the optional history turn ID is absent. Saved cards
-register before collapsible activity. The regression probe covers cold collapsed history,
-acknowledged cache persistence, native turn binding and send failures/in-progress/foreign tools.
-Complete signed staging, reapplication, post-repack probes and repository checks passed for the
-correction. Only two renderer assets differ from the preceding accepted app. Supervised adoption
-passed; outgoing-card visual acceptance remains pending.
+Task receipts remain at their native call positions; native transcript IDs suppress hoisted
+cache duplicates. Named waits use native standalone/persistent tags and have visible running and
+completed name/color evidence. Room styling follows resolved conversation identity, with normalized
+sidebar metadata for title fallback; affected room color/sigil acceptance is recorded.
 
-The macOS replacement adapter separately migrates the main app's ScreenCapture grant on an actual
-certificate-based identity change. Same-signer replacement preserves it; the adoption receipt
-reports permission readiness independently of successful Desktop replacement. The optional
-Computer Use stage now validates the main app's stable certificate requirement as well as the
-helper's. Main-app capture passed after fresh consent and again after changed-build same-certificate
-adoption without another reset; see the macOS runbook.
+TinRelay capture selects native command metadata, including shell-quoted commands, and hydrates
+withheld stdout through the stock detail reader independently of collapsed activity. Strict
+acceptance JSON, matching observer evidence and acknowledged source-turn anchors remain required.
+A fresh outgoing card preceded its incoming return and remained visible in order after completion
+and restart, outside collapsed activity. Older unloaded-history cases are not claimed.
 
-The protected permanent-delete guard, wait identity paint, original-output TinRelay classifier and
-send-before-return-before-reply registration remain. Native browser launch stays upstream-owned.
-The stock CLI retains marked-output retention, so the local compaction repair remains dormant;
-this is not proof of general unmarked-output or handled-input replay correctness.
+Reasoning retention reaches both legacy activity and unified timeline groups. Packaged probes cover
+exact policy defaults, fold/reopen, remount and roster changes. Some fresh turns delivered public
+summaries, while other short turns did not. The actual completion/next-turn/manual-fold live gate
+remains pending; a configured value alone is not acceptance.
 
-The optional Computer Use helper's exact normalized stock image is unchanged. Its narrow repair,
-immediate vendor-peer check and persistent signing requirement remain. Bundled native app-context
-code is unchanged. No authentication, chat-history or privacy reset is part of this port.
+Complete signed19 staging passed composed and post-repack probes, initializer/export checks,
+changed-module syntax, byte-identical reapplication, native payload preservation, signature and
+both archive/framework seals. The final notice-load correction passed its timing regression;
+full repository checks are recorded with the release. Supervised adoption reached renderer
+readiness with exact canonical hashes. The main app's ScreenCapture permission was preserved.
+The unchanged normalized Computer Use helper, its persistent signer and earlier Chrome/accessibility
+acceptance are inherited evidence; no fresh browser/capture or manual protected-menu tour was run.
+No auth, privacy or chat-history reset belongs to this release.
 
-The complete signed fleet passed actual initializer/export and render probes, changed-module syntax,
-byte-identical reapplication, post-repack verification, native payload preservation, signature and
-ASAR integrity. The helper permission preview reported preserved using only codesign.
-Repository syntax, full tests and hygiene passed; Linux production staging fixtures were
-platform-skipped. Supervised adoption and real continuing-chat acceptance are pending. The [macOS runbook](../qualification/macos.md) records package hashes, static proof and
-live gates. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md) retain
-their existing platform targets and receipts.
+The [macOS runbook](../qualification/macos.md) records exact package hashes, live evidence and
+unrun gates. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md) retain
+their existing targets and receipts. The workbench retains one compressed vendor ZIP and compact
+proof; the adopted loose candidate, extracted trees and transaction-only rollback were removed.
 
 ## Extraction rule
 

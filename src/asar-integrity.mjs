@@ -3,9 +3,16 @@ import fs from "node:fs";
 
 const embeddedIntegritySentinel = Buffer.from("AGbevlPCksUGKNL8TSn7wGmJEuJsXb2A");
 
-export function patchEmbeddedAsarIntegrity(binary, previousHash, nextHash) {
-  for (const hash of [previousHash, nextHash]) {
-    if (!/^[0-9a-f]{64}$/.test(hash)) throw new Error("Invalid ASAR header SHA-256");
+export function patchEmbeddedAsarIntegrity(binary, previousHeaders, nextHeaders) {
+  for (const headers of [previousHeaders, nextHeaders]) {
+    if (headers == null || typeof headers !== "object" || Array.isArray(headers) ||
+        !Object.hasOwn(headers,"Resources/app.asar") || Object.entries(headers).some(([name,hash]) =>
+          !["Resources/app.asar","Resources/webview.asar"].includes(name) || !/^[0-9a-f]{64}$/.test(hash))) {
+      throw new Error("Invalid ASAR header SHA-256 map");
+    }
+  }
+  if (Object.keys(previousHeaders).sort().join("\0") !== Object.keys(nextHeaders).sort().join("\0")) {
+    throw new Error("Embedded ASAR archive layout changed");
   }
   const bytes = fs.readFileSync(binary);
   const marker = bytes.indexOf(embeddedIntegritySentinel);
@@ -17,9 +24,12 @@ export function patchEmbeddedAsarIntegrity(binary, previousHash, nextHash) {
   if (digestOffset + 32 > bytes.length || bytes[digestOffset - 2] !== 1 || bytes[digestOffset - 1] !== 1) {
     throw new Error("Unknown embedded ASAR integrity slot");
   }
-  const digest = hash => crypto.createHash("sha256")
-    .update("Resources/app.asar").update("SHA256").update(hash).digest();
-  if (!bytes.subarray(digestOffset, digestOffset + 32).equals(digest(previousHash))) {
+  const digest = headers => {
+    const hash=crypto.createHash("sha256");
+    for(const name of Object.keys(headers).sort())hash.update(name).update("SHA256").update(headers[name]);
+    return hash.digest();
+  };
+  if (!bytes.subarray(digestOffset, digestOffset + 32).equals(digest(previousHeaders))) {
     throw new Error("Embedded ASAR integrity digest does not match source plist");
   }
   const replacement = `${binary}.tmtk-${crypto.randomUUID()}`;
@@ -27,7 +37,7 @@ export function patchEmbeddedAsarIntegrity(binary, previousHash, nextHash) {
     fs.copyFileSync(binary, replacement);
     const descriptor = fs.openSync(replacement, "r+");
     try {
-      if (fs.writeSync(descriptor, digest(nextHash), 0, 32, digestOffset) !== 32) {
+      if (fs.writeSync(descriptor, digest(nextHeaders), 0, 32, digestOffset) !== 32) {
         throw new Error("Could not update embedded ASAR integrity digest");
       }
       fs.fsyncSync(descriptor);

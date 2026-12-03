@@ -1,0 +1,91 @@
+# Local instruction overrides
+
+On the current macOS build-33106 target, TMTK 0.2.37 keeps local instruction replacements
+together under `~/.codex/overrides/`.
+The directory follows the app's configured Codex home, including `CODEX_HOME`.
+Files contain literal Markdown. They are data, not templates or executable code.
+
+| File | Purpose |
+| --- | --- |
+| `app-context.override.md` | Replacement interior of the native `<app-context>` block |
+| `app-context.default.md` | Most recently generated upstream app context |
+| `tool.mcp__codex_app__send_message_to_thread.override.md` | Replacement description for the exact messaging tool |
+| `tool.mcp__codex_app__send_message_to_thread.default.md` | Upstream messaging description captured at delivery |
+| `app-context.state.json`, `tool.<exact-tool-identifier>.state.json` | Notification acknowledgment only |
+
+The first messaging replacement is provided in
+[examples/overrides](../examples/overrides/tool.mcp__codex_app__send_message_to_thread.override.md).
+It permits routine correspondence within authorized work, including later progress and result
+messages. It does not grant additional execution, deployment, spending or destructive authority.
+Installing that example is an explicit operator choice; staging does not write a live override.
+
+## Tool descriptions
+
+The supported seam is the native Desktop catalog supplied to the `codex_app` MCP server. Use the
+complete model-visible identifier verbatim: `mcp__codex_app__` plus the tool's exact name. There is
+no alias lookup, shortened namespace or permission registry. Current supported app tool names use
+letters, digits and underscores. This does not intercept arbitrary third-party MCP servers or the
+unused legacy dynamic-tool interface.
+
+Both the local pipe catalog and the forwarded Desktop MCP catalog obtain definitions through the
+same main-process helper. It captures each upstream description before forwarding. Missing
+replacement files preserve the original description and tool object. Present files, including
+empty files, replace only the description. Tool names, schemas, approval annotations, call handlers,
+transport and execution checks remain unchanged. An unreadable replacement reports an explicit
+catalog preparation error rather than silently delivering different instructions.
+
+Default snapshots are written only when new or changed. User replacements are never overwritten.
+Every previously observed tool is checked, including tools without replacements. A changed
+upstream description creates a persistent “Tool instructions changed” entry naming the exact tool
+in a nonmodal **Instructions changed** window. It stays visible while you type in the main chat.
+Multiple pending changes share that window, each with its own **OK**. There is no timeout or
+automatic acknowledgment. Closing the window leaves its remaining changes unacknowledged; the
+next catalog request presents them again. Failed display also leaves them pending.
+Acknowledgment is persisted separately from the latest snapshot. When no acknowledgment exists,
+the previous snapshot establishes the seen baseline before the notice is displayed, so refreshing
+the snapshot cannot silently accept an unacknowledged change. Genuinely new tools establish a quiet
+baseline. Files are read on catalog requests but written only when new or changed.
+Review the `.default.md` file before deciding whether your replacement still makes sense.
+
+A replacement is read when Desktop supplies a fresh catalog. Editing a file does not invalidate
+an agent's already loaded catalog or rewrite previous conversation instructions. Fully quit and
+relaunch the app, reopen the existing chat, and verify the description actually supplied to that
+agent. A file's contents, a new snapshot, or a successful launch alone is not delivery proof.
+Other instruction sources and actual execution permissions remain separately owned.
+
+## App context and the one-time move
+
+The [app-context patch](../patches/app-context-override/README.md) retains its existing whole-block
+replacement and upstream-change notification. Cold resume remains its established refresh path.
+
+This release changes the directory and makes replacement suffixes explicit. At supervised adoption,
+move an existing Codex-home `app-context.md` to `overrides/app-context.override.md`, and move its
+`app-context.default.md` and optional `app-context.state.json` into the same directory. Early users
+with files already in `overrides/` rename `app-context.md` to `app-context.override.md` and
+`tool.<exact-tool-identifier>.md` to `tool.<exact-tool-identifier>.override.md`. Defaults and state
+filenames are unchanged. Preserve bytes; inspect existing destinations and reconcile different
+content instead of overwriting it. Preserve local scheduling and chat-creation edits;
+the upgrade does not substitute a new template for an existing replacement. Install the messaging
+example only if that local policy is wanted.
+
+Keep the active filenames in place while the older app is still in ordinary use. New-suffix files
+may be prepared alongside them. Preserve any intervening edits, and remove the obsolete names only
+after confirming adoption of the new loader; a cancelled restart can still use the old app safely.
+The source toolkit
+and staged app do not perform the move during staging. There is no symlink, old-path lookup,
+compatibility reader or runtime migration: the adopted loader reads only the explicit
+`overrides/*.override.md` paths.
+
+## Acceptance
+
+Packaged probes execute the real instruction builder and both real catalog callbacks with an
+isolated Codex home. They cover literal and empty replacements, unchanged unconfigured tools and
+schemas, refreshed snapshots, notification acknowledgment/retry and file errors. They do not prove
+that a loaded agent has refreshed its instructions.
+
+After adoption, inspect the messaging tool description actually supplied to an agent. Ask for an
+ordinary native task-message reply and observe its incoming card. Also verify a later result from
+an ongoing delegated assignment. Reading a final response with `wait_threads` is not a sent reply.
+Do not add permission essays, new handoff formats or authorization tokens to compensate for a
+stale catalog. If another upstream instruction still prevents routine replies, report that exact
+remaining source rather than claiming a description replacement bypassed it.

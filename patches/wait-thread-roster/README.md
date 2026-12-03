@@ -9,6 +9,8 @@
 Codex normally renders a wait as the opaque tool label `Wait threads`. This patch renders the
 actual bounded target roster instead: `Waiting for Elias, The Mechanic, and Rowan…` while active,
 then `Waited for …` when complete.
+On the current macOS target, the wait is a standalone persistent activity item: collapsing
+other work keeps the named wait visible instead of replacing it with a generic `Waiting` group.
 
 When a target task is present in Codex's renderer store, its title becomes a link to that task. A
 title such as `The Mechanic — Engine Rooms and Escape Hatches` is shortened to `The Mechanic`.

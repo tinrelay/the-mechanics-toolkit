@@ -113,19 +113,19 @@ function ownerFor(profile, defaultAuthorizer) {
 function ownershipProfile(value) {
   const profiles = [
     {
-      owner: "", authorizer: "c4", helperAnchor: "function c4(){",
+      owner: "", authorizer: "c5", helperAnchor: "function c5(){",
       ownerPrefix: "callTool:e,listTools:t,readBrowserAccess:r,prepareTaskWorkspace:n,assignTaskProject:i,listTaskProjects:s,readTaskThread:a,pipePath:o,socketPeerAuthorizer:l=",
-      contracts: ['n=!r&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION', 'e=c3((0,to.join)(i,"native","browser-use-peer-authorization.node"))', 'e.authorizeSocketPeer(s,n)', 'dynamic_app_tools_peer_rejected', 'missing-socket-file-descriptor', 'u={enabled:l,command:s?.command??process.execPath,args:s?.args??[]', '...a?{args:[...s.args,"--require-browser-access"]}:{},env:function'],
+      contracts: ['n=!r&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION', 'e=c4((0,to.join)(i,"native","browser-use-peer-authorization.node"))', 'e.authorizeSocketPeer(s,n)', 'dynamic_app_tools_peer_rejected', 'missing-socket-file-descriptor', 'u={enabled:l,command:s?.command??process.execPath,args:s?.args??[]', '...a?{args:[...s.args,"--require-browser-access"]}:{},env:function'],
       computerUseOwners: [
-        'async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:n,socketPeerAuthorizer:i=c4()})',
-        'async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,rE.randomUUID)()}.sock`,socketPeerAuthorizer:r=c4()})',
-        'y=await cG({maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:c4()})'
+        'async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:n,socketPeerAuthorizer:i=c5()})',
+        'async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,rR.randomUUID)()}.sock`,socketPeerAuthorizer:r=c5()})',
+        'y=await cJ({maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:c5()})'
       ],
       computerUseSocket: [
         ['async function({source:e,codexHome:t}){if("darwin"!==process.platform||',
-         'async function({source:e,codexHome:t}){if("darwin"===process.platform&&!process.env[sX]?.trim()){let r=tl().join(t,"computer-use","tmtk-ipc");await tC().mkdir(r,{recursive:!0,mode:448}),await tC().chmod(r,448),process.env[sX]=tl().join(r,"computeruse.sock")}if("darwin"!==process.platform||'],
-        ['serviceNativePipePath:"darwin"===p.platform&&h?t$().env[sX]:null',
-         'serviceNativePipePath:"darwin"===p.platform?(t$().env[sX]?.trim()||tl().join(t,"computer-use","tmtk-ipc","computeruse.sock")):null']
+         'async function({source:e,codexHome:t}){if("darwin"===process.platform&&!process.env[s0]?.trim()){let r=tl().join(t,"computer-use","tmtk-ipc");await tC().mkdir(r,{recursive:!0,mode:448}),await tC().chmod(r,448),process.env[s0]=tl().join(r,"computeruse.sock")}if("darwin"!==process.platform||'],
+        ['serviceNativePipePath:"darwin"===p.platform&&h?tq().env[s0]:null',
+         'serviceNativePipePath:"darwin"===p.platform?(tq().env[s0]?.trim()||tl().join(t,"computer-use","tmtk-ipc","computeruse.sock")):null']
       ]
     },
     {

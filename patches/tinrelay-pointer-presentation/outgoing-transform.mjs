@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild30866} from "../runtime-json-reload/profiles/build30866.mjs";
-import {runOutgoing30866} from "./profiles/build30866.mjs";
+import {matchesBuild33106} from "../runtime-json-reload/profiles/build33106.mjs";
+import {runOutgoing33106} from "./profiles/build33106.mjs";
 import fs from "node:fs";
 import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner, isWebpackMain} from "../../src/main-process-asset.mjs";
 import path from "node:path";
@@ -21,7 +21,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: tinrelay-pointer-presentation/outgoing-transform.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if(matchesBuild30866(root)){console.log(JSON.stringify(runOutgoing30866({root,command,rendererHelpers,acceptanceParser,patchMain})));process.exit(0);}
+if(matchesBuild33106(root)){console.log(JSON.stringify(runOutgoing33106({root,command,rendererHelpers,acceptanceParser,patchMain})));process.exit(0);}
 
 const assets = path.join(root, "webview/assets");
 const renderer = uniqueFile(/^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/);
@@ -768,10 +768,10 @@ function jsxDialect(value, jsx) {
 }
 
 function mainStartup(source) {
-  if(source.includes('ep=new ty.kec;ep.add(G),ep.add(ea)')) {
-    if(count(source,'ep=new ty.kec;ep.add(G),ep.add(ea)')!==1)throw Error("Upstream changed: build-30866 outgoing disposer");
-    const match=uniqueMatch(source,/(?<prefix>await (?<electron>td)\.app\.whenReady\(\),)(?:(?<observer>(?<observerDisposers>ep)\.add\(await MTKtinrelayStartOutgoingObserver\((?<observerElectron>td)\.app\.getPath\("userData"\)\)\),))?(?<log>ec\("main app\.whenReady resolved",em\))/g,"build-30866 outgoing app-ready owner");
-    match.groups.disposers="ep";return match;
+  if(source.includes('em=new ty.kec;em.add(J),em.add(eo)')) {
+    if(count(source,'em=new ty.kec;em.add(J),em.add(eo)')!==1)throw Error("Upstream changed: build-33106 outgoing disposer");
+    const match=uniqueMatch(source,/(?<prefix>await (?<electron>td)\.app\.whenReady\(\),)(?:(?<observer>(?<observerDisposers>em)\.add\(await MTKtinrelayStartOutgoingObserver\((?<observerElectron>td)\.app\.getPath\("userData"\)\)\),))?(?<log>ed\("main app\.whenReady resolved",eg\))/g,"build-33106 outgoing app-ready owner");
+    match.groups.disposers="em";return match;
   }
   if (isWebpackMain(source)) {
     if (count(source, 'ex=new em.kec;ex.add(G),ex.add(eu),ex.add(eh)') !== 1) {

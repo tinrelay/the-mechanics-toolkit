@@ -43,11 +43,24 @@ try {
   const marker = Buffer.from("AGbevlPCksUGKNL8TSn7wGmJEuJsXb2A");
   fs.writeFileSync(embedded, Buffer.concat([Buffer.from("before"), marker,
     Buffer.from([1, 1]), digest(oldHash), Buffer.from("after")]));
-  assert.equal(patchEmbeddedAsarIntegrity(embedded, oldHash, newHash), true);
+  const oldHeaders = {"Resources/app.asar":oldHash};
+  const newHeaders = {"Resources/app.asar":newHash};
+  assert.equal(patchEmbeddedAsarIntegrity(embedded, oldHeaders, newHeaders), true);
   assert.deepEqual(fs.readFileSync(embedded).subarray(40, 72), digest(newHash));
-  assert.throws(() => patchEmbeddedAsarIntegrity(embedded, oldHash, newHash), /digest does not match/);
+  assert.throws(() => patchEmbeddedAsarIntegrity(embedded, oldHeaders, newHeaders), /digest does not match/);
+  const oldSplit = {"Resources/webview.asar":"c".repeat(64),...oldHeaders};
+  const newSplit = {...oldHeaders,"Resources/webview.asar":"d".repeat(64)};
+  const splitDigest = values => {
+    const h=crypto.createHash("sha256");
+    for(const name of Object.keys(values).sort())h.update(name).update("SHA256").update(values[name]);
+    return h.digest();
+  };
+  fs.writeFileSync(embedded,Buffer.concat([Buffer.from("before"),marker,Buffer.from([1,1]),splitDigest(oldSplit),Buffer.from("after")]));
+  assert.equal(patchEmbeddedAsarIntegrity(embedded,oldSplit,newSplit),true,
+    "a renderer-only change updates the combined two-archive framework seal");
+  assert.deepEqual(fs.readFileSync(embedded).subarray(40,72),splitDigest(newSplit));
   fs.writeFileSync(embedded, Buffer.from("older framework without digest slot"));
-  assert.equal(patchEmbeddedAsarIntegrity(embedded, oldHash, newHash), false);
+  assert.equal(patchEmbeddedAsarIntegrity(embedded, oldHeaders, newHeaders), false);
   process.stdout.write("asar integrity probe passed\n");
 } finally {
   fs.rmSync(scratch, { recursive: true, force: true });

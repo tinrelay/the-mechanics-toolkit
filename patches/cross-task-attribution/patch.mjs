@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild30866} from "../runtime-json-reload/profiles/build30866.mjs";
-import {runBuild30866} from "./profiles/build30866.mjs";
+import {matchesBuild33106} from "../runtime-json-reload/profiles/build33106.mjs";
+import {runBuild33106} from "./profiles/build33106.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -84,8 +84,8 @@ const build11645Component = {
   ],
   labelVar: "m", iconVar: "p", clickVar: "h", resultVar: "g"
 };
-if (matchesBuild30866(root)) {
-  process.stdout.write(`${JSON.stringify(runBuild30866({root, command, currentHelper, attributionLabel}), null, 2)}\n`);
+if (matchesBuild33106(root)) {
+  process.stdout.write(`${JSON.stringify(runBuild33106({root, command, currentHelper, attributionLabel}), null, 2)}\n`);
   process.exit(0);
 }
 

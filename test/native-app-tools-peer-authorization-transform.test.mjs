@@ -55,13 +55,13 @@ try {
   fs.mkdirSync(latestBuild, {recursive: true});
   const latestTarget = path.join(latestBuild, "main-fixture.js");
   fs.writeFileSync(latestTarget, [
-    'function c4(){let n=!r&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION;let e=c3((0,to.join)(i,"native","browser-use-peer-authorization.node"));return s=>e.authorizeSocketPeer(s,n)}',
-    'const server=async function({callTool:e,listTools:t,readBrowserAccess:r,prepareTaskWorkspace:n,assignTaskProject:i,listTaskProjects:s,readTaskThread:a,pipePath:o,socketPeerAuthorizer:l=c4()}){};',
-    'const browser=async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:n,socketPeerAuthorizer:i=c4()}){};',
-    'const services=async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,rE.randomUUID)()}.sock`,socketPeerAuthorizer:r=c4()}){};',
-    'async function apps(){let y=await cG({maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:c4()});}',
+    'function c5(){let n=!r&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION;let e=c4((0,to.join)(i,"native","browser-use-peer-authorization.node"));return s=>e.authorizeSocketPeer(s,n)}',
+    'const server=async function({callTool:e,listTools:t,readBrowserAccess:r,prepareTaskWorkspace:n,assignTaskProject:i,listTaskProjects:s,readTaskThread:a,pipePath:o,socketPeerAuthorizer:l=c5()}){};',
+    'const browser=async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:n,socketPeerAuthorizer:i=c5()}){};',
+    'const services=async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,rR.randomUUID)()}.sock`,socketPeerAuthorizer:r=c5()}){};',
+    'async function apps(){let y=await cJ({maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:c5()});}',
     'const setup=async function({source:e,codexHome:t}){if("darwin"!==process.platform||!e)return;};',
-    'const forwarding={serviceNativePipePath:"darwin"===p.platform&&h?t$().env[sX]:null};',
+    'const forwarding={serviceNativePipePath:"darwin"===p.platform&&h?tq().env[s0]:null};',
     'const reasons=["dynamic_app_tools_peer_rejected","missing-socket-file-descriptor"];',
     'function s9({nodeRepl:s,sharedPlugin:a=!1}){let l=true,u={enabled:l,command:s?.command??process.execPath,args:s?.args??[]};return{...u,...a?{args:[...s.args,"--require-browser-access"]}:{},env:function(){return{}}()}}'
   ].join(""));

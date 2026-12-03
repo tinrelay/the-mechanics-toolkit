@@ -12,12 +12,12 @@ import {
   linuxBuild10954
 } from "../patches/outgoing-message-receipt/profiles/linux.mjs";
 
-import {matchesBuild30866} from "../patches/runtime-json-reload/profiles/build30866.mjs";
-import {probeReceipts30866} from "./outgoing-message-receipt-30866.mjs";
+import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
+import {probeReceipts33106} from "./outgoing-message-receipt-33106.mjs";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: outgoing-message-receipt.test.mjs EXTRACTED_ASAR_ROOT");
 
-if(matchesBuild30866(root)){await probeReceipts30866(root);process.exit(0);}
+if(matchesBuild33106(root)){await probeReceipts33106(root);process.exit(0);}
 const assets = path.join(root, "webview/assets");
 const require = createRequire(import.meta.url);
 const owners = fs.readdirSync(assets).filter(name => {

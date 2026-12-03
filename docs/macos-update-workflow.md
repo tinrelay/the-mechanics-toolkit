@@ -55,6 +55,11 @@ restarts and permission prompts, and keeps the user out of an unpatched stock UI
 it once. Do not patch or port the current installation first.** Keep the installed app running as
 the working room while the new candidate is downloaded, patched, and proved.
 
+When a newer release supersedes an unadopted port, use the latest checkpointed toolkit source as
+the base, carrying its tested fixes forward even if that port missed live acceptance. Record that
+status honestly and qualify the new target. Do not require a restart, further polishing, or
+completion of the obsolete build's live runbook before moving on.
+
 An agent does not have to wait for Sparkle to finish downloading the update. Inspect the installed
 updater's feed configuration first. Newer releases use
 `https://updates.oaistatic.com/codex/app/appcast` with the native architecture, app version,
@@ -136,6 +141,12 @@ and ASAR integrity value. The feed identifies the release version; the bundle in
 its internal build. Compare both because neither implies the other. If no qualified toolkit source
 matches, port directly against this pristine offered bundle. Do not first spend a restart qualifying
 the soon-to-be-old installed build, and do not widen an old matcher until it passes.
+
+When the vendor separates `Resources/webview.asar` from `app.asar`, inspect and retain both archive
+hashes and header seals. The stage merges their code only in its temporary transform tree, then
+repackages them separately and updates both plist seals and the framework's combined integrity
+digest. Supervised adoption pins both archive hashes. Do not copy the renderer back into the native
+archive or verify only `app.asar`.
 
 For packages containing `.owl-cjs-cache.json`, `stage-macos` invalidates optional bytecode only
 for changed ASAR sources: it removes the matching cache files and index entries before repacking.

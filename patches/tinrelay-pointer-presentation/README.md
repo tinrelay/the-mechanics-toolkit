@@ -20,11 +20,14 @@ visibly hitches between cycles.
 Incoming cards and their sender labels are right-aligned with Codex's constrained bubble width.
 Outgoing cards remain left-aligned.
 
-On the current macOS target, the source turn resolves accepted command results even if collapsed
-activity never mounts their rows. Code-mode command wrappers need no special stdout parsing:
-Codex already projects their nested command executions. The same strict acceptance check and
-matching observer event are required. This restores cached historical sends without replaying them;
-other platform profiles retain their existing integration.
+On the current macOS target, the source turn reads command metadata from Codex's native transcript,
+independently of whether collapsed activity mounts a command row. For commands mentioning the
+TinRelay executable, it uses Codex's native detail-reader lifecycle to obtain withheld stdout,
+releasing that reader when the source turn unmounts. A command name is only a lookup hint: the same
+strict successful acceptance JSON and matching observer event still establish the presentation.
+Code-mode command wrappers need no special stdout parsing. Lightweight turn items alone no longer
+contain all command output in this renderer family. Existing cached sends can be reconstructed
+without replaying them; other platform profiles retain their existing integration.
 
 ![A two-way Tinrelay exchange rendered inline in a color-mapped Codex room, with distinct incoming and outgoing radio-wake cards](tinrelay-exchange-browser-render.webp)
 
@@ -198,6 +201,12 @@ and statically verify a new app outside `/Applications`; neither command install
 replaces a working application.
 
 ## Verification
+
+The current macOS transcript prefilter recognizes TinRelay after the quote in native shell
+wrappers such as `/bin/zsh -lc "tinrelay …"`, as well as direct invocations. This only selects a
+command for native deferred-output hydration. Strict acceptance JSON and matching observer evidence
+still decide whether a card exists. The packaged hydration probe includes the actual quoted shape;
+the earlier prefilter skipped it even when the command row was expanded.
 
 The transform fixture proves fail-closed configuration and ownership, all exact contracts,
 byte-identical second application, syntax validity, and composition with the runtime watcher. The

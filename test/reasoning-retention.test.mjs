@@ -9,15 +9,16 @@ import { build11645 } from "../patches/reasoning-retention/profiles/build11645.m
 import { build22943 } from "../patches/reasoning-retention/profiles/build22943.mjs";
 import { linuxBuild9771, linuxBuild10954 } from "../patches/reasoning-retention/profiles/linux.mjs";
 
-import {matchesBuild30866} from "../patches/runtime-json-reload/profiles/build30866.mjs";
-import {reasoningOwners30866,build30866} from "../patches/reasoning-retention/profiles/build30866.mjs";
+import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
+import {reasoningOwners33106,build33106} from "../patches/reasoning-retention/profiles/build33106.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
+import {probeUnifiedReasoning33106} from "./reasoning-retention-33106.mjs";
 
 const extracted = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: reasoning-retention.test.mjs EXTRACTED_ASAR_ROOT");
 const assets = path.join(extracted, "webview/assets");
 
-const current=matchesBuild30866(extracted), owners=current?reasoningOwners30866(extracted):null;
+const current=matchesBuild33106(extracted), owners=current?reasoningOwners33106(extracted):null;
 const turn = current?{source:readRendererModule(owners.turn)}:uniqueSource(source=>source.includes("function MTKuseReasoningRetention("),"reasoning turn owner");
 const thread = current?null:uniqueSource(source=>source.includes("function MTKuseReasoningThreadRetention("),"reasoning thread owner");
 const activity = current?{source:readRendererModule(owners.activity)}:uniqueSource(source=>source.includes("isCollapsed:!r&&(a??!i)")||source.includes("isCollapsed:!i&&(o??!a)"),"stock collapse owner");
@@ -118,7 +119,7 @@ assert.ok(
 );
 
 }
-const collapseMarker = current?build30866.collapseMarker:activity.source.includes("isCollapsed:!i&&(o??!a)") ? "isCollapsed:!i&&(o??!a)" : "isCollapsed:!r&&(a??!i)";
+const collapseMarker = current?build33106.collapseMarker:activity.source.includes("isCollapsed:!i&&(o??!a)") ? "isCollapsed:!i&&(o??!a)" : "isCollapsed:!r&&(a??!i)";
 const collapseText = current ? (()=>{const node=parse(activity.source,{ecmaVersion:"latest"}).body[0].expression.arguments[2].properties.find(p=>p.key.name==="P").value;return activity.source.slice(node.start,node.end)})() : functionAt(activity.source, containingFunctionStart(activity.source, activity.source.indexOf(collapseMarker)));
 const collapse = current ? Function(`return (${collapseText})`)() : Function(`${collapseText};return ${functionName(collapseText)}`)();
 const base = {hasFinalAssistantStarted: true, isTurnCancelled: false, hasRenderableAgentItems: true};
@@ -133,11 +134,12 @@ assert.equal(
     turn.source.includes(build9922.turn.appliedOwner) ||
     turn.source.includes(build10789.turn.appliedOwner) ||
     turn.source.includes(build11645.turn.appliedOwner) ||
-    turn.source.includes(build22943.turn.appliedOwner) || current && turn.source.includes(build30866.turn.appliedOwner),
+    turn.source.includes(build22943.turn.appliedOwner) || current && turn.source.includes(build33106.turn.appliedOwner),
   true,
   "selected policy reaches the stock collapse decision"
 );
 
+if(current)probeUnifiedReasoning33106(extracted);
 process.stdout.write("reasoning retention behavioral probe passed\n");
 
 function uniqueSource(predicate, label) {

@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import {parse} from "acorn";
 
-export function probeAttribution30866(source, helper) {
-  assert.ok(source.includes('c=n("Q840")') && source.includes('tc=n("tl5a")'), "state bindings refer to the actual stock modules");
-  assert.ok(source.includes('const MTKtitleAtom=tc.HX,MTKsourceThreadAtom=tc.ok,MTKcrossTaskState=c;'), "title and source metadata use their stock exports");
-  const node = parse(source, {ecmaVersion: "latest"}).body.find(node => node.type === "FunctionDeclaration" && node.id.name === "eX");
+export function probeAttribution33106(source, helper) {
+  assert.ok(source.includes('c=n("Q840")') && source.includes('tm=n("tl5a")'), "state bindings refer to the actual stock modules");
+  assert.ok(source.includes('const MTKtitleAtom=tm.HX,MTKsourceThreadAtom=tm.ok,MTKcrossTaskState=c;'), "title and source metadata use their stock exports");
+  const node = parse(source, {ecmaVersion: "latest"}).body.find(node => node.type === "FunctionDeclaration" && node.id.name === "e2");
   assert.ok(node, "delegated-message component owner");
   const component = source.slice(node.start, node.end);
   const titleAtom = Symbol("title"), metadataAtom = Symbol("source metadata");
-  const cacheSize=component.includes("r=(0,i.c)(16)")?16:14;
+  const cacheSize=component.includes("r=(0,i.c)(17)")?17:15;
   const cache = Array(cacheSize).fill(Symbol.for("react.memo_cache_sentinel"));
   let title = "Ada — Coordination", summary = {cwd: "/projects/source"};
   const navigate = route => { assert.equal(route, "/local/source-id"); };
@@ -19,8 +19,8 @@ export function probeAttribution30866(source, helper) {
     return summary == null ? null : {summary};
   }};
   const jsx = {Fragment: "fragment", jsx: (type, props) => ({type, props}), jsxs: (type, props) => ({type, props})};
-  const values={i:{c(size){assert.equal(size,cacheSize);return cache}},MTKcrossTaskState:state,a:jsx,p:{Zp:()=>navigate},eJ:{C:"Codex"},eY:{A:"app"},eG:{B:"asset"},eQ:{A:"app"},F:{bF:"app"},m:{A:"translated-label"},Y:"bubble-wrapper",MTKtitleAtom:titleAtom,MTKsourceThreadAtom:metadataAtom,MTKtinrelayPointerNode:()=>null};
-  const render=Function(...Object.keys(values),`${helper};${component};return eX`)(...Object.values(values));
+  const values={i:{c(size){assert.equal(size,cacheSize);return cache}},MTKcrossTaskState:state,a:jsx,p:{Zp:()=>navigate},d:{JXB:id=>id},e1:{v:(id,host)=>{assert.equal(host,"local");return "/local/"+id}},eY:{C:"Codex"},e0:{A:"app"},eZ:{B:"asset"},eX:{A:"app"},F:{bF:"app"},m:{A:"translated-label"},ee:"bubble-wrapper",MTKtitleAtom:titleAtom,MTKsourceThreadAtom:metadataAtom,MTKtinrelayPointerNode:()=>null};
+  const render=Function(...Object.keys(values),`${helper};${component};return e2`)(...Object.values(values));
   const props = {conversationId: "receiver-id", sourceThreadId: "source-id", message: "test", sentAtMs: 1, cwd: "/projects/receiver", hostId: "local"};
   let result = render(props);
   assert.equal(result.props.label.props.children.at(-1).props.children, "Ada");
@@ -34,5 +34,5 @@ export function probeAttribution30866(source, helper) {
   summary = null;
   result = render(props);
   assert.equal(result.props.label.props.children.at(-1).props.children, title, "missing source metadata does not borrow the receiver's project");
-  console.log("build-30866 cross-task attribution behavior probe passed");
+  console.log("build-33106 cross-task attribution behavior probe passed");
 }

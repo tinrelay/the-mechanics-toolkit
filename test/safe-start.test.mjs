@@ -431,6 +431,16 @@ try {
   assert.equal(fs.readFileSync(path.join(knownGoodApp, "payload"), "utf8"), "known-good",
     "replacement preserves its verified source");
   assert.equal(restored.archiveSha256, sourceReceipt.archiveSha256);
+  const splitReceipt = {...sourceReceipt,rendererArchiveSha256:"c".repeat(64)};
+  const splitInspection = {...fakeInspector(),rendererArchive:{sha256:"c".repeat(64)}};
+  const verifiedSplit = verifiedApplicationSource(knownGoodApp,replacementTarget,{
+    platform:"darwin",appInspector:()=>splitInspection});
+  assert.equal(verifiedSplit.rendererArchiveSha256,splitReceipt.rendererArchiveSha256,
+    "arming a split application records the renderer payload identity");
+  assert.throws(() => replaceApplicationWithVerifiedSource({targetApp:replacementTarget,source:splitReceipt,
+    appInspector:()=>({...splitInspection,rendererArchive:{sha256:"d".repeat(64)}}),
+    processRunner(){throw new Error("copy must not start");}}),/no longer matches/,
+    "a changed renderer cannot satisfy an armed native-only application identity");
 
   const retentionRoot = path.join(scratch, "retention");
   const retainedIncident = path.join(retentionRoot, "current");

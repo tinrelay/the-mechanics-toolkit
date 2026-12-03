@@ -1,10 +1,50 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.34` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.37` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.37
+
+The macOS target advances to Codex Desktop `26.1123.101703` / build `33106`, bundled stock CLI
+`0.173.0-alpha.4.1`. Native code and renderer code now occupy separate `app.asar` and `webview.asar`
+archives. Inspection, staging, seals and supervised replacement verify both. Keep the complete
+fleet, persistent signing identity and stock CLI; the local compaction repair remains inactive.
+Ubuntu, Fedora and Windows keep their existing targets in the current build matrix.
+
+Local instruction replacements share `~/.codex/overrides/`. Use `.override.md` for local policy
+and `.default.md` for generated upstream snapshots, so `*.override.md` selects only replacements.
+At adoption, move a legacy root `app-context.md` to `overrides/app-context.override.md`, preserving
+its contents, default snapshot and optional state file. If replacements already live in
+`overrides/`, rename their plain `.md` suffix to `.override.md`. Preserve scheduling and
+chat-creation edits. Keep old active filenames until the new loader is successfully adopted,
+then remove them after reconciling intervening edits. No runtime fallback or compatibility reader
+is included. See [Local instruction overrides](docs/local-instruction-overrides.md).
+
+Both native MCP catalogs support exact app-tool description replacements. The messaging example
+permits routine coordination and later acknowledgments, progress and results within authorized
+work, without per-message permission. Schemas, approval metadata and execution remain unchanged.
+Every previously observed tool is checked for upstream description changes, including tools
+without replacements. Reads occur on catalog requests, but unchanged files are not rewritten.
+New tools establish quiet baselines. Changes remain in one nonmodal review window, each with its
+own **OK**, while the main chat stays usable. Closing or failed display does not acknowledge a
+change. The window waits for page-load completion and row insertion before showing itself.
+
+Named waits stay outside collapsed activity and keep their names/colors. Native task receipts
+stay at their send positions, with saved fallback only when their original call is absent.
+TinRelay capture reads the native transcript and hydrates deferred stdout without depending on
+mounted command rows; its prefilter also recognizes shell-quoted executable names. Strict
+acceptance JSON and matching observer evidence remain required. Room colors and sigils prefer a
+resolved conversation ID over a retained pending client key.
+
+Reasoning retention reaches the unified timeline while preserving manual folds. It cannot display
+public summaries absent from the response. The optional client-wide
+`model_reasoning_summary = "auto"` requests future summaries across compatible models; TMTK does
+not set it automatically. Completion/next-turn retention and manual folding remain an explicit
+live acceptance gap. Notice display, native send/ACK/later return, named waits, room styling and
+TinRelay reconstruction/order have current live evidence in the [macOS receipt](qualification/macos.md).
 
 ## 0.2.34
 
@@ -108,8 +148,8 @@ adds an optional whole-block file override, a refreshable default snapshot and a
 when bundled instruction text changes. The default macOS fleet now selects 18 patches; adding
 the optional Computer Use repair selects 19. Linux and Windows selections are unchanged.
 
-After adopting the patched app, resume a chat to generate `~/.codex/app-context.default.md`.
-Copy it to `~/.codex/app-context.md`, then edit that file. These paths follow `CODEX_HOME` when set.
+After adopting the patched app, resume a chat to generate `~/.codex/overrides/app-context.default.md`.
+Copy it to `~/.codex/overrides/app-context.override.md`, then edit that file. These paths follow `CODEX_HOME` when set.
 The override is literal Markdown and applies to all app-context sections; the native wrapper and
 base instructions outside it remain intact. An absent file retains native output exactly. The app
 never overwrites edits. After creating, editing or removing the file, fully quit and relaunch the

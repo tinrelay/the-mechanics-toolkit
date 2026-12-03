@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild30866} from "../runtime-json-reload/profiles/build30866.mjs";
-import {runBuild30866} from "./profiles/build30866.mjs";
+import {matchesBuild33106} from "../runtime-json-reload/profiles/build33106.mjs";
+import {runBuild33106} from "./profiles/build33106.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -23,7 +23,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: wait-thread-roster/patch.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if(matchesBuild30866(root)){console.log(JSON.stringify(runBuild30866({root,command,buildHelper})));process.exit(0);}
+if(matchesBuild33106(root)){console.log(JSON.stringify(runBuild33106({root,command,buildHelper})));process.exit(0);}
 
 const assets = path.join(root, "webview/assets");
 const target = uniqueOwner();

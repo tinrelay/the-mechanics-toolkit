@@ -21,16 +21,25 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.34` supports macOS Desktop `26.1120.50957` / build `30866`. Source turns now capture
-accepted TinRelay sends even when command activity never mounts. It retains the outgoing
-task-receipt repair and preserves main-app Screen Recording consent across
-same-signer updates. Protected menus, wait colors and TinRelay order remain. The stock CLI,
-Computer Use repair and native browser launch retain their existing contracts. Static candidate
-qualification and live acceptance remain separate.
+TMTK `0.2.37` targets macOS Desktop `26.1123.101703` / build `33106`. It preserves the new
+separate native and renderer archives and verifies both throughout staging and supervised
+replacement. The outgoing task and TinRelay source-turn fixes carry forward, alongside protected
+menus, wait colors, room styling and stable macOS permission identity. The bundled CLI is stock
+`0.173.0-alpha.4.1`; the local compaction repair remains inactive. Candidate proof and live
+acceptance remain separate.
+Local instruction replacements now share `~/.codex/overrides/`, including exact app-tool
+descriptions and upstream snapshots; see [setup and migration](docs/local-instruction-overrides.md).
+Local policy uses `.override.md`, and upstream snapshots use `.default.md`. Every previously seen
+tool's upstream changes produce a persistent nonmodal notice with its own OK, even without a local
+override. The main chat remains usable while notices are open.
+Resolved chats now use their canonical identity for room colors and sigils even when Codex retains
+a pending client key. Exact-task reasoning retention also covers the unified timeline's groups;
+manual folds remain available. Neither change creates public reasoning summaries the provider
+did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1120.50957`, build `30866` | TinRelay source-turn correction: signed proof and full checks passed; restart pending. |
+| macOS ARM64 application | `26.1123.101703`, build `33106` | Room, messaging, named waits, radio reconstruction/order and notice display accepted. Reasoning completion/manual-fold check remains pending. |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |
@@ -53,14 +62,14 @@ before porting or adopting a candidate.
 The optional macOS Computer Use repair preserves the existing helper permission identity. Its
 private-socket vendor-Node and unsigned-client checks retain earlier evidence; native accessibility
 and dedicated Chrome create/read/close retain evidence from the preceding accepted build; neither
-has a new live result for this candidate. Protected-menu behavior has packaged probes; manual
+has a new live result for this release. Protected-menu behavior has packaged probes; manual
 menu checks remain pending.
 The optional native repair requires a persistent local signing certificate and first-transition macOS
 consent; ordinary same-identity updates preserve those grants.
 Main-app Screen Recording consent is separate from helper consent. Verified replacement handles
 main-app signer transitions; [stable signing](docs/macos-local-signing.md) explains stale-grant
 repair and capture qualification.
-The default macOS example selects 18 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0234).
+The default macOS example selects 18 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0237).
 
 ## Ordinary use
 

@@ -505,6 +505,7 @@ export function replaceApplicationWithVerifiedSource({
       version: verifiedSource.version,
       build: verifiedSource.build,
       archiveSha256: verifiedSource.archiveSha256,
+      ...(verifiedSource.rendererArchiveSha256 == null ? {} : {rendererArchiveSha256:verifiedSource.rendererArchiveSha256}),
       screenCapturePermission
     };
   } catch (error) {
@@ -531,10 +532,12 @@ function requireVerifiedSourceMatch(inspection, expected, label) {
   const actual = {
     version: inspection.version,
     build: inspection.build,
-    archiveSha256: inspection.archive?.sha256
+    archiveSha256: inspection.archive?.sha256,
+    rendererArchiveSha256: inspection.rendererArchive?.sha256 ?? null
   };
   for (const key of Object.keys(actual)) {
-    if (typeof expected?.[key] !== "string" || actual[key] !== expected[key]) {
+    if (actual[key] !== (key === "rendererArchiveSha256" ? expected?.[key] ?? null : expected?.[key]) ||
+        (key !== "rendererArchiveSha256" && typeof expected?.[key] !== "string")) {
       throw new Error(`${label} no longer matches the app verified when the restart was armed`);
     }
   }

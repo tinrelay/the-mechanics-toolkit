@@ -15,6 +15,88 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.37 — Desktop 33106 release
+
+Target: Codex Desktop `26.1123.101703` / build `33106`, 18 default patches or 19 with the optional
+Computer Use repair. Official ARM64 [vendor ZIP](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1123.101703.zip), published December 3, length 654270604, SHA256
+`272edeae16bc702b6e25eeb040153b10cde26604645e8af14ee9ded0bc8fe34a`.
+Sparkle Ed25519, OpenAI Team `2DC432GLL2`, vendor deep signature and notarization staple verified.
+Stock CLI `0.173.0-alpha.4.1`, SHA256
+`07d2b5b341ca6ec990d603d0ad616dfb7722c59e04bdc8bcce0de254ba089f38`.
+The local compaction source repair remains inactive.
+
+The vendor's native `app.asar` SHA256 is
+`8d05f03fdb181ba648e84dd6f28f8d4dd6a36f6bf6a9d250ec9cd9630c70718b`;
+its separate `webview.asar` SHA256 is
+`5609ffc31be92c3fea3193bec625386595bdb74b84c48916c096d6ebe191c578`.
+The final installed native ASAR is
+`4400159a36309afa108e13e76c7ce6238e3b6f11473d93a42a70ebff045bfd8d`;
+the final installed renderer ASAR is
+`68c7afe950780052b1d40075ae9ff679234f0cd27792703ce1acc11461df4c2f`.
+These runtime bytes were qualified under the development package number 0.2.36; the release bump
+to 0.2.37 changes repository metadata/documentation, not the transforms or accepted app bytes.
+
+### Static and transition proof
+
+The complete signed 19-patch fleet passed composed probes, initializer/export activation, changed-source
+syntax, byte-identical second application, separate repacking, all post-repack probes, both plist
+seals, the combined framework digest, signature and native payload preservation. The source package
+stayed untouched. Canonical hashes matched after supervised adoption and the renderer reached
+readiness. Same-signer ScreenCapture permission was preserved; no auth/profile/history reset was
+performed. The incident's transaction-only rollback and adopted loose candidate were removed.
+
+The final scope/export audit covered 46 files, 58 changed factories and 208 added imported-member uses,
+with no newly unbound names, duplicate patch declarations or missing exports. It also checked the
+native instruction helper's actual 35623 catalog binding. Regression fixtures cover renderer-only
+tampering, archive ambiguity, combined seals, rollback identity and unchanged native payloads.
+A pre-adoption Dock projection probe caught stale aliases and now tests the actual work/chat
+counter owner. The release checks are `npm run check`, full `npm test`, repository hygiene and
+whitespace validation; Linux production package-stage fixtures are platform-skipped on macOS.
+
+### Live evidence
+
+- A named native send received a direct task-message ACK and a later result. Both chats inspected
+  the actually supplied messaging description, independently confirming routine authorized
+  coordination and later returns without per-message permission. This is delivery evidence, not
+  merely an override-file read.
+- The outgoing task card was visible. Named waits appeared outside grouping: the operator saw the
+  restored running name, and completed rows had the correct purple name, pointer cursor and route.
+- The affected chat's background and sigil were accepted by the operator. Runtime diagnosis showed
+  a retained pending client key masking the resolved conversation ID; packaged tests cover that
+  transition, sidebar title fallback, mark clearing and exact-ID behavior without a sidebar row.
+- TinRelay accepted and returned a fresh self-transmission. Its outgoing card preceded the incoming
+  card, remained visible after turn completion and restart, and was outside collapsed activity.
+  The command-hydration regression includes the native shell-quoted executable shape that the old
+  prefilter skipped. Acceptance JSON and observer matching remain strict.
+- An unoverridden-tool change generated the persistent nonmodal notice through the actual bundled
+  MCP server/catalog. The operator could type in the main chat while it remained open. A two-entry
+  live test exercised each real OK: accepting one left the other pending, and the last OK closed
+  the window. All synthetic acknowledgment fingerprints were restored.
+- The first notice prototype skipped its rows when Electron's load event preceded clearing its
+  loading flag. The corrected helper uses the loadURL promise, awaits row insertion before showing
+  inactive, and declares its title. Its regression reproduces the inconvenient event ordering.
+  After corrected adoption the operator reported “Worked. Awesome.” during the announced display
+  test. Count this as operator acceptance. Automated immediate target discovery found no window;
+  that attempt is not reported as an automated first-load pass. A later inventory found no notice
+  remaining. The bounded diagnostic now permits asynchronous target discovery.
+
+### Remaining boundaries
+
+Some fresh turns delivered nonempty public summaries; other short turns did not. Summary generation
+is separate from display retention. The unified-timeline retention policy passed packaged default,
+manual-fold/reopen, remount and roster-update probes, but completion/next-turn/manual-fold live
+acceptance is still pending. No encrypted reasoning was exposed or decrypted.
+
+The current fresh radio send's restart reconstruction is qualified, not every older unloaded-history
+case. Manual protected-menu and fresh accessibility/capture/Chrome tours were not repeated; their
+packaged probes or explicitly unchanged earlier evidence remain identified in the extraction ledger.
+No real compaction boundary was deliberately induced for this release, and broader handled-input
+replay correctness is not claimed. Windows and Linux keep their existing targets and receipts.
+
+The workbench retains one official compressed vendor ZIP and compact proof. No extracted vendor
+application, superseded candidate or transaction rollback remains. Local replacements use only
+`overrides/*.override.md`; obsolete local replacement names were removed after successful adoption.
+
 ## TMTK 0.2.34 — source-turn ownership of TinRelay capture
 
 Target remains `26.1120.50957` / build `30866`. The installed app is still the accepted 0.2.33

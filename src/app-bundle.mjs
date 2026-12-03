@@ -31,17 +31,17 @@ function inspectMacosAppBundle(app, {verifySignature}) {
     throw new Error(`Refusing non-Codex application bundle: ${identifier}`);
   }
 
-  const algorithm = plist(info, "Print :ElectronAsarIntegrity:Resources/app.asar:algorithm");
-  if (algorithm !== "SHA256") {
-    throw new Error(`Unsupported ASAR integrity algorithm: ${algorithm}`);
+  const result = spawnSync("/usr/bin/plutil", ["-extract", "ElectronAsarIntegrity", "json", "-o", "-", info], {encoding:"utf8"});
+  if (result.status !== 0) throw new Error("Could not read ElectronAsarIntegrity from Info.plist");
+  const entries = JSON.parse(result.stdout);
+  if (entries == null || typeof entries !== "object" || Array.isArray(entries) ||
+      Object.keys(entries).some(key => !["Resources/app.asar", "Resources/webview.asar"].includes(key))) {
+    throw new Error("Unknown ElectronAsarIntegrity archive layout");
   }
-
-  const expectedHash = plist(info, "Print :ElectronAsarIntegrity:Resources/app.asar:hash");
-  if (!/^[0-9a-f]{64}$/.test(expectedHash)) {
-    throw new Error("ElectronAsarIntegrity contains an invalid SHA-256 value");
-  }
-
-  const actualHash = asarHeaderSha256(archive);
+  const native = inspectMacosArchive(archive, entries["Resources/app.asar"]);
+  const rendererPath = path.join(resolvedApp,"Contents/Resources/webview.asar");
+  const renderer = entries["Resources/webview.asar"] != null || fs.existsSync(rendererPath)
+    ? inspectMacosArchive(rendererPath,entries["Resources/webview.asar"]) : null;
   return {
     app: resolvedApp,
     identifier,
@@ -49,16 +49,25 @@ function inspectMacosAppBundle(app, {verifySignature}) {
     build: plist(info, "Print :CFBundleVersion"),
     archive: {
       path: archive,
-      sha256: sha256File(archive)
+      sha256: native.sha256
     },
     asarIntegrity: {
-      state: expectedHash === actualHash ? "valid" : "mismatch",
-      algorithm,
-      expectedHash,
-      actualHash
+      ...native.asarIntegrity,
+      state: native.asarIntegrity.state === "valid" && (renderer == null || renderer.asarIntegrity.state === "valid")
+        ? "valid" : "mismatch"
     },
+    ...(renderer == null ? {} : {rendererArchive: renderer}),
     signature: verifySignature ? inspectSignature(resolvedApp) : { state: "not-checked" }
   };
+}
+
+function inspectMacosArchive(file, seal) {
+  requireFile(file, path.basename(file));
+  if (seal?.algorithm !== "SHA256") throw new Error(`Unsupported ASAR integrity algorithm for ${path.basename(file)}`);
+  if (!/^[0-9a-f]{64}$/.test(seal.hash)) throw new Error("ElectronAsarIntegrity contains an invalid SHA-256 value");
+  const actualHash = asarHeaderSha256(file);
+  return {path:file,sha256:sha256File(file),asarIntegrity:{state:seal.hash === actualHash ? "valid" : "mismatch",
+    algorithm:seal.algorithm,expectedHash:seal.hash,actualHash}};
 }
 
 function inspectLinuxApplication(app) {

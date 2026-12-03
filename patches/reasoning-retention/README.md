@@ -40,7 +40,12 @@ The palette loader validates and publishes the exact-ID decision through a tiny 
 subscription. The local turn renderer subscribes and adds that decision to the stock
 `preventAutoCollapse` prop on the agent-activity component. On older supported platforms, the conversation thread also suppresses a separate next-turn
 auto-collapse write. The current macOS renderer has removed that effect, so its profile carries
-only the turn-level policy. Human collapse and reopen actions still use the stock persisted state.
+the turn-level policy. The unified timeline bypasses the legacy activity component, so its group
+disclosure independently subscribes to the same exact-task policy. It opens opted-in groups by
+default and records explicit manual folds beside the native expanded-group keys in the existing
+turn scope. That distinction is needed because the native set otherwise represents both an
+untouched default and a manual fold as the absence of an expanded key. No separate store or
+history is added. Unscoped disclosures retain the native local toggle. Manual fold/reopen still wins.
 
 The transform also verifies the upstream collapse contract: `preventAutoCollapse` affects the
 default completed state, while an explicit persisted collapse still wins. It patches the automatic
@@ -64,6 +69,16 @@ retention, preserved manual collapse, module syntax, and byte-identical second a
 
 Fleet-level live acceptance and remaining boundaries belong in the
 [extraction ledger](../../docs/extraction-ledger.md).
+
+The current packaged probe exercises the actual unified disclosure and native scope writer:
+default expansion, ordinary groups, manual fold/reopen, remount and policy changes. Its default
+expansion assertion fails on the earlier current-macOS patch that reached only the legacy component.
+
+An empty Thinking label may have no public summary behind it. This patch neither generates nor
+decrypts reasoning. Codex supports the client-wide `model_reasoning_summary = "auto"` setting for
+future public summaries; this is distinct from reasoning effort and from display retention.
+See the [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
+Loaded sessions may need fresh instruction/config delivery; verify an actual future response.
 
 ## Non-goals
 

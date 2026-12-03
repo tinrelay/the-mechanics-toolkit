@@ -43,13 +43,28 @@ try {
     "mismatch"
   );
 
+  const renderer = path.join(resources, "webview.asar");
+  const rendererHeader = writeFixtureAsar(renderer, '{"files":{"renderer":{"size":0,"offset":"0"}}}');
+  const rendererHash = crypto.createHash("sha256").update(rendererHeader).digest("hex");
+  writeInfo(path.join(contents,"Info.plist"),"com.openai.codex",headerHash,rendererHash);
+  const split = inspectAppBundle(app,{verifySignature:false});
+  assert.equal(split.rendererArchive?.asarIntegrity.state,"valid","inspect the separate renderer archive");
+  assert.match(split.rendererArchive.sha256,/^[0-9a-f]{64}$/);
+  writeInfo(path.join(contents,"Info.plist"),"com.openai.codex",headerHash,"0".repeat(64));
+  assert.equal(inspectAppBundle(app,{verifySignature:false}).asarIntegrity.state,"mismatch",
+    "renderer seal failure cannot pass overall application integrity");
+  writeInfo(path.join(contents,"Info.plist"),"com.openai.codex",headerHash,rendererHash);
+  fs.unlinkSync(renderer);
+  assert.throws(() => inspectAppBundle(app,{verifySignature:false}),/webview.asar/,
+    "a declared renderer archive must exist");
+
   process.stdout.write("application bundle inspection probe passed\n");
 } finally {
   fs.rmSync(scratch, { recursive: true, force: true });
 }
 
-function writeFixtureAsar(file) {
-  const header = Buffer.from('{"files":{}}');
+function writeFixtureAsar(file, text = '{"files":{}}') {
+  const header = Buffer.from(text);
   const headerPayload = Buffer.alloc(align4(4 + header.length));
   headerPayload.writeUInt32LE(header.length, 0);
   header.copy(headerPayload, 4);
@@ -63,7 +78,7 @@ function writeFixtureAsar(file) {
   return header;
 }
 
-function writeInfo(file, identifier, hash) {
+function writeInfo(file, identifier, hash, rendererHash = null) {
   fs.writeFileSync(file, `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -75,6 +90,7 @@ function writeInfo(file, identifier, hash) {
       <key>algorithm</key><string>SHA256</string>
       <key>hash</key><string>${hash}</string>
     </dict>
+    ${rendererHash == null ? "" : `<key>Resources/webview.asar</key><dict><key>algorithm</key><string>SHA256</string><key>hash</key><string>${rendererHash}</string></dict>`}
   </dict>
 </dict></plist>
 `);
