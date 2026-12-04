@@ -26,7 +26,6 @@ bubble. It does not tint the whole turn, dim text, or remove the source-task lin
 Incoming task messages and their sender labels remain right-aligned. In the current renderer, the native
 `end` alignment retains Codex's constrained bubble width; the native `start` mode is full-width.
 
-![A delegated Codex message labeled Sent by The Mechanic above its source-colored bubble](cross-task-attribution.png)
 
 *The sender is visible at the point where provenance matters.*
 

@@ -4,9 +4,7 @@ import {runBuild33106} from "./profiles/build33106.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { linuxBuild9771, linuxBuild10954 } from "./profiles/linux.mjs";
-
-
+import {linuxBuild10954} from "./profiles/linux.mjs";
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -35,55 +33,7 @@ const build9647Component = {
     "t[45]=G,t[46]=U,t[47]=Ke,t[152]=MTKbubbleStyleOverride,t[48]=q"
   ]
 };
-const build9922Component = {
-  delegation: "oy", delegationCache: "sy", delegationJsx: "cy",
-  wrapper: "Zv", wrapperCache: "Qv", wrapperJsx: "$v",
-  bubble: "yt", wrapperBubble: "pp", bubbleCache: "xt", collapsedLines: "ey",
-  bubbleCacheSize: 153,
-  externalBubble: true,
-  bubbleOwner: [
-    "turnId:C,cwd:w,hostId:T}=e,",
-    "turnId:C,cwd:w,hostId:T,messageBubbleStyle:MTKbubbleStyleOverride}=e,"
-  ],
-  bubbleDependency: [
-    "t[45]!==I||t[46]!==K||t[47]!==W||t[48]!==Ke){",
-    "t[45]!==I||t[46]!==K||t[47]!==W||t[48]!==Ke||t[153]!==MTKbubbleStyleOverride){"
-  ],
-  bubbleStorage: [
-    "t[45]=I,t[46]=K,t[47]=W,t[48]=Ke,t[49]=J",
-    "t[45]=I,t[46]=K,t[47]=W,t[48]=Ke,t[153]=MTKbubbleStyleOverride,t[49]=J"
-  ]
-};
-const build10789Component = {
-  delegation: "_v", delegationCache: "vv", delegationJsx: "yv",
-  wrapper: "cv", wrapperCache: "lv", wrapperJsx: "uv",
-  bubble: "yt", wrapperBubble: "jf", bubbleCache: "xt", collapsedLines: "dv",
-  bubbleCacheSize: 153,
-  externalBubble: true,
-  bubbleOwner: [
-    "turnId:D,cwd:O,hostId:k}=e,",
-    "turnId:D,cwd:O,hostId:k,messageBubbleStyle:MTKbubbleStyleOverride}=e,"
-  ],
-  bubbleDependency: [
-    "t[47]!==ze||t[48]!==Xe){",
-    "t[47]!==ze||t[48]!==Xe||t[153]!==MTKbubbleStyleOverride){"
-  ],
-  bubbleStorage: [
-    "t[47]=ze,t[48]=Xe,t[49]=q",
-    "t[47]=ze,t[48]=Xe,t[153]=MTKbubbleStyleOverride,t[49]=q"
-  ]
-};
-const build11645Component = {
-  delegation: "_y", delegationCache: "vy", delegationJsx: "yy",
-  wrapper: "iy", wrapperCache: "ay", wrapperJsx: "oy",
-  bubble: "Ot", wrapperBubble: "Bf", bubbleCache: "At", collapsedLines: "sy",
-  bubbleCacheSize: 160, bubbleDirect: true, externalBubble: true,
-  bubbleOwner: [
-    "turnId:E,cwd:D,hostId:we}=e,",
-    "turnId:E,cwd:D,hostId:we,messageBubbleStyle:MTKbubbleStyleOverride}=e,"
-  ],
-  labelVar: "m", iconVar: "p", clickVar: "h", resultVar: "g"
-};
+
 if (matchesBuild33106(root)) {
   process.stdout.write(`${JSON.stringify(runBuild33106({root, command, currentHelper, attributionLabel}), null, 2)}\n`);
   process.exit(0);
@@ -216,8 +166,7 @@ function inspectPristine(source, externalBubbleSource = null) {
     }
     return {delegation, wrapper, profile: {nativeAlignment: true}};
   }
-  const profile = [build11645Component, linuxBuild10954.component, build10789Component, build9922Component,
-    linuxBuild9771.component, build9647Component].find(candidate =>
+  const profile = [linuxBuild10954.component, build9647Component].find(candidate =>
     delegation.text.startsWith(`function ${candidate.delegation}(`) &&
     (candidate.externalBubble ? externalBubbleSource?.includes(`function ${candidate.bubble}(`) : source.includes(`function ${candidate.bubble}(`)) &&
     (candidate.wrapperBubble == null || owner.bubbleLocal === candidate.wrapperBubble) &&
@@ -382,74 +331,8 @@ function resolveImports(ownerSource, ownerFile) {
   const appInitialFile = ownedImport(ownerFile, initialImport.groups.relative);
   const appPrimary = fs.readFileSync(appPrimaryFile, "utf8");
   const appInitial = fs.readFileSync(appInitialFile, "utf8");
-  if (appInitial.includes("bVs=K(Q,(e,{get:t})=>{if(e==null)return null;") &&
-      appInitial.includes("NW=K(Q,(e,{get:t})=>{let n=lx(e);switch(n?.kind){case`local`:") &&
-      appInitial.includes("vVs({...i,localTitle:a})") &&
-      appInitial.includes('function sx(e){return`')) {
-    const sharedImport = uniqueMatch(ownerSource,
-      /import\{(?<specifiers>[^}]+)\}from"(?<relative>\.\/app-shared-[^"]+\.js)";/g,
-      "app-shared import");
-    for (const binding of ["oTt as Is", "klt as Q"]) {
-      if (!appInitial.includes(binding)) throw new Error(`Upstream changed: build-22530 store binding ${binding}`);
-    }
-    return {
-      before: initialImport[0],
-      after: `import{${initialImport.groups.specifiers},${exportedAs(appInitial, "bVs")} as MTKtitleAtom,${exportedAs(appInitial, "NW")} as MTKsourceTaskAtom,${exportedAs(appInitial, "sx")} as MTKsourceLocalKey}from"${initialImport.groups.relative}";`,
-      sharedImport: {
-        before: sharedImport[0],
-        after: `import{${sharedImport.groups.specifiers},oTt as MTKcrossTaskStoreHook,klt as MTKcrossTaskStoreScope}from"${sharedImport.groups.relative}";`
-      }
-    };
-  }
-  if (appInitial.includes("l2i=to(Q,(e,{get:t})=>{if(e==null)return null;") &&
-      appInitial.includes("s2i({...n,localTitle:r})") &&
-      (appInitial.includes("function _0a(){let e=(0,b0a.c)(12),t=Jl(Q),") ||
-        appInitial.includes("function _0a(){MTKuseAgentRoster();let e=(0,b0a.c)(12),t=Jl(Q),"))) {
-    const sharedImport = uniqueMatch(ownerSource,
-      /import\{(?<specifiers>[^}]+)\}from"(?<relative>\.\/app-shared-[^"]+\.js)";/g,
-      "app-shared import");
-    if (!appInitial.includes("cUt as Jl") || !appInitial.includes("tSt as Q")) {
-      throw new Error("Upstream changed: build-11645 store binding is missing");
-    }
-    if (!appInitial.includes("zA=to(Q,(e,{get:t})=>{let n=zd(e);switch(n?.kind){case`local`:") ||
-        !fs.readFileSync(ownedImport(ownerFile, sharedImport.groups.relative), "utf8").includes("u8 as Tk")) {
-      throw new Error("Upstream changed: build-11645 source task lookup is missing");
-    }
-    return {
-      before: initialImport[0],
-      after: `import{${initialImport.groups.specifiers},${exportedAs(appInitial, "l2i")} as MTKtitleAtom,${exportedAs(appInitial, "zA")} as MTKsourceTaskAtom}from"${initialImport.groups.relative}";`,
-      storeHook: "MTKcrossTaskStoreHook",
-      storeScope: "MTKcrossTaskStoreScope",
-      sharedImport: {
-        before: sharedImport[0],
-        after: `import{${sharedImport.groups.specifiers},cUt as MTKcrossTaskStoreHook,tSt as MTKcrossTaskStoreScope,Tk as MTKsourceLocalKey}from"${sharedImport.groups.relative}";`
-      }
-    };
-  }
-  if (appInitial.includes("yBs=ns(X,(e,{get:t})=>") &&
-      appInitial.includes("_Bs({...n,localTitle:r})") &&
-      appInitial.includes("function Bzc(){let e=(0,Uzc.c)(12),t=jr(X),")) {
-    const sharedImport = uniqueMatch(ownerSource,
-      /import\{(?<specifiers>[^}]+)\}from"(?<relative>\.\/app-shared-[^"]+\.js)";/g,
-      "app-shared import");
-    if (!appInitial.includes("LX as jr") || !appInitial.includes("ZI as X")) {
-      throw new Error("Upstream changed: build-10789 store binding is missing");
-    }
-    if (!appInitial.includes("kF=ns(X,") || !appInitial.includes("function Hw(")) {
-      throw new Error("Upstream changed: build-10789 source task lookup is missing");
-    }
-    return {
-      before: initialImport[0],
-      after: `import{${initialImport.groups.specifiers},${exportedAs(appInitial, "yBs")} as MTKtitleAtom,${exportedAs(appInitial, "kF")} as MTKsourceTaskAtom,${exportedAs(appInitial, "Hw")} as MTKsourceLocalKey}from"${initialImport.groups.relative}";`,
-      storeHook: "MTKcrossTaskStoreHook",
-      storeScope: "MTKcrossTaskStoreScope",
-      sharedImport: {
-        before: sharedImport[0],
-        after: `import{${sharedImport.groups.specifiers},LX as MTKcrossTaskStoreHook,ZI as MTKcrossTaskStoreScope}from"${sharedImport.groups.relative}";`
-      }
-    };
-  }
-  const linuxSelector = [linuxBuild10954.titleSelector, linuxBuild9771.titleSelector].find(selector =>
+
+  const linuxSelector = [linuxBuild10954.titleSelector].find(selector =>
     appInitial.includes(selector.atomOwner) &&
     appInitial.includes(selector.helperOwner) &&
     appInitial.includes(selector.storeOwner));
@@ -485,19 +368,7 @@ function resolveImports(ownerSource, ownerFile) {
       storeScope: importedLocal(initialImport.groups.specifiers, exportedAs(appInitial, linuxSelector.storeScope))
     };
   }
-  if (appInitial.includes("uyc=uf($,(e,{get:t})=>") &&
-      appInitial.includes("cyc({...n,localTitle:r})") &&
-      appInitial.includes("function Vvl(){let e=(0,Wvl.c)(12),t=xf($),")) {
-    if (!appInitial.includes("JF=uf($,") || !appInitial.includes("function PT(")) {
-      throw new Error("Upstream changed: build-9922 source task lookup is missing");
-    }
-    return {
-      before: initialImport[0],
-      after: `import{${initialImport.groups.specifiers},${exportedAs(appInitial, "uyc")} as MTKtitleAtom,${exportedAs(appInitial, "JF")} as MTKsourceTaskAtom,${exportedAs(appInitial, "PT")} as MTKsourceLocalKey}from"${initialImport.groups.relative}";`,
-      storeHook: importedLocal(initialImport.groups.specifiers, exportedAs(appInitial, "xf")),
-      storeScope: importedLocal(initialImport.groups.specifiers, exportedAs(appInitial, "$"))
-    };
-  }
+
   const titleMarker = appPrimary.indexOf("localTitle:r})})}));");
   if (titleMarker >= 0) {
     const beforeTitle = appPrimary.slice(Math.max(0, titleMarker - 1600), titleMarker);

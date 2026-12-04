@@ -5,14 +5,9 @@ import fs from "node:fs";
 import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner} from "../../src/main-process-asset.mjs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { build9922 } from "./profiles/build9922.mjs";
-import { build10789 } from "./profiles/build10789.mjs";
-import { build11645 } from "./profiles/build11645.mjs";
-import { build22943 } from "./profiles/build22943.mjs";
+
 import { build10954, windowsBuild10954 } from "./profiles/build10954.mjs";
-import { linuxBuild9647, linuxBuild9771, linuxBuild10954 } from "./profiles/linux.mjs";
-
-
+import {linuxBuild9647, linuxBuild10954} from "./profiles/linux.mjs";
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -107,9 +102,7 @@ function inspectState() {
   );
   if (taskImports.directSummary) ownerMarkers.push(
     "MTKoutboundThreadSummaryAtom",
-    build11645.taskImports.summaryKeyMode === "thread-id" && source.includes(build11645.taskImports.appRoot)
-      ? 't.get(MTKoutboundThreadSummaryAtom,n.threadId)?.title||('
-      : 't.get(MTKoutboundThreadSummaryAtom,{hostId:n.hostId??"local",conversationId:n.threadId})?.title||('
+    't.get(MTKoutboundThreadSummaryAtom,{hostId:n.hostId??"local",conversationId:n.threadId})?.title||('
   );
   const conversationMarkers = [
     "const MTKoutboundReceiptContract=",
@@ -137,23 +130,10 @@ function inspectState() {
   const combinedConversationSource = conversationTurnTarget === conversationTarget
     ? conversationSource : `${conversationSource}\n${conversationTurnSource}`;
   const ownerApplied = ownerMarkers.every(marker => source.includes(marker));
-  const linux = [linuxBuild10954.dynamic, linuxBuild9771.dynamic, linuxBuild9647.dynamic].find(profile =>
+  const linux = [linuxBuild10954.dynamic, linuxBuild9647.dynamic].find(profile =>
     (conversationSource.includes(profile.before) || conversationSource.includes(profile.after)) &&
       conversationSource.includes(profile.parentTurn)
   );
-  const currentBuild = [build22943, build11645, build10789, build9922].find(build =>
-    conversationSource.includes(build.dynamic.before) || conversationSource.includes(build.dynamic.after));
-  const current = currentBuild?.dynamic ?? build9922.dynamic;
-  const currentConversation = (conversationSource.includes(current.before) || conversationSource.includes(current.after)) &&
-    conversationSource.includes(current.parentTurn);
-  const currentLifecycleApplied = count(conversationSource, current.after) === 1 &&
-    count(conversationSource, current.parentAfter) === 1 &&
-    count(conversationSource, `const MTKOutboundReceiptReact=${current.react};`) === 1 &&
-    count(conversationSource, current.callDependencyAfter) === 1 &&
-    count(conversationSource, current.callBodyAfter) === 1 &&
-    count(conversationSource, current.callStorageAfter) === 1 &&
-    count(conversationSource, "ReceiptLifecycle:MTKOutboundReceiptLifecycle,") === 1 &&
-    count(conversationTurnSource, `${currentBuild?.turn.register ?? build9922.turn.register}(\`mtk-outbound-turn-receipts\``) === 1;
   const linuxConversation = linux != null;
   const linuxLifecycleApplied = linux != null && count(conversationSource, linux.after) === 1 &&
     count(conversationSource, linux.parentAfter) === 1 &&
@@ -161,7 +141,7 @@ function inspectState() {
     count(conversationSource, linux.callBodyAfter) === 1 &&
     count(conversationSource, linux.callStorageAfter) === 1 &&
     count(conversationSource, "ReceiptLifecycle:MTKOutboundReceiptLifecycle,") === 1;
-  const sourceTurnApplied = currentConversation ? currentLifecycleApplied : linuxConversation ? linuxLifecycleApplied :
+  const sourceTurnApplied = linuxConversation ? linuxLifecycleApplied :
     conversationSource.includes("sourceTurnId:w");
   const conversationApplied = conversationMarkers.every(marker => combinedConversationSource.includes(marker)) &&
     sourceTurnApplied;
@@ -307,14 +287,7 @@ function patchConversation(value, turnValue) {
     `import{${ownerImport.specifiers},MTKoutboundReceipt as MTKoutboundReceipt}from"${ownerImport.relative}";`,
     "outbound receipt component import"
   );
-  if (build11645.hostBus.newImport && value.includes(build11645.dynamic.before)) {
-    patched = addImportSpecifier(patched, `./${path.basename(build11645.taskImports.sharedModule)}`,
-      `${build11645.hostBus.exported} as MTKoutboundHostBus`, "build-11645 host bus import");
-  }
-  if (value.includes(build22943.dynamic.before)) {
-    patched = addImportSpecifier(patched, build22943.sharedModule,
-      "zRt as MTKoutboundHostBus", "build-22943 host bus import");
-  }
+
   patched = replaceOnce(patched, dynamic.functionText, dynamic.patchedFunction, "dynamic renderer context");
   patched = replaceOnce(
     patched,
@@ -369,62 +342,8 @@ function ownerImportProfile(value) {
 }
 
 function dynamicRendererProfile(value) {
-  for (const [label, build] of [["22943", build22943], ["11645", build11645], ["10789", build10789], ["9922", build9922]]) {
-  const current9922 = build.dynamic;
-  if (value.includes(current9922.before) && value.includes(current9922.call) &&
-      value.includes(current9922.parentBefore)) {
-    const start = value.indexOf(current9922.owner);
-    const owner = functionAt(value, start);
-    const patchedFunction = replaceOnce(
-      owner.text,
-      current9922.before,
-      current9922.after,
-      "build-9922 dynamic renderer context body"
-    );
-    const callIndex = value.indexOf(current9922.call);
-    const parent = containingFunction(value, callIndex);
-    if (!parent.text.startsWith(current9922.parentBefore) ||
-        !parent.text.includes(current9922.parentTurn)) {
-      throw new Error("Upstream changed: build-9922 source-turn owner is ambiguous");
-    }
-    let patchedParent = replaceOnce(
-      parent.text,
-      current9922.parentBefore,
-      current9922.parentAfter,
-      "build-9922 source-turn cache size"
-    );
-    patchedParent = replaceOnce(
-      patchedParent,
-      current9922.callDependencyBefore,
-      current9922.callDependencyAfter,
-      "build-9922 source-turn call dependency"
-    );
-    const patchedCall = current9922.call
-      .replace(current9922.callBodyBefore, current9922.callBodyAfter)
-      .replace(current9922.callStorageBefore, current9922.callStorageAfter);
-    return {
-      variant: `split-${label}`,
-      functionText: owner.text,
-      patchedFunction,
-      callText: parent.text,
-      patchedCallText: replaceOnce(
-        patchedParent,
-        current9922.call,
-        patchedCall,
-        "build-9922 source-turn call"
-      ),
-      helperBoundary: current9922.helperBoundary,
-      react: current9922.react,
-      jsx: current9922.jsx,
-      turn: build.turn
-    };
-  }
-  }
-  for (const [label, profile, build] of [
-    ["Linux build-10954", linuxBuild10954.dynamic, linuxBuild10954],
-    ["Linux build-9771", linuxBuild9771.dynamic, linuxBuild9771],
-    ["Linux build-9647", linuxBuild9647.dynamic, linuxBuild9647]
-  ]) {
+
+  for (const [label, profile, build] of [["Linux build-10954", linuxBuild10954.dynamic, linuxBuild10954], ["Linux build-9647", linuxBuild9647.dynamic, linuxBuild9647]]) {
     if (!value.includes(profile.before) || !value.includes(profile.call) ||
         !value.includes(profile.parentBefore)) continue;
     const start = value.indexOf(profile.owner);
@@ -590,18 +509,8 @@ function resolveHostBus(value) {
   if (currentShared.length === 1) {
     const source = fs.readFileSync(path.resolve(path.dirname(conversationTarget), currentShared[0].groups.relative), "utf8");
     const exportList = uniqueMatch(source, /export\{(?<specifiers>[^}]+)\}/g, "app-shared export list").groups.specifiers;
-    if (value.includes(build22943.dynamic.before) &&
-        currentShared[0].groups.relative === build22943.sharedModule &&
-        exportedAs(source, "Vg") === "zRt" && source.includes("Vg=Bg.getInstance()") &&
-        source.includes("dispatchMessage(e,t)") && source.includes("subscribe(e,t)")) {
-      return "MTKoutboundHostBus";
-    }
-    if (value.includes(build11645.dynamic.before) &&
-        currentShared[0].groups.relative === build11645.taskImports.sharedModule &&
-        exportedAs(source, "ie") === build11645.hostBus.exported &&
-        source.includes("ie=L.getInstance()") && source.includes("dispatchMessage(e,t)") &&
-        source.includes("subscribe(e,t)")) return "MTKoutboundHostBus";
-    const profiles = [build10789.hostBus, build9922.hostBus, linuxBuild9771.hostBus, linuxBuild10954.hostBus];
+
+    const profiles = [linuxBuild10954.hostBus];
     const buses = profiles.flatMap(profile => {
       const internal = [...exportList.matchAll(
         new RegExp(`(?:^|,)(?<internal>${id}) as ${escapeRegExp(profile.exported)}(?=,|$)`, "g")
@@ -955,17 +864,9 @@ function assertPersistentActivityContract(activitySource) {
     "let ce=se,le;",
     "children:[oe,de,fe,pe,ce,he]"
   ];
-  const build22943Contracts = [
-    "B=z!=null&&L.isCollapsed?z.persistentUnits:[]",
-    "persistentContent:ce,children:K",
-    "children:[oe,ue,me]"
-  ];
-  if (build22943Contracts.every(contract => value.includes(contract))) return owner;
-  if (build11645.persistentActivity.every(contract => value.includes(contract))) return owner;
-  if (build10789.persistentActivity.every(contract => value.includes(contract))) return owner;
+
   if (linuxBuild10954.persistentActivity.every(contract => value.includes(contract))) return owner;
-  if (build9922.persistentActivity.every(contract => value.includes(contract))) return owner;
-  if (linuxBuild9771.persistentActivity.every(contract => value.includes(contract))) return owner;
+
   if (linuxBuild9647.persistentActivity.every(contract => value.includes(contract))) return owner;
   if (build9647Contracts.every(contract => value.includes(contract))) return owner;
   const persistentUnits = uniqueMatch(
@@ -995,56 +896,8 @@ function resolveTaskImports(ownerSource) {
   const appInitialFile = path.resolve(path.dirname(target), importMatch.groups.relative);
   if (!appInitialFile.startsWith(path.resolve(root) + path.sep)) throw new Error("App import escaped extraction root");
   const appInitial = fs.readFileSync(appInitialFile, "utf8");
-  if (appInitial.includes("NW=K(Q,(e,{get:t})=>{let n=lx(e);") &&
-      appInitial.includes("bVs=K(Q,(e,{get:t})=>{if(e==null)return null;") &&
-      appInitial.includes("function sx(e){return") && appInitial.includes("function cx(e){return") &&
-      ["oTt as Is", "klt as Q"].every(binding => appInitial.includes(binding))) {
-    const shared = fs.readFileSync(path.resolve(path.dirname(target), build22943.sharedModule), "utf8");
-    if (exportedAs(shared, "K2e") !== "lTt" || !shared.includes("function K2e(e,t,n){") ||
-        !shared.includes("RK(GG(l,n))}")) {
-      throw new Error("Upstream changed: readable-family title hook owner is missing");
-    }
-    return {
-      before: importMatch[0],
-      after: `import{${importMatch.groups.specifiers},${exportedAs(appInitial, "NW")} as MTKoutboundTaskAtom,${exportedAs(appInitial, "bVs")} as MTKoutboundTitleAtom,${exportedAs(appInitial, "sx")} as MTKoutboundLocalThreadKey,${exportedAs(appInitial, "cx")} as MTKoutboundRemoteThreadKey}from"${importMatch.groups.relative}";`,
-      sharedModule: build22943.sharedModule,
-      sharedHookExport: "oTt",
-      sharedScopeExport: "klt",
-      sharedTitleHookExport: "lTt",
-      reactiveTitle: true
-    };
-  }
-  const current11645 = build11645.taskImports;
-  if (appInitial.includes(current11645.appRoot) && appInitial.includes(current11645.taskOwner) &&
-      appInitial.includes(current11645.threadSummaryOwner) && appInitial.includes(current11645.threadKeyOwner) &&
-      appInitial.includes(`from"${current11645.sharedModule}"`)) {
-    const sharedFile = path.resolve(path.dirname(target), current11645.sharedModule);
-    if (!sharedFile.startsWith(path.resolve(root) + path.sep)) throw new Error("Shared task import escaped extraction root");
-    const shared = fs.readFileSync(sharedFile, "utf8");
-    for (const owner of ["function u8(e){return", "function pFr(e){return", "u8 as Tk", "pFr as Ek",
-      "gk as dUt"]) {
-      if (!shared.includes(owner)) throw new Error("Upstream changed: build-11645 thread key owner is missing");
-    }
-    if (!appInitial.includes("l2i=to(Q,(e,{get:t})=>{if(e==null)return null;")) {
-      throw new Error("Upstream changed: build-11645 live title owner is missing");
-    }
-    const additions = [
-      `${exportedAs(appInitial, current11645.taskAtom)} as MTKoutboundTaskAtom`,
-      `${exportedAs(appInitial, "l2i")} as MTKoutboundTitleAtom`
-    ];
-    return {
-      before: importMatch[0],
-      after: `import{${importMatch.groups.specifiers},${additions.join(",")}}from"${importMatch.groups.relative}";`,
-      sharedModule: current11645.sharedModule,
-      sharedHookExport: current11645.sharedHookExport,
-      sharedScopeExport: current11645.sharedScopeExport,
-      sharedLocalKeyExport: current11645.sharedLocalKeyExport,
-      sharedRemoteKeyExport: current11645.sharedRemoteKeyExport,
-      sharedTitleHookExport: "dUt",
-      reactiveTitle: true
-    };
-  }
-  const currentDesktop = [build10789.taskImports, build10954.taskImports, windowsBuild10954.taskImports, linuxBuild10954.taskImports].filter(profile =>
+
+  const currentDesktop = [build10954.taskImports, windowsBuild10954.taskImports, linuxBuild10954.taskImports].filter(profile =>
     appInitial.includes(`from"${profile.sharedModule}"`)
   );
   if (currentDesktop.length === 1 && appInitial.includes(currentDesktop[0].appRoot) &&
@@ -1076,39 +929,7 @@ function resolveTaskImports(ownerSource) {
       directSummary: true
     };
   }
-  const current9922 = build9922.taskImports;
-  if (appInitial.includes(current9922.appRoot) && appInitial.includes(current9922.taskOwner) &&
-      appInitial.includes("function xf(e){let t=(0,Kvt.useContext)(hvt(e)),")) {
-    const additions = [
-      `${exportedAs(appInitial, current9922.storeHook)} as MTKoutboundStoreHook`,
-      `${exportedAs(appInitial, current9922.storeScope)} as MTKoutboundStoreScope`,
-      `${exportedAs(appInitial, current9922.taskAtom)} as MTKoutboundTaskAtom`,
-      `${exportedAs(appInitial, current9922.localThreadKey)} as MTKoutboundLocalThreadKey`,
-      `${exportedAs(appInitial, current9922.remoteThreadKey)} as MTKoutboundRemoteThreadKey`
-    ];
-    return {
-      before: importMatch[0],
-      after: `import{${importMatch.groups.specifiers},${additions.join(",")}}from"${importMatch.groups.relative}";`,
-      storeHook: "MTKoutboundStoreHook",
-      storeScope: "MTKoutboundStoreScope"
-    };
-  }
-  const linux9771 = linuxBuild9771.taskImports;
-  if (appInitial.includes(linux9771.appRoot) && appInitial.includes(linux9771.taskOwner)) {
-    const additions = [
-      `${exportedAs(appInitial, linux9771.storeHook)} as MTKoutboundStoreHook`,
-      `${exportedAs(appInitial, linux9771.storeScope)} as MTKoutboundStoreScope`,
-      `${exportedAs(appInitial, linux9771.taskAtom)} as MTKoutboundTaskAtom`,
-      `${exportedAs(appInitial, linux9771.localThreadKey)} as MTKoutboundLocalThreadKey`,
-      `${exportedAs(appInitial, linux9771.remoteThreadKey)} as MTKoutboundRemoteThreadKey`
-    ];
-    return {
-      before: importMatch[0],
-      after: `import{${importMatch.groups.specifiers},${additions.join(",")}}from"${importMatch.groups.relative}";`,
-      storeHook: "MTKoutboundStoreHook",
-      storeScope: "MTKoutboundStoreScope"
-    };
-  }
+
   const linux9647 = linuxBuild9647.taskImports;
   if (appInitial.includes(linux9647.appRoot) && appInitial.includes(linux9647.taskOwner) &&
       appInitial.includes("function tm(e){let t=(0,pNt.useContext)(qp),")) {
@@ -1422,8 +1243,8 @@ function uniqueConversationTurnOwner(owner) {
   const matches = fs.readdirSync(assets).filter(name => {
     if (!name.endsWith(".js") || name === basename) return false;
     const value = fs.readFileSync(path.join(assets, name), "utf8");
-    return (value.includes(build22943.turn.owner) || value.includes("function gc(e){let t=(0,Uc.c)(188),") || value.includes("function rl(e){let t=(0,kl.c)(189),") || value.includes("function Uc(e){let t=(0,hl.c)(189),") || value.includes("function Lc(e){let t=(0,ml.c)(244),") || value.includes("function Z(e){let t=(0,")) &&
-      (value.includes(build22943.turn.boundary) || value.includes("let Zi=Ki.length,$i={") || value.includes("let ea=Xi.length,ta={") || value.includes("let to=Qa.length,no={") || value.includes("let $a=Ka.length,eo={") ||
+    return (value.includes("function gc(e){let t=(0,Uc.c)(188),") || value.includes("function rl(e){let t=(0,kl.c)(189),") || value.includes("function Uc(e){let t=(0,hl.c)(189),") || value.includes("function Lc(e){let t=(0,ml.c)(244),") || value.includes("function Z(e){let t=(0,")) &&
+      (value.includes("let Zi=Ki.length,$i={") || value.includes("let ea=Xi.length,ta={") || value.includes("let to=Qa.length,no={") || value.includes("let $a=Ka.length,eo={") ||
        value.includes("MTKOutboundTurnReceipts,{conversationId:u,turnId:") || value.includes("MTKOutboundTurnReceipts,{conversationId:l,turnId:")) &&
       value.includes(`from"./${basename}"`);
   });

@@ -4,9 +4,7 @@ import {runBuild33106} from "./profiles/build33106.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { linuxBuild9647, linuxBuild9771, linuxBuild10954 } from "./profiles/linux.mjs";
-
-
+import {linuxBuild9647, linuxBuild10954} from "./profiles/linux.mjs";
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -74,61 +72,8 @@ function inspectState(value) {
 }
 
 function currentProfile(value) {
-  const build22943Seam = "function PK(){let e=(0,RK.c)(12),t=G(U),";
-  if (value.includes(build22943Seam)) {
-    for (const contract of [build22943Seam,
-      "{groups:f,isWorkspaceRootOptionsLoading:p}=o(ol)", "mpr as Th"]) {
-      if (count(value, contract) !== 1) throw new Error(`Upstream changed: build-22943 agent roster ${contract}`);
-    }
-    const initial = fs.readFileSync(uniqueFile(/^app-initial-.*\.js$/, assets), "utf8");
-    for (const contract of ["ng=sr(Q,()=>null)", "ng as mpr", "i=e.get(ng);if(i!=null", "return i.forHost(t)"]) {
-      if (count(initial, contract) !== 1) throw new Error(`Upstream changed: build-22943 manager atom ${contract}`);
-    }
-    return {seam: build22943Seam, scope: "G(U)", react: "BK", projectsAtom: "ol",
-      readyAtom: "Th", client: "((e,t)=>e.get(Th).forHost(t))"};
-  }
-  const build21421Seam = "function Dbu(){let e=(0,Abu.c)(12),t=E(J),";
-  if (value.includes(build21421Seam)) {
-    const contracts = [
-      build21421Seam,
-      "{groups:f,isWorkspaceRootOptionsLoading:p}=o(K5i)",
-      "e.get(_h)",
-      "Abu=q(),X(),fl(),jbu=jr()"
-    ];
-    if (count(value, contracts[0]) !== 1 || count(value, contracts[1]) !== 1 ||
-        count(value, contracts[2]) < 1 || count(value, contracts[3]) !== 1) {
-      throw new Error("Upstream changed: build-21421 agent roster owner is not unique");
-    }
-    return {
-      seam: build21421Seam,
-      scope: "E(J)",
-      react: "jbu",
-      projectsAtom: "K5i",
-      readyAtom: "_h",
-      client: "((e,t)=>e.get(_h).forHost(t))"
-    };
-  }
-  const build11645Seam = "function _0a(){let e=(0,b0a.c)(12),t=Jl(Q),";
-  if (value.includes(build11645Seam)) {
-    const contracts = [
-      build11645Seam,
-      "{groups:d,isWorkspaceRootOptionsLoading:f}=r(dM)",
-      "e.get(Tu)"
-    ];
-    if (count(value, contracts[0]) !== 1 || count(value, contracts[1]) !== 1 ||
-        count(value, contracts[2]) < 1) {
-      throw new Error("Upstream changed: build-11645 agent roster owner is not unique");
-    }
-    return {
-      seam: build11645Seam,
-      scope: "Jl(Q)",
-      react: "x0a",
-      projectsAtom: "dM",
-      readyAtom: "Tu",
-      client: "((e,t)=>e.get(Tu).forHost(t))"
-    };
-  }
-  for (const candidate of [linuxBuild10954, linuxBuild9771, linuxBuild9647]) {
+
+  for (const candidate of [linuxBuild10954, linuxBuild9647]) {
     if (!value.includes(candidate.selector)) continue;
     for (const contract of [candidate.selector, ...candidate.required]) {
       if (count(value, contract) !== 1) {
@@ -137,46 +82,7 @@ function currentProfile(value) {
     }
     return candidate.profile;
   }
-  const build10789Seam = "function Bzc(){let e=(0,Uzc.c)(12),t=jr(X),";
-  if (value.includes(build10789Seam)) {
-    const contracts = [
-      build10789Seam,
-      "function jd(e,t){let n=e.get(Md);if(n==null)throw Error(`AppServerManager RPC is not connected`);return n.forHost(t)}",
-      "{groups:d,isWorkspaceRootOptionsLoading:f}=r(_Zr)",
-      "var Uzc,Wzc;function Gzc()"
-    ];
-    if (!contracts.every(contract => count(value, contract) === 1)) {
-      throw new Error("Upstream changed: build-10789 agent roster owner is not unique");
-    }
-    return {
-      seam: build10789Seam,
-      scope: "jr(X)",
-      react: "Wzc",
-      projectsAtom: "_Zr",
-      readyAtom: "Md",
-      client: "jd"
-    };
-  }
-  const build9922Seam = "function Vvl(){let e=(0,Wvl.c)(12),t=xf($),";
-  if (value.includes(build9922Seam)) {
-    const contracts = [
-      build9922Seam,
-      "function ep(e,t){let n=e.get(tp);if(n==null)throw Error(`AppServerManager RPC is not connected`);return n.forHost(t)}",
-      "woi=sf($,",
-      "a.get=o,a.query=Ggt(a),a.set=l,a.watch=s,a.when=c"
-    ];
-    if (!contracts.every(contract => count(value, contract) === 1)) {
-      throw new Error("Upstream changed: build-9922 agent roster owner is not unique");
-    }
-    return {
-      seam: build9922Seam,
-      scope: "xf($)",
-      react: "Gvl",
-      projectsAtom: "woi",
-      readyAtom: "tp",
-      client: "ep"
-    };
-  }
+
   const build9647Seam = "function PYs(){let e=(0,LYs.c)(12),t=nm(Q),";
   if (value.includes(build9647Seam)) {
     const contracts = [

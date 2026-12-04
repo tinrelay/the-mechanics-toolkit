@@ -66,16 +66,7 @@ function mainProfile(value) {
     }
     return {helperOwner:mainLoggerOwner(value)[0],startup:'ed("main app.whenReady resolved",eg)',electron:"td",disposers:"em"};
   }
-  if (isWebpackMain(value)) {
-    for (const contract of ['ex=new em.kec;ex.add(G),ex.add(eu),ex.add(eh)',
-      'ew("main app.whenReady resolved",eT)']) {
-      if (count(value, contract) !== 1) throw new Error("Upstream changed: bootstrap app-ready owner is not unique");
-    }
-    if ([...value.matchAll(/await ea\.app\.whenReady\(\),(?:ex\.add\(await MTKtinrelayStartOutgoingObserver\(ea\.app\.getPath\("userData"\)\)\),)?ew\("main app\.whenReady resolved",eT\)/g)].length !== 1) {
-      throw new Error("Upstream changed: bootstrap app-ready startup is not recognized");
-    }
-    return {helperOwner: mainLoggerOwner(value)[0], startup: 'ew("main app.whenReady resolved",eT)', electron: "ea", disposers: "ex"};
-  }
+
   const id = "[$A-Z_a-z][$\\w]*";
   const helperOwner = uniqueMatch(
     value,

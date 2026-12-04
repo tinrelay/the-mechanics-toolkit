@@ -5,11 +5,9 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { build9922 } from "../patches/outgoing-message-receipt/profiles/build9922.mjs";
-import { build22943 } from "../patches/outgoing-message-receipt/profiles/build22943.mjs";
 import {
   linuxBuild9647,
-  linuxBuild9771
+  linuxBuild10954
 } from "../patches/outgoing-message-receipt/profiles/linux.mjs";
 
 const repository = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -48,21 +46,6 @@ const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "mechanics-toolkit-outgoin
   ["W", "Re", "g", "mt", "Ne", "ke"], "build-22943 receipts preserve the actual stock navigation owner");
 }
 
-// Exercise the native frontier renderer's memoized publication, not only the receipt policy.
-{
-  const cache = Array(19).fill(Symbol.for("react.memo_cache_sentinel"));
-  const renderer = Function("oT", "er", "Ni", "ah",
-    `${build22943.dynamic.after};return u}return aT`)(
-    {c: () => cache}, () => "idle", Symbol("subscription"),
-    () => ({render: (_item, _variant, _icon, _leading, context) => context}));
-  const item = {completed: true};
-  const lifecycle = () => {};
-  const props = {conversationId: "source", item, sourceTurnId: "turn-one", ReceiptLifecycle: lifecycle};
-  assert.deepEqual(renderer(props), {conversationId: "source", turnId: "turn-one", ReceiptLifecycle: lifecycle});
-  assert.equal(renderer({...props, sourceTurnId: "turn-two"}).turnId, "turn-two",
-    "a reused native item publishes the new source turn rather than its previous memoized turn");
-}
-
 try {
   const extracted = path.join(scratch, "extracted");
   const assets = path.join(extracted, "webview/assets");
@@ -79,86 +62,17 @@ try {
   const consumerTarget = path.join(assets, "message-consumer-fixture.js");
   const styleTarget = path.join(assets, "styles-fixture.css");
   const mainTarget = path.join(mainDirectory, "main-fixture.js");
-  fs.writeFileSync(initialTarget, initialFixture());
+  fs.writeFileSync(initialTarget, linux9647InitialFixture());
   fs.writeFileSync(projectionTarget, projectionFixture());
-  fs.writeFileSync(ownerTarget, ownerFixture());
-  fs.writeFileSync(conversationTarget, conversationFixture());
-  fs.writeFileSync(conversationTurnTarget, conversationTurnFixture());
+  fs.writeFileSync(path.join(assets,"app-primary-fixture.js"),linux9647TitleFixture());
+  fs.writeFileSync(ownerTarget, linux9647OwnerFixture());
+  fs.writeFileSync(conversationTarget, linux9647ConversationFixture());
+  fs.writeFileSync(conversationTurnTarget, linux9647TurnFixture());
   fs.writeFileSync(activityTarget, activityFixture());
   fs.writeFileSync(formatterTarget, formatterFixture());
   fs.writeFileSync(consumerTarget, consumerFixture());
   fs.writeFileSync(styleTarget, styleFixture());
   fs.writeFileSync(mainTarget, mainFixture());
-  const linuxPristine = path.join(scratch, "linux-pristine");
-  fs.cpSync(extracted, linuxPristine, { recursive: true });
-  fs.writeFileSync(
-    path.join(linuxPristine, "webview/assets/conversation-fixture.js"),
-    linuxConversationFixture()
-  );
-  fs.writeFileSync(
-    path.join(linuxPristine, "webview/assets/conversation-turn-fixture.js"),
-    linuxTurnFixture()
-  );
-  const build9922Pristine = path.join(scratch, "build-9922-pristine");
-  fs.cpSync(extracted, build9922Pristine, { recursive: true });
-  fs.writeFileSync(
-    path.join(build9922Pristine, "webview/assets/conversation-fixture.js"),
-    build9922ConversationFixture()
-  );
-  fs.writeFileSync(
-    path.join(build9922Pristine, "webview/assets/conversation-turn-fixture.js"),
-    build9922TurnFixture()
-  );
-  const build10789Pristine = path.join(scratch, "build-10789-pristine");
-  fs.cpSync(extracted, build10789Pristine, {recursive: true});
-  fs.writeFileSync(path.join(build10789Pristine, "webview/assets/app-initial-fixture.js"),
-    build10789InitialFixture());
-  fs.writeFileSync(path.join(build10789Pristine, "webview/assets/app-control-fixture.js"),
-    build10789OwnerFixture());
-  fs.writeFileSync(path.join(build10789Pristine, "webview/assets/app-shared-70a4f71efb70.js"),
-    "const LX=()=>{},ZI=Symbol(`scope`),EX=0;export{LX,ZI,EX};");
-  const build10954Pristine = path.join(scratch, "build-10954-pristine");
-  fs.cpSync(build10789Pristine, build10954Pristine, {recursive: true});
-  for (const name of ["app-initial-fixture.js", "app-control-fixture.js"]) {
-    replaceInFixture(path.join(build10954Pristine, "webview/assets", name),
-      "app-shared-70a4f71efb70.js", "app-shared-7b9edc1bfb7f.js", "build 10954 shared owner");
-  }
-  fs.renameSync(
-    path.join(build10954Pristine, "webview/assets/app-shared-70a4f71efb70.js"),
-    path.join(build10954Pristine, "webview/assets/app-shared-7b9edc1bfb7f.js")
-  );
-  const windows10954Pristine = path.join(scratch, "windows-10954-pristine");
-  fs.cpSync(build10954Pristine, windows10954Pristine, {recursive: true});
-  for (const name of ["app-initial-fixture.js", "app-control-fixture.js"]) {
-    replaceInFixture(path.join(windows10954Pristine, "webview/assets", name),
-      "app-shared-7b9edc1bfb7f.js", "app-shared-dc8f183e4945.js", "Windows 10954 shared owner");
-  }
-  fs.renameSync(
-    path.join(windows10954Pristine, "webview/assets/app-shared-7b9edc1bfb7f.js"),
-    path.join(windows10954Pristine, "webview/assets/app-shared-dc8f183e4945.js")
-  );
-  const build11645Pristine = path.join(scratch, "build-11645-pristine");
-  fs.cpSync(build10789Pristine, build11645Pristine, {recursive: true});
-  fs.writeFileSync(path.join(build11645Pristine, "webview/assets/app-initial-fixture.js"),
-    build11645InitialFixture());
-  replaceInFixture(path.join(build11645Pristine, "webview/assets/app-control-fixture.js"),
-    "app-shared-70a4f71efb70.js", "app-shared-36eae88777f2.js", "build 11645 shared owner");
-  fs.rmSync(path.join(build11645Pristine, "webview/assets/app-shared-70a4f71efb70.js"));
-  fs.writeFileSync(path.join(build11645Pristine, "webview/assets/app-shared-36eae88777f2.js"),
-    "function u8(e){return e}function pFr(e){return e}const gk=()=>{},u8Key=0,pFrKey=0;export{gk as dUt,u8 as Tk,pFr as Ek,gk as cUt,u8Key as tSt};");
-  const build22943Pristine = path.join(scratch, "build-22943-pristine");
-  fs.cpSync(extracted, build22943Pristine, {recursive: true});
-  fs.writeFileSync(path.join(build22943Pristine, "webview/assets/app-initial-fixture.js"),
-    initialFixture().replace("const Q={subscribe(){return()=>{}},dispatchMessage(){}};", "")
-      .replace("function xyl(){}", [
-        'function xyl(){}function DW(){let e=(0,jW.c)(12),t=Is(Q),n=0;return t}',
-        'const K=(...e)=>e,lx=e=>e,NW=K(Q,(e,{get:t})=>{let n=lx(e);return n}),bVs=K(Q,(e,{get:t})=>{if(e==null)return null;return t(e)});',
-        'function sx(e){return e}function cx(e){return e}'
-      ].join(""))
-      .replace("export{", "export{NW as task22943,bVs as title22943,sx as local22943,cx as remote22943,")
-      .replace("const x=0,", 'import{oTt as Is,klt as Q,iCt as Eu}from"./app-shared-7815d5a1a42a.js";const x=0,'));
-  fs.writeFileSync(path.join(build22943Pristine, "webview/assets/app-shared-7815d5a1a42a.js"),
-    'function RK(e){return e}function GG(e){return e}function K2e(e,t,n){let l=e;return RK(GG(l,n))}const oTt=()=>{},klt=Symbol();export{oTt,klt,RK as LCt,K2e as lTt};');
   const linux9647Pristine = path.join(scratch, "linux-9647-pristine");
   fs.cpSync(extracted, linux9647Pristine, { recursive: true });
   fs.writeFileSync(path.join(linux9647Pristine, "webview/assets/app-initial-fixture.js"),
@@ -189,10 +103,7 @@ try {
   assert.match(projectionOnce.toString(),
     /n\.tool===`send_message_to_thread`&&\(t\.success=n\.success\)/,
     "completed send projection preserves the raw success result");
-  assert.match(once.toString(), /Bpn as MTKoutboundStoreScope/,
-    "build 9771 imports the task selector's scope, not an unrelated export");
-  assert.doesNotMatch(once.toString(), /BR as MTKoutboundStoreScope/,
-    "build 9771 does not confuse another export with the task scope");
+  assert.match(once.toString(), /q as MTKoutboundStoreScope/, "retained Fedora task scope");
   const conversationOnce = fs.readFileSync(conversationTarget);
   const conversationTurnOnce = fs.readFileSync(conversationTurnTarget);
   const mainOnce = fs.readFileSync(mainTarget);
@@ -208,33 +119,22 @@ try {
   assert.deepEqual(fs.readFileSync(conversationTurnTarget), conversationTurnOnce,
     "second turn application is byte-identical");
   assert.deepEqual(fs.readFileSync(mainTarget), mainOnce, "second main application is byte-identical");
-  assert.deepEqual(fs.readFileSync(initialTarget), Buffer.from(initialFixture()), "task and hover owner stays untouched");
+  assert.deepEqual(fs.readFileSync(initialTarget), Buffer.from(linux9647InitialFixture()), "task and hover owner stays untouched");
   assert.deepEqual(fs.readFileSync(activityTarget), Buffer.from(activityFixture()), "collapsed-activity owner stays untouched");
   assert.deepEqual(fs.readFileSync(formatterTarget), Buffer.from(formatterFixture()), "message formatter owner stays untouched");
   assert.deepEqual(fs.readFileSync(consumerTarget), Buffer.from(consumerFixture()), "message formatter consumer stays untouched");
   assert.deepEqual(fs.readFileSync(styleTarget), Buffer.from(styleFixture()), "stylesheet stays untouched");
-  assertLinuxAppliedInspection(linuxPristine);
-  assertLinux9647AppliedInspection(linux9647Pristine);
-  assertBuild9922AppliedInspection(build9922Pristine);
-  assertBuild10789TitleInspection(build10789Pristine);
-  assertBuild10789TitleInspection(build10954Pristine);
-  assertBuild10789TitleInspection(windows10954Pristine);
-  assertBuild11645TitleInspection(build11645Pristine);
-  assert.equal(runToolkit(build22943Pristine, "apply").state, "applied");
-  const frontierBehavior = spawnSync(process.execPath, [behavioralProbe, build22943Pristine], {encoding: "utf8"});
-  assert.equal(frontierBehavior.status, 0, frontierBehavior.stderr || frontierBehavior.stdout);
-  const frontierOwnerFile = path.join(build22943Pristine, "webview/assets/app-control-fixture.js");
-  const frontierOwner = fs.readFileSync(frontierOwnerFile, "utf8");
-  fs.writeFileSync(frontierOwnerFile, frontierOwner.replace(",lTt as MTKoutboundUseTitle", ",LCt as MTKoutboundUseTitle"));
-  assert.match(runToolkit(build22943Pristine, "check", 1).stderr, /owner=false/,
-    "applied inspection requires the family-aware title reader");
-  fs.writeFileSync(frontierOwnerFile, frontierOwner.replace(",lTt as MTKoutboundUseTitle", ""));
-  assert.match(runToolkit(build22943Pristine, "check", 1).stderr, /owner=false/,
-    "applied inspection rejects the missing live-title hook before staging");
-  fs.writeFileSync(frontierOwnerFile, frontierOwner);
-  assert.equal(runToolkit(build22943Pristine, "apply").state, "applied");
-  assert.equal(fs.readFileSync(frontierOwnerFile, "utf8"), frontierOwner);
 
+  assertLinux9647AppliedInspection(linux9647Pristine);
+
+  for(const shared of ["app-shared-7b9edc1bfb7f.js","app-shared-dc8f183e4945.js"]){
+    const target=path.join(scratch,shared);fs.cpSync(extracted,target,{recursive:true});
+    // Recreate only the unpatched inputs changed by the accepted Fedora test.
+    for(const[name,body]of [["app-primary-fixture.js","export const fixture=true;"],["app-initial-fixture.js",platform10954InitialFixture(shared)],["app-control-fixture.js",platform10954OwnerFixture(shared)],["conversation-fixture.js",linux10954ConversationFixture()],["conversation-turn-fixture.js",linux10954TurnFixture()],["dynamic-projection-fixture.js",projectionFixture()]])fs.writeFileSync(path.join(target,"webview/assets",name),body);
+    fs.writeFileSync(path.join(target,".vite/build/main-fixture.js"),mainFixture());
+    fs.writeFileSync(path.join(target,"webview/assets",shared),"const LX=()=>{},ZI=Symbol(),EX=0;export{LX,ZI,EX};");
+    assertPlatform10954TitleInspection(target);
+  }
   const registry = spawnSync(process.execPath, [toolkit, "patch", "renderer-patch-registry", "apply", extracted], { encoding: "utf8" });
   assert.equal(registry.status, 0, registry.stderr || registry.stdout);
   assert.deepEqual(JSON.parse(registry.stdout).packages, ["outgoingMessageReceipt"], "registry discovers the applied receipt");
@@ -254,35 +154,6 @@ function runToolkit(root, action, expectedStatus = 0) {
   );
   assert.equal(result.status, expectedStatus, result.stderr || result.stdout);
   return expectedStatus === 0 ? JSON.parse(result.stdout) : result;
-}
-
-function assertLinuxAppliedInspection(pristineRoot) {
-  assert.equal(runToolkit(pristineRoot, "check").state, "needs-apply");
-  assert.equal(runToolkit(pristineRoot, "apply").state, "applied");
-  assert.equal(runToolkit(pristineRoot, "check").state, "applied");
-
-  const missingHandoff = path.join(scratch, "missing-linux-lifecycle-handoff");
-  fs.cpSync(pristineRoot, missingHandoff, { recursive: true });
-  replaceInFixture(
-    path.join(missingHandoff, "webview/assets/conversation-fixture.js"),
-    "ReceiptLifecycle:MTKOutboundReceiptLifecycle,",
-    "",
-    "Linux lifecycle handoff"
-  );
-  assert.match(runToolkit(missingHandoff, "check", 1).stderr, /Upstream changed/,
-    "an applied Linux tree missing its lifecycle handoff fails closed");
-
-  const missingOwnerBranch = path.join(scratch, "missing-owner-lifecycle-branch");
-  fs.cpSync(pristineRoot, missingOwnerBranch, { recursive: true });
-  replaceInFixture(
-    path.join(missingOwnerBranch, "webview/assets/app-control-fixture.js"),
-    'if(typeof i.ReceiptLifecycle==="function")return(0,Z.jsx)(i.ReceiptLifecycle,{item:e,record:t});if(globalThis.__MTK_OUTBOUND_REMEMBER__(t)===!0)return null',
-    'if(globalThis.__MTK_OUTBOUND_REMEMBER__(t)===!0)return null',
-    "owner lifecycle branch"
-  );
-  assert.match(runToolkit(missingOwnerBranch, "check", 1).stderr, /Upstream changed/,
-    "an applied tree missing the owner lifecycle branch fails closed");
-
 }
 
 function assertLinux9647AppliedInspection(pristineRoot) {
@@ -322,55 +193,15 @@ function assertLinux9647AppliedInspection(pristineRoot) {
     "main Linux build-9647 second application is byte-identical");
 }
 
-function assertBuild10789TitleInspection(pristineRoot) {
+function assertPlatform10954TitleInspection(pristineRoot) {
   assert.equal(runToolkit(pristineRoot, "check").state, "needs-apply");
   assert.equal(runToolkit(pristineRoot, "apply").state, "applied");
   const owner = fs.readFileSync(path.join(pristineRoot, "webview/assets/app-control-fixture.js"), "utf8");
-  assert.match(owner, /summary10789 as MTKoutboundThreadSummaryAtom/,
-    "build 10789 reads the stock thread summary when the sidebar task is absent");
+  assert.match(owner, /summary10954 as MTKoutboundThreadSummaryAtom/,
+    "retained build 10954 reads the stock thread summary when the sidebar task is absent");
   const behavior = spawnSync(process.execPath, [behavioralProbe, pristineRoot], {encoding: "utf8"});
   assert.equal(behavior.status, 0, behavior.stderr || behavior.stdout);
   assert.equal(runToolkit(pristineRoot, "apply").state, "applied");
-}
-
-function assertBuild11645TitleInspection(pristineRoot) {
-  assert.equal(runToolkit(pristineRoot, "check").state, "needs-apply");
-  assert.equal(runToolkit(pristineRoot, "apply").state, "applied");
-  const ownerFile = path.join(pristineRoot, "webview/assets/app-control-fixture.js");
-  const owner = fs.readFileSync(ownerFile, "utf8");
-  assert.match(owner, /title11645 as MTKoutboundTitleAtom/);
-  assert.match(owner, /dUt as MTKoutboundUseTitle/);
-  const behavior = spawnSync(process.execPath, [behavioralProbe, pristineRoot], {encoding: "utf8"});
-  assert.equal(behavior.status, 0, behavior.stderr || behavior.stdout);
-  assert.equal(runToolkit(pristineRoot, "check").state, "applied");
-  assert.equal(runToolkit(pristineRoot, "apply").state, "applied");
-  assert.equal(fs.readFileSync(ownerFile, "utf8"), owner, "current title wiring reapplies byte-identically");
-}
-
-function assertBuild9922AppliedInspection(pristineRoot) {
-  assert.equal(runToolkit(pristineRoot, "check").state, "needs-apply");
-  assert.equal(runToolkit(pristineRoot, "apply").state, "applied");
-  assert.equal(runToolkit(pristineRoot, "check").state, "applied");
-  const conversation = fs.readFileSync(
-    path.join(pristineRoot, "webview/assets/conversation-fixture.js"),
-    "utf8"
-  );
-  const reactBinding = conversation.match(
-    /const MTKOutboundReceiptReact=(?<expression>[^;]+);const MTKoutboundReceiptContract=/
-  );
-  assert.equal(reactBinding?.groups.expression, "ot()",
-    "build-9922 resolves React at module evaluation instead of capturing a lazy alias before initialization");
-
-  const missingHandoff = path.join(scratch, "missing-build-9922-lifecycle-handoff");
-  fs.cpSync(pristineRoot, missingHandoff, { recursive: true });
-  replaceInFixture(
-    path.join(missingHandoff, "webview/assets/conversation-fixture.js"),
-    "ReceiptLifecycle:MTKOutboundReceiptLifecycle,",
-    "",
-    "build-9922 lifecycle handoff"
-  );
-  assert.match(runToolkit(missingHandoff, "check", 1).stderr, /Upstream changed/,
-    "an applied build-9922 tree missing its lifecycle handoff fails closed");
 }
 
 function replaceInFixture(file, before, after, label) {
@@ -395,36 +226,22 @@ function initialFixture() {
   ].join("");
 }
 
-function build10789InitialFixture() {
+function platform10954InitialFixture(shared) {
   return initialFixture()
-    .replace("const x=0,", 'import{LX as jr,ZI as X,EX as extra}from"./app-shared-70a4f71efb70.js";const x=0,')
+    .replace("const x=0,", 'import{LX as jr,ZI as X,EX as extra}from"./'+shared+'";const x=0,')
     .replace("function xyl(){}", [
       "function xyl(){}function Bzc(){}function Ww(e){if(e==null)return null;return e}",
       "const ns=(...e)=>e,eo=(...e)=>e,kF=ns(X,()=>null);",
       "const fE=Symbol(),vE=eo(X,({hostId:e,conversationId:t},{get:n})=>n(fE,e)?.getThreadSummary(t)??null,()=>{});",
       "function Hw(e){return `local:${e}`}function Uw(e){return `remote:${e}`}"
     ].join(""))
-    .replace("export{", "export{kF as task10789,vE as summary10789,Hw as local10789,Uw as remote10789,");
+    .replace("export{", "export{kF as task10954,vE as summary10954,Hw as local10954,Uw as remote10954,");
 }
 
-function build11645InitialFixture() {
-  return build10789InitialFixture()
-    .replace("app-shared-70a4f71efb70.js", "app-shared-36eae88777f2.js")
-    .replace("kF=ns(X,()=>null)", "kF=null")
-    .replace("function xyl(){}", [
-      "function xyl(){}function _0a(){}",
-      "const Q=Symbol(),to=(...e)=>e,Li=Symbol(),zd=e=>e;",
-      "const zA=to(Q,(e,{get:t})=>{let n=zd(e);return n}),",
-      "FA=to(Q,(e,{get:t})=>{let n=t(Li)?null:null;return n}),",
-      "l2i=to(Q,(e,{get:t})=>{if(e==null)return null;return t(e)});"
-    ].join(""))
-    .replace("export{", "export{zA as task11645,l2i as title11645,");
-}
-
-function build10789OwnerFixture() {
+function platform10954OwnerFixture(shared) {
   return ownerFixture().replace(
     'import{x as P}from"./app-initial-fixture.js";',
-    'import{x as P}from"./app-initial-fixture.js";import{LX as hook,ZI as scope}from"./app-shared-70a4f71efb70.js";'
+    'import{x as P}from"./app-initial-fixture.js";import{LX as hook,ZI as scope}from"./'+shared+'";'
   );
 }
 
@@ -487,50 +304,6 @@ function projectionFixture() {
   ].join("");
 }
 
-function conversationFixture() {
-  return [
-    'import{x as x,persistent as bh}from"./app-control-fixture.js";',
-    'import{bus as HostBus}from"./app-initial-fixture.js";',
-    "const t=e=>e,r=()=>0,$={jsx(){return{}},jsxs(){return{}}},$S={c(){return[]}},wO=$S;",
-    'function NativeActions(e){let{copyText:t,sentAtMs:n,timestampHoverOnly:r}=e;return(0,$.jsx)("span",{"data-assistant-message-sent-time":!0,children:"Copy response"})}',
-    'function Ra(){return"running"}',
-    "function QS(e){let t=(0,$S.c)(17),{conversationId:n,enableTimelineTargets:r,agentActivityIcon:i,isLeadingSummaryPart:a,item:o,variant:s}=e,c=a===void 0||a,l=s===void 0?`row`:s;if(Ra(`off`,n)===`stopped`)return null;let u,d;if(t[0]!==i||t[1]!==c||t[2]!==o||t[3]!==l){d=Symbol.for(`react.early_return_sentinel`);bb0:{let e=bh(o);if(e?.hiddenInConversation===!0){d=null;break bb0}u=e?.render?.(o,l,i,c)}t[0]=i,t[1]=c,t[2]=o,t[3]=l,t[4]=u,t[5]=d}else u=t[4],d=t[5];return u}",
-    "function Oy(e){let t=(0,$S.c)(195),{turnId:o,conversationId:p}=e,Ze=null,Qe=!1,ft,Rr=()=>null;return ft=Qe?(0,$.jsx)(`div`,{className:`flex w-full items-center justify-center pt-8`,children:(0,$.jsx)(Rr,{className:`icon-sm`})}):(0,$.jsxs)($.Fragment,{children:[Ze,null]}),ft}",
-    "function cO(e){let t=(0,wO.c)(392),{conversationId:f,toolActivityTurnKey:R,turnId:w,hostId:U}=e,J=null,Oe=!1,n={type:`dynamic-tool-call`};switch(n.type){case`dynamic-tool-call`:{let e;return t[375]!==J||t[376]!==f||t[377]!==Oe||t[378]!==n?(e=(0,$.jsx)(QS,{agentActivityIcon:J,conversationId:f,enableTimelineTargets:Oe,item:n}),t[375]=J,t[376]=f,t[377]=Oe,t[378]=n,t[379]=e):e=t[379]}}}",
-    "const toolActivityTurnKey=true;export{cO};"
-  ].join("");
-}
-
-function conversationTurnFixture() {
-  return [
-    'import{x as x}from"./conversation-fixture.js";',
-    "const Ba={c(){return[]}},Q={jsx(){return{}}};",
-    "function Z(e){let t=(0,Ba.c)(182),{conversationId:l,turnId:_,hostId:c}=e,Qa=[],$=(e,t,n)=>Qa.push({key:e,node:t,options:n});",
-    '$(`user-item-${_}`,USER,{canOwnLatestTurnFollowContent:!1});',
-    "let to=Qa.length,no={};return null}",
-    "export{Z};"
-  ].join("");
-}
-
-function linuxConversationFixture() {
-  const linux = linuxBuild9771.dynamic;
-  return [
-    'import{x as x,persistent as Cp}from"./app-control-fixture.js";',
-    'import{bus as HostBus}from"./app-initial-fixture.js";',
-    "const t=e=>e,r=()=>0,$={jsx(){return{}},jsxs(){return{}}},Dy={c(){return[]}},Ww=Dy,us={useState(e){return[typeof e===`function`?e():e,()=>{}]},useEffect(){}};",
-    'function NativeActions(e){let{copyText:t,sentAtMs:n,timestampHoverOnly:r}=e;return(0,$.jsx)("span",{"data-assistant-message-sent-time":!0,children:"Copy response"})}',
-    'function hr(){return"running"}',
-    linux.before,
-    ";return u}",
-    linux.parentBefore,
-    '{conversationId:f,toolActivityTurnKey:R,turnId:w,hostId:U}=e,Ue=null,Oe=!1,n={type:`dynamic-tool-call`};switch(n.type){case`dynamic-tool-call`:{let e;return ',
-    "t[377]!==Ue||t[378]!==f||t[379]!==Oe||t[380]!==n?",
-    linux.call,
-    ":e=t[381]}}}",
-    "const toolActivityTurnKey=true;export{Ow};"
-  ].join("");
-}
-
 function linux9647ConversationFixture() {
   const linux = linuxBuild9647.dynamic;
   return [
@@ -550,16 +323,6 @@ function linux9647ConversationFixture() {
   ].join("");
 }
 
-function linuxTurnFixture() {
-  return [
-    'import{x as x}from"./conversation-fixture.js";',
-    "const hl={c(){return[]}},$={jsx(){return{}}};",
-    "function Uc(e){let t=(0,hl.c)(189),{conversationId:d,turnId:f,hostId:c}=e,Xi=[],Zi=(e,t,n)=>Xi.push({key:e,node:t,options:n});",
-    "let ea=Xi.length,ta={};return null}",
-    "export{Uc};"
-  ].join("");
-}
-
 function linux9647TurnFixture() {
   return [
     'import{x as x}from"./conversation-fixture.js";',
@@ -568,35 +331,6 @@ function linux9647TurnFixture() {
     '$(`user-item-${p}`,USER,{canOwnLatestTurnFollowContent:!1});',
     "let to=Qa.length,no={};return null}",
     "export{Z};"
-  ].join("");
-}
-
-function build9922ConversationFixture() {
-  const current = build9922.dynamic;
-  return [
-    'import{x as x,persistent as Cp}from"./app-control-fixture.js";',
-    'import{bus as HostBus}from"./app-initial-fixture.js";',
-    "const e=x=>x,$={jsx(){return{}},jsxs(){return{}}},Dy={c(){return[]}},Ww=Dy,Db={useState(e){return[typeof e===`function`?e():e,()=>{}]},useEffect(){}};function ot(){return Db}",
-    'function NativeActions(e){let{copyText:t,sentAtMs:n,timestampHoverOnly:r}=e;return(0,$.jsx)("span",{"data-assistant-message-sent-time":!0,children:"Copy response"})}',
-    'function Lr(){return"running"}',
-    current.before,
-    ";return u}",
-    current.parentBefore,
-    '{conversationId:f,toolActivityTurnKey:R,turnId:w,hostId:U}=e,Y=null,De=!1,n={type:`dynamic-tool-call`};switch(n.type){case`dynamic-tool-call`:{let e;return ',
-    "t[377]!==Y||t[378]!==f||t[379]!==De||t[380]!==n?",
-    current.call,
-    ":e=t[381]}}}",
-    "const toolActivityTurnKey=true;export{Ow};"
-  ].join("");
-}
-
-function build9922TurnFixture() {
-  return [
-    'import{x as x}from"./conversation-fixture.js";',
-    "const hl={c(){return[]}},$={jsx(){return{}}};",
-    "function Uc(e){let t=(0,hl.c)(189),{conversationId:d,turnId:h,hostId:f}=e,Xi=[],Zi=(e,t,n)=>Xi.push({key:e,node:t,options:n});",
-    "let ea=Xi.length,ta={};return null}",
-    "export{Uc};"
   ].join("");
 }
 
@@ -640,3 +374,13 @@ function mainFixture() {
     "export{Handler};"
   ].join("");
 }
+
+function linux10954ConversationFixture(){const p=linuxBuild10954.dynamic;return [
+'import{x as x,persistent as Hf}from"./app-control-fixture.js";',
+'import{bus as HostBus}from"./app-initial-fixture.js";',
+'const $={jsx(){return{}},jsxs(){return{}}},Rv={c(){return[]}},tw=Rv;',
+'function NativeActions(e){let{copyText:t,sentAtMs:n,timestampHoverOnly:r}=e;return(0,$.jsx)("span",{"data-assistant-message-sent-time":!0,children:"Copy response"})}',
+'function R(){return"running"}',p.before,';return u}',p.parentBefore,
+'{conversationId:f,toolActivityTurnKey:T,turnId:w,hostId:U}=e,Ge=null,ke=!1,n={type:\x60dynamic-tool-call\x60};switch(n.type){case\x60dynamic-tool-call\x60:{let e;return ',
+' t[383]!==Ge||t[384]!==f||t[385]!==ke||t[386]!==n?',p.call,':e=t[387]}}}export{zC};'].join('')}
+function linux10954TurnFixture(){return 'import{x as x}from"./conversation-fixture.js";const kl={c(){return[]}},$={jsx(){return{}}};function rl(e){let t=(0,kl.c)(189),{conversationId:s,turnId:d,hostId:c}=e,Xi=[],Zi=(e,t,n)=>Xi.push({key:e,node:t,options:n});Zi(`user-item-${d}`,USER,{canOwnLatestTurnFollowContent:!1});let ea=Xi.length,ta={};return null}export{rl};'}

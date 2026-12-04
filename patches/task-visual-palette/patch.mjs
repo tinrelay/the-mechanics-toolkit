@@ -5,13 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { applyBuild9647ArchiveRuntime, inspectBuild9647ArchiveRuntime } from "./profiles/build9647.mjs";
-import { build9922, applyBuild9922ArchiveRuntime, inspectBuild9922ArchiveRuntime } from "./profiles/build9922.mjs";
-import { build10789, applyBuild10789ArchiveRuntime, inspectBuild10789ArchiveRuntime } from "./profiles/build10789.mjs";
-import { build11645 } from "./profiles/build11645.mjs";
-import { build22943 } from "./profiles/build22943.mjs";
-import { linuxBuild9647, linuxBuild9771, linuxBuild10954 } from "./profiles/linux.mjs";
 
-
+import {linuxBuild9647, linuxBuild10954} from "./profiles/linux.mjs";
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -33,10 +28,7 @@ if(matchesBuild33106(root)){console.log(JSON.stringify(runBuild33106({root,comma
 
 const assets = path.join(root, "webview/assets");
 const appInitial = uniqueFile(/^app-initial-.*\.js$/);
-const runtimeOwners = fs.readdirSync(assets).filter(name => /^app-runtime-.*\.js$/.test(name) &&
-  fs.readFileSync(path.join(assets, name), "utf8").includes("function PK(){"));
-if (runtimeOwners.length > 1) throw new Error("ambiguous palette bootstrap runtime");
-const bootstrapTarget = runtimeOwners.length === 1 ? path.join(assets, runtimeOwners[0]) : appInitial;
+const bootstrapTarget = appInitial;
 const appPrimary = uniqueFile(/^app-primary-.*\.js$/);
 const localPage = uniqueFile(
   /^local-conversation-page-.*\.js$/,
@@ -188,32 +180,6 @@ function inspectArchiveIdentity(source) {
 function inspectSidebarArchiveProtection(source, primarySource) {
   if (primarySource == null) throw new Error("sidebar archive owner is missing");
 
-  if (build22943.archive.applied.every(contract => primarySource.includes(contract))) {
-    if (!build22943.archive.runtimeApplied.every(contract => primarySource.includes(contract))) {
-      throw new Error("Unrecognized build-22943 archive runtime reload");
-    }
-    return "applied";
-  }
-  if (build22943.archive.pristine.every(contract => primarySource.includes(contract))) {
-    if (!build22943.archive.runtimePristine.every(contract => primarySource.includes(contract))) {
-      throw new Error("Unrecognized build-22943 archive runtime owner");
-    }
-    return "needs-apply";
-  }
-
-  if (build11645.archive.applied.every(contract => source.includes(contract))) {
-    if (!build11645.archive.runtimeApplied.every(contract => source.includes(contract))) {
-      throw new Error("Unrecognized build-11645 archive runtime reload");
-    }
-    return "applied";
-  }
-  if (build11645.archive.pristine.every(contract => source.includes(contract))) {
-    if (!build11645.archive.runtimePristine.every(contract => source.includes(contract))) {
-      throw new Error("Unrecognized build-11645 archive runtime owner");
-    }
-    return "needs-apply";
-  }
-
   if (linuxBuild10954.archive.applied.every(contract => source.includes(contract))) {
     if (!linuxBuild10954.archive.runtimeApplied.every(contract => source.includes(contract))) {
       throw new Error("Unrecognized Linux build-10954 archive runtime reload");
@@ -226,22 +192,6 @@ function inspectSidebarArchiveProtection(source, primarySource) {
     }
     return "needs-apply";
   }
-
-  if (build10789.archive.applied.every(contract => source.includes(contract))) {
-    if (inspectBuild10789ArchiveRuntime(source) !== "applied") {
-      throw new Error("Unrecognized build-10789 archive runtime reload");
-    }
-    return "applied";
-  }
-  if (build10789.archive.pristine.every(contract => source.includes(contract))) return "needs-apply";
-
-  if (build9922.archive.applied.every(contract => source.includes(contract))) {
-      if (inspectBuild9922ArchiveRuntime(source, build9922RuntimeOwner(source)) !== "applied") {
-      throw new Error("Unrecognized build-9922 archive runtime reload");
-    }
-    return "applied";
-  }
-  if (build9922.archive.pristine.every(contract => source.includes(contract))) return "needs-apply";
 
   if (linuxBuild9647.archive.applied.every(contract => source.includes(contract) || primarySource.includes(contract))) {
     if (inspectBuild9647ArchiveRuntime(primarySource, linuxBuild9647.archive.runtime) !== "applied") {
@@ -284,15 +234,7 @@ function inspectSidebarArchiveProtection(source, primarySource) {
   throw new Error("Unrecognized build-9647 sidebar archive-protection state");
 }
 function appProfile(source) {
-  const profiles = [
-    build22943.app,
-    build11645.app,
-    build10789.app,
-    build9922.app,
-    linuxBuild10954.app,
-    linuxBuild9771.app,
-    linuxBuild9647.app,
-    {
+  const profiles = [linuxBuild10954.app, linuxBuild9647.app, {
       name: "26.911.61220-9647",
       pristineSeam: "function PYs(){let e=(0,LYs.c)(12),t=nm(Q),",
       seam: "function PYs(){MTKuseAgentRoster();let e=(0,LYs.c)(12),t=nm(Q),",
@@ -301,8 +243,7 @@ function appProfile(source) {
       helperReplacements: [["QSl.useEffect", "RYs.useEffect"]],
       bottomFadeBefore: null,
       bottomFadeAfter: null
-    }
-  ];
+    }];
   const matches = profiles.filter(profile =>
     source.includes(profile.pristineSeam ?? profile.seam) ||
     source.includes(profile.seam) ||
@@ -311,38 +252,22 @@ function appProfile(source) {
   return matches.length === 1 ? matches[0] : null;
 }
 function bottomFadeProfile(appSource, primarySource) {
-  const profiles = [
-    build22943.bottomFade,
-    build11645.bottomFade,
-    build9922.bottomFade,
-    linuxBuild10954.bottomFade,
-    linuxBuild9771.bottomFade,
-    ...["h3", "g9"].map(jsx => ({
+  const profiles = [linuxBuild10954.bottomFade, ...["h3", "g9"].map(jsx => ({
     file: "app-primary",
     before: `(0,${jsx}.jsx)(\`div\`,{"aria-hidden":!0,className:\`pointer-events-none absolute inset-x-0 bottom-0 z-0 h-full bg-gradient-to-t from-surface via-surface extension:from-surface-secondary extension:via-surface-secondary\`})`,
     after: `(0,${jsx}.jsx)(\`div\`,{"aria-hidden":!0,"data-mtk-palette-bottom-fade":!0,className:\`pointer-events-none absolute inset-x-0 bottom-0 z-0 h-full bg-gradient-to-t from-surface via-surface extension:from-surface-secondary extension:via-surface-secondary\`})`
-    }))
-  ];
+    }))];
   const matches = profiles.filter(profile => (profile.file === "app-initial" ? appSource : primarySource).includes(profile.before));
   return matches.length === 1 ? matches[0] : null;
 }
 function localProfile(source) {
-  const profiles = [
-    build22943.local,
-    build11645.local,
-    build10789.local,
-    build9922.local,
-    linuxBuild10954.local,
-    linuxBuild9771.local,
-    linuxBuild9647.local,
-    {
+  const profiles = [linuxBuild10954.local, linuxBuild9647.local, {
       name: "26.911.61220-9647",
       cacheBefore: "function hu(e){let t=(0,Su.c)(91),",
       cacheAfter: "function hu(e){let t=(0,Su.c)(92),",
       rootBefore: 't[75]!==te||t[76]!==q||t[77]!==ne||t[78]!==re||t[79]!==oe||t[80]!==se||t[81]!==ce||t[82]!==le||t[83]!==ue||t[84]!==de||t[85]!==pe||t[86]!==me?(he=(0,Q.jsxs)(`div`,{ref:j,className:`relative h-full min-h-0`,children:[te,q,ne,re,ae,oe,se,ce,le,ue,de,pe,me]}),t[75]=te,t[76]=q,t[77]=ne,t[78]=re,t[79]=oe,t[80]=se,t[81]=ce,t[82]=le,t[83]=ue,t[84]=de,t[85]=pe,t[86]=me,t[87]=he):he=t[87];',
       rootAfter: 't[75]!==te||t[76]!==q||t[77]!==ne||t[78]!==re||t[79]!==oe||t[80]!==se||t[81]!==ce||t[82]!==le||t[83]!==ue||t[84]!==de||t[85]!==pe||t[86]!==me||t[91]!==r?(he=(0,Q.jsxs)(`div`,{ref:j,"data-mtk-palette-room-host":!0,"data-mtk-palette-thread-id":r,className:`relative h-full min-h-0`,children:[te,q,ne,re,ae,oe,se,ce,le,ue,de,pe,me]}),t[75]=te,t[76]=q,t[77]=ne,t[78]=re,t[79]=oe,t[80]=se,t[81]=ce,t[82]=le,t[83]=ue,t[84]=de,t[85]=pe,t[86]=me,t[91]=r,t[87]=he):he=t[87];'
-    }
-  ];
+    }];
   const matches = profiles.filter(profile => source.includes(profile.cacheBefore) && source.includes(profile.rootBefore));
   return matches.length === 1 ? matches[0] : null;
 }
@@ -677,27 +602,7 @@ function addArchiveReloadNotification(source, prefix) {
 
 function patchSidebarArchiveAffordances(file, primaryFile) {
   let source = fs.readFileSync(file, "utf8");
-  let currentPrimary = fs.readFileSync(primaryFile, "utf8");
-  if (build22943.archive.pristine.every(contract => currentPrimary.includes(contract))) {
-    for (const replacement of [
-      ...build22943.archive.replacements,
-      ...build22943.archive.runtimeReplacements
-    ]) {
-      currentPrimary = replaceOnce(currentPrimary, ...replacement, "build-22943 archive owner");
-    }
-    fs.writeFileSync(primaryFile, currentPrimary);
-    return;
-  }
-  if (build11645.archive.pristine.every(contract => source.includes(contract))) {
-    for (const replacement of [
-      ...build11645.archive.replacements,
-      ...build11645.archive.runtimeReplacements
-    ]) {
-      source = replaceOnce(source, ...replacement, "build-11645 archive owner");
-    }
-    fs.writeFileSync(file, source);
-    return;
-  }
+
   if (linuxBuild10954.archive.pristine.every(contract => source.includes(contract))) {
     for (const [before, after] of [
       ...linuxBuild10954.archive.replacements,
@@ -708,22 +613,7 @@ function patchSidebarArchiveAffordances(file, primaryFile) {
     fs.writeFileSync(file, source);
     return;
   }
-  if (build10789.archive.pristine.every(contract => source.includes(contract))) {
-    for (const replacement of build10789.archive.replacements) {
-      source = replaceOnce(source, ...replacement);
-    }
-    source = applyBuild10789ArchiveRuntime(source);
-    fs.writeFileSync(file, source);
-    return;
-  }
-  if (build9922.archive.pristine.every(contract => source.includes(contract))) {
-    for (const replacement of build9922.archive.replacements) {
-      source = replaceOnce(source, ...replacement);
-    }
-    source = applyBuild9922ArchiveRuntime(source, build9922RuntimeOwner(source));
-    fs.writeFileSync(file, source);
-    return;
-  }
+
   let primarySource = fs.readFileSync(primaryFile, "utf8");
   if (linuxBuild9647.archive.pristine.every(contract => primarySource.includes(contract))) {
     for (const replacement of linuxBuild9647.archive.replacements) {
@@ -774,10 +664,6 @@ function patchSidebarArchiveAffordances(file, primaryFile) {
   fs.writeFileSync(primaryFile, primarySource);
 }
 
-function build9922RuntimeOwner(source) {
-  const profile = linuxBuild9771.archiveRuntime;
-  return source.includes(profile.owner[0]) || source.includes(profile.owner[1]) ? profile : void 0;
-}
 function patchLocalPage(file) {
   let source = fs.readFileSync(file, "utf8");
   if (source.includes("data-mtk-palette-room-host")) throw new Error("room prototype already applied");
@@ -791,14 +677,6 @@ function patchLocalPage(file) {
 function patchDelegation(file) {
   let source = fs.readFileSync(file, "utf8");
   if (source.includes("data-mtk-palette-source-id")) throw new Error("delegation palette prototype already applied");
-  const profile = [build22943.delegation, build11645.delegation, build10789.delegation, build9922.delegation].find(profile => source.includes(profile.owner));
-  if (profile != null) {
-    for (const replacement of profile.replacements) {
-      source = replaceOnce(source, ...replacement);
-    }
-    fs.writeFileSync(file, source);
-    return;
-  }
   if (!source.includes("function MS(e){let t=(0,NS.c)(14),")) {
     throw new Error("unrecognized build-9647 delegation provenance ownership profile");
   }

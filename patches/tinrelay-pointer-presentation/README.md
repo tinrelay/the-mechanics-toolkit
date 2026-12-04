@@ -29,7 +29,6 @@ Code-mode command wrappers need no special stdout parsing. Lightweight turn item
 contain all command output in this renderer family. Existing cached sends can be reconstructed
 without replaying them; other platform profiles retain their existing integration.
 
-![A two-way Tinrelay exchange rendered inline in a color-mapped Codex room, with distinct incoming and outgoing radio-wake cards](tinrelay-exchange-browser-render.webp)
 
 *Outside correspondence belongs in the conversation without pretending it came from inside the room.*
 

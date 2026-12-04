@@ -2,15 +2,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { build9922 } from "../patches/task-attention-policy/profiles/build9922.mjs";
-import { build10789 } from "../patches/task-attention-policy/profiles/build10789.mjs";
-import { build11645 } from "../patches/task-attention-policy/profiles/build11645.mjs";
-import { build22943 } from "../patches/task-attention-policy/profiles/build22943.mjs";
-import {
-  linuxBuild9647,
-  linuxBuild9771,
-  linuxBuild10954
-} from "../patches/task-attention-policy/profiles/linux.mjs";
+
+import {linuxBuild9647, linuxBuild10954} from "../patches/task-attention-policy/profiles/linux.mjs";
 
 import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
 import {probeAttention33106} from "./task-attention-policy-33106.mjs";
@@ -31,13 +24,10 @@ process.stdout.write("task attention roster behavioral probe passed\n");
 
 function testRosterAttention(appSource, appPrimarySource) {
   const start = appSource.indexOf("const MTKattentionRosterBridge=1");
-  const linuxProfile = [linuxBuild10954, linuxBuild9771, linuxBuild9647].find(profile =>
+  const linuxProfile = [linuxBuild10954, linuxBuild9647].find(profile =>
     appSource.includes(`function MTKuseAttentionBootstrap${profile.suffix}(`)
   );
-  const macProfile = [build22943, build11645, build10789, build9922].find(candidate =>
-    appSource.includes(`function MTKuseAttentionBootstrap${candidate.suffix}(`)
-  );
-  const profile = macProfile ?? linuxProfile;
+  const profile = linuxProfile;
   assert.ok(profile != null, "qualified task-attention profile");
   const suffix = profile.suffix;
   const boundary = appSource.indexOf(profile.appRootAfter, start);
@@ -105,7 +95,7 @@ function testRosterAttention(appSource, appPrimarySource) {
 
   for (const contract of [
     profile.applied.app[1],
-    `${suffix === "22943" ? "c=c" : "s=s"}.filter(t=>!MTKattentionIgnoredThread${suffix}(e,t))`,
+    `s=s.filter(t=>!MTKattentionIgnoredThread${suffix}(e,t))`,
     "[desktop-notifications] suppressed task-attention-policy turn-complete"
   ]) assert.ok(appSource.includes(contract), `roster attention app contract: ${contract}`);
   const rowContracts = profile.applied.primary;

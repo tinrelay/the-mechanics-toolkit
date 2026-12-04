@@ -29,14 +29,6 @@ try {
     'let n=Ad(e,"local")'
   ], "Linux build 10954");
 
-  verifyProfile(target, linuxFixture(), [
-    "function MTKuseAgentRoster(){let e=xf($);",
-    "return Tyl.useEffect(",
-    "let a=i(woi);",
-    "e.get(ip)==null&&await e.when(({get:e})=>e(ip)!=null)",
-    'let n=rp(e,"local")'
-  ], "Linux build 9771");
-
   verifyProfile(target, linux9647Fixture(), [
     "function MTKuseAgentRoster(){let e=tm(Q);",
     "return RYs.useEffect(",
@@ -44,56 +36,6 @@ try {
     "e.get(C_)==null&&await e.when(({get:e})=>e(C_)!=null)",
     'let n=S_(e,"local")'
   ], "Linux build 9647");
-
-  verifyProfile(target, build9922Fixture(), [
-    "function MTKuseAgentRoster(){let e=xf($);",
-    "return Gvl.useEffect(",
-    "let a=i(woi);",
-    "e.get(tp)==null&&await e.when(({get:e})=>e(tp)!=null)",
-    'let n=ep(e,"local")'
-  ], "generic build 9922");
-
-  verifyProfile(target, build10789Fixture(), [
-    "function MTKuseAgentRoster(){let e=jr(X);",
-    "return Wzc.useEffect(",
-    "let a=i(_Zr);",
-    "e.get(Md)==null&&await e.when(({get:e})=>e(Md)!=null)",
-    'let n=jd(e,"local")'
-  ], "macOS build 10789");
-
-  verifyProfile(target, build11645Fixture(), [
-    "function MTKuseAgentRoster(){let e=Jl(Q);",
-    "return x0a.useEffect(",
-    "let a=i(dM);",
-    "e.get(Tu)==null&&await e.when(({get:e})=>e(Tu)!=null)",
-    'let n=((e,t)=>e.get(Tu).forHost(t))(e,"local")'
-  ], "macOS build 11645");
-
-  verifyProfile(target, build21421Fixture(), [
-    "function MTKuseAgentRoster(){let e=E(J);",
-    "return jbu.useEffect(",
-    "let a=i(K5i);",
-    "e.get(_h)==null&&await e.when(({get:e})=>e(_h)!=null)",
-    'let n=((e,t)=>e.get(_h).forHost(t))(e,"local")'
-  ], "macOS build 21421");
-
-  fs.rmSync(target);
-  fs.writeFileSync(target, 'const Q={},sr=(scope,read)=>({scope,read}),ng=sr(Q,()=>null);function oco(){}function manager(e,t){let i=e.get(ng);if(i!=null)return i.forHost(t)}export{ng as mpr,oco as pq};');
-  verifyProfile(path.join(assets, "app-runtime-fixture.js"), [
-    'import{pq as Bh,mpr as Th}from"./app-initial-fixture.js";',
-    "const U=Symbol(`scope`),ol={},G=e=>e,BK={useEffect(){}};",
-    "function PK(){let e=(0,RK.c)(12),t=G(U),value=0;return e}",
-    "function owner(){let {groups:f,isWorkspaceRootOptionsLoading:p}=o(ol);return f}",
-    "export const fixture=true;"
-  ].join(""), [
-    "function MTKuseAgentRoster(){let e=G(U);",
-    "return BK.useEffect(",
-    "let a=i(ol);",
-    "e.get(Th)==null&&await e.when(({get:e})=>e(Th)!=null)",
-    'let n=((e,t)=>e.get(Th).forHost(t))(e,"local")'
-  ], "macOS build 22943 runtime owner");
-
-  process.stdout.write("agent roster current-build transform probe passed\n");
 
   function verifyProfile(target, fixture, expected, label) {
     fs.writeFileSync(target, fixture);
@@ -151,54 +93,6 @@ function linux9647Fixture() {
     "a.get=o,a.query=vjt(a),a.set=l,a.watch=s,a.when=c,i.current=a;return i.current}",
     "function S_(e,t){let n=e.get(C_);if(n==null)throw Error(`AppServerManager RPC is not connected`);return n.forHost(t)}",
     "function PYs(){let e=(0,LYs.c)(12),t=tm(Q),value=0;return e}",
-    "export const fixture=true;"
-  ].join("");
-}
-
-function build9922Fixture() {
-  return [
-    "const $=Symbol(`scope`),woi=sf($,({get:e})=>e),tp=rf($,()=>null);",
-    "const Gvl={useEffect(){}},xf=e=>e;",
-    "function store(){let a={},i={current:null};function o(){}function s(){}function c(){}function l(){}",
-    "a.get=o,a.query=Ggt(a),a.set=l,a.watch=s,a.when=c,i.current=a;return i.current}",
-    "function ep(e,t){let n=e.get(tp);if(n==null)throw Error(`AppServerManager RPC is not connected`);return n.forHost(t)}",
-    "function Vvl(){let e=(0,Wvl.c)(12),t=xf($),value=0;return e}",
-    "export const fixture=true;"
-  ].join("");
-}
-
-function build10789Fixture() {
-  return [
-    "const X=Symbol(`scope`),_Zr=ls(X,({get:e})=>e),Md=Go(X,()=>null);",
-    "const jr=e=>e;",
-    "function store(){let a={},i={current:null};function o(){}function s(){}function c(){}function l(){}",
-    "a.get=o,a.query=Ggt(a),a.set=l,a.watch=s,a.when=c,i.current=a;return i.current}",
-    "function jd(e,t){let n=e.get(Md);if(n==null)throw Error(`AppServerManager RPC is not connected`);return n.forHost(t)}",
-    "function Bzc(){let e=(0,Uzc.c)(12),t=jr(X),value=0;return e}",
-    "function owner(){let {groups:d,isWorkspaceRootOptionsLoading:f}=r(_Zr);return d}",
-    "var Uzc,Wzc;function Gzc(){}Wzc={useEffect(){}};",
-    "export const fixture=true;"
-  ].join("");
-}
-
-function build11645Fixture() {
-  return [
-    "const Q=Symbol(`scope`),dM=ls(Q,({get:e})=>e),Tu=Go(Q,()=>null);",
-    "const Jl=e=>e,x0a={useEffect(){}};",
-    "function _0a(){let e=(0,b0a.c)(12),t=Jl(Q),value=0;return e}",
-    "function owner(){let {groups:d,isWorkspaceRootOptionsLoading:f}=r(dM);return d}",
-    "function uno(e){return e.get(Tu).collectAppStateSnapshot(`local`,`test`)}",
-    "export const fixture=true;"
-  ].join("");
-}
-
-function build21421Fixture() {
-  return [
-    "const J=Symbol(`scope`),K5i=Ia(J,({get:e})=>e),_h=Qs(J,()=>null);",
-    "const E=e=>e;var Abu,jbu;function Orc(){Abu=q(),X(),fl(),jbu=jr()}",
-    "function Dbu(){let e=(0,Abu.c)(12),t=E(J),value=0;return e}",
-    "function owner(){let {groups:f,isWorkspaceRootOptionsLoading:p}=o(K5i);return f}",
-    "function uno(e){return e.get(_h).collectAppStateSnapshot(`local`,`test`)}",
     "export const fixture=true;"
   ].join("");
 }

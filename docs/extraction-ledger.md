@@ -25,6 +25,19 @@ remains its last accepted package. The official Windows x64 MSIX has the same ou
 ARM64 offer, but its **inner** Desktop build has not been checked; outer version alone cannot
 select a generated-JavaScript profile.
 
+## Historical material
+
+The December 3 cleanup removed profiles and evidence used only by Codex offers older than
+November 19. The most recent qualified Windows/Ubuntu and Fedora targets above are explicit
+exceptions: their exact profiles, source repairs and package receipts remain until a newer port
+replaces them. Superseded Linux profiles are removed too. Generic packaging, lifecycle helpers
+and tests still used by those targets remain.
+
+macOS receipts for offers published November 20 or later remain in the runbook. A vendor's embedded
+version date can precede its offer date. Older exact Rust diffs, compatibility branches, fixture-only
+ports and UI screenshots are available through Git history rather than the current checkout.
+No current macOS patch is disabled or installed differently by this cleanup.
+
 ## Fleet-wide evidence and limits
 
 TMTK 0.2.37 maintains exact `build33106` profiles and replaces the superseded macOS profile.

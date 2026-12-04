@@ -24,7 +24,6 @@ override descendant `color` with `!important`, and must not wash out the linked 
 Palette-derived labels choose separate light- and dark-theme colors and enforce readable contrast
 against each native activity surface, including unusually bright configured identity colors.
 
-![Codex showing a live wait for Vera, Rowan, and Elias with linked, individually colored names](wait-thread-roster.png)
 
 *Waiting becomes part of the legible coordination record instead of an anonymous pause.*
 

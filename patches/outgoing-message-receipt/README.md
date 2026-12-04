@@ -40,7 +40,6 @@ receipt after reload or restart, and it remains visible when the surrounding act
 collapsed. This is still not a delivery ledger: the card reports the send tool's successful return,
 not independent receipt or reading by the destination.
 
-![A compact Codex receipt naming its destination beneath a completed activity group](sent-message-notification.png)
 
 *A successful send leaves a visible local trace instead of disappearing.*
 

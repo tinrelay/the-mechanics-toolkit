@@ -4,14 +4,7 @@ import {runBuild33106} from "./profiles/build33106.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { linuxBuild9647, linuxBuild9771, linuxBuild10954 } from "./profiles/linux.mjs";
-import { build9922 } from "./profiles/build9922.mjs";
-import { build10789 } from "./profiles/build10789.mjs";
-import { build11645 } from "./profiles/build11645.mjs";
-import { build22943 } from "./profiles/build22943.mjs";
-
-
-
+import {linuxBuild9647, linuxBuild10954} from "./profiles/linux.mjs";
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -234,18 +227,10 @@ function resolveTaskImports(ownerSource) {
   const appInitialFile = path.resolve(path.dirname(target), importMatch.groups.relative);
   if (!appInitialFile.startsWith(path.resolve(root) + path.sep)) throw new Error("App import escaped extraction root");
   const appInitial = fs.readFileSync(appInitialFile, "utf8");
-  const profiles = [
-    taskImportProfile(build22943.taskImports),
-    taskImportProfile(build11645.taskImports),
-    taskImportProfile(build10789.taskImports),
-    taskImportProfile(build9922.taskImports),
-    taskImportProfile(linuxBuild10954.taskImports),
-    taskImportProfile(linuxBuild9771.taskImports),
-    {
+  const profiles = [taskImportProfile(linuxBuild10954.taskImports), {
       ...taskImportProfile(linuxBuild9647.taskImports),
       platformMarker: linuxBuild9647.platformMarker
-    }
-  ];
+    }];
   const normalizedProfiles = profiles.map(profile => Array.isArray(profile) ? taskImportProfile(profile) : profile);
   const match = normalizedProfiles.find(profile => (Array.isArray(profile.owner)
     ? profile.owner.some(owner => appInitial.includes(owner)) : appInitial.includes(profile.owner)) &&

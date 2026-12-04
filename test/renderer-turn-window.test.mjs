@@ -19,13 +19,8 @@ const local = read(localName[0]);
 const build9647 = app.includes(
   "f=n(cU,s),UHrendererCurrentKeys=UHrendererTail(f,UHrendererTailLimit)"
 );
-const build9922 = app.includes(
-  "f=n(MI,s),UHrendererCurrentKeys=UHrendererTail(f,UHrendererTailLimit)"
-);
-const linuxBuild9771 = app.includes(
-  "f=n(jI,s),UHrendererCurrentKeys=UHrendererTail(f,UHrendererTailLimit)"
-);
-const buildProfiled = build9647 || linuxBuild9771 || build9922;
+
+const buildProfiled = build9647;
 
 if (!app.includes("UHrendererTail=(e,t)=>")) {
   const selectorContracts = app.includes("Qjs=Ia(X,({conversationId:e,isBackgroundSubagentsEnabled:t},{get:n,scope:r})=>{") ? [
@@ -132,23 +127,7 @@ assert.equal(accumulatedTail.length, 200, "loaded pages cannot grow the mounted 
 assert.equal(accumulatedTail[0].turnId, "paged-2305");
 assert.equal(accumulatedTail.at(-1).turnId, "paged-2504");
 
-const selectorContracts = build9922 ? [
-  "f=n(MI,s),UHrendererCurrentKeys=UHrendererTail(f,UHrendererTailLimit),p=UHrendererCurrentKeys?.flatMap(",
-  "UHrendererParentLimit=UHrendererTailLimit==null?null:Math.max(0,UHrendererTailLimit-(UHrendererCurrentKeys?.length??0))",
-  "UHrendererParentKeys=UHrendererTail(_,UHrendererParentLimit)",
-  "UHrendererWindowActive=UHrendererTailLimit!=null&&((f?.length??0)+(_?.length??0)>UHrendererTailLimit)",
-  "m=!UHrendererWindowActive&&",
-  "v=o!=null&&h==null?UHrendererParentKeys?.flatMap(",
-  "turnEntityKeys:UHrendererCurrentKeys?.map("
-] : linuxBuild9771 ? [
-  "f=n(jI,s),UHrendererCurrentKeys=UHrendererTail(f,UHrendererTailLimit),p=UHrendererCurrentKeys?.flatMap(",
-  "UHrendererParentLimit=UHrendererTailLimit==null?null:Math.max(0,UHrendererTailLimit-(UHrendererCurrentKeys?.length??0))",
-  "UHrendererParentKeys=UHrendererTail(_,UHrendererParentLimit)",
-  "UHrendererWindowActive=UHrendererTailLimit!=null&&((f?.length??0)+(_?.length??0)>UHrendererTailLimit)",
-  "m=!UHrendererWindowActive&&",
-  "v=o!=null&&h==null?UHrendererParentKeys?.flatMap(",
-  "turnEntityKeys:UHrendererCurrentKeys?.map("
-] : build9647 ? [
+const selectorContracts = build9647 ? [
   "f=n(cU,s),UHrendererCurrentKeys=UHrendererTail(f,UHrendererTailLimit),p=UHrendererCurrentKeys?.flatMap(",
   "UHrendererParentLimit=UHrendererTailLimit==null?null:Math.max(0,UHrendererTailLimit-(UHrendererCurrentKeys?.length??0))",
   "UHrendererParentKeys=UHrendererTail(g,UHrendererParentLimit)",

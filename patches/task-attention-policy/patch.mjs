@@ -4,13 +4,8 @@ import {runBuild33106} from "./profiles/build33106.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { build9922 } from "./profiles/build9922.mjs";
-import { build10789 } from "./profiles/build10789.mjs";
-import { build11645 } from "./profiles/build11645.mjs";
-import { build22943 } from "./profiles/build22943.mjs";
-import { linuxBuild9647, linuxBuild9771, linuxBuild10954 } from "./profiles/linux.mjs";
 
-
+import {linuxBuild9647, linuxBuild10954} from "./profiles/linux.mjs";
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -20,7 +15,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
 
 if(matchesBuild33106(root)){console.log(JSON.stringify(runBuild33106({root,command,patchProfile})));process.exit(0);}
 
-const profiles = [build22943, build11645, linuxBuild10954, build10789, build9922, linuxBuild9771, linuxBuild9647];
+const profiles = [linuxBuild10954, linuxBuild9647];
 const assets = path.join(root, "webview/assets");
 const runtime = fs.readdirSync(assets).filter(name => /^app-runtime-.*\.js$/.test(name) &&
   fs.readFileSync(path.join(assets, name), "utf8").includes("function PK(){"));
@@ -48,16 +43,7 @@ if (command === "apply" && state === "needs-apply") {
     matches[0],
     rowTarget === target
   ));
-  if (matches[0].suffix === "22943") {
-    const initialImport = [...source.matchAll(/import\{(?<specifiers>[^}]+)\}from"(?<relative>\.\/app-initial-[^"]+\.js)";/g)];
-    if (initialImport.length !== 1) throw new Error("Upstream changed: attention decoder module import");
-    const match = initialImport[0];
-    const initial = fs.readFileSync(path.resolve(assets, match.groups.relative), "utf8");
-    if (!initial.includes("lx as N7n") || !initial.includes("function lx(e){if(e==null)return null;")) {
-      throw new Error("Upstream changed: attention thread-key decoder");
-    }
-    source = replaceOnce(source, match[0], `import{${match.groups.specifiers},N7n as MTKattentionDecode}from"${match.groups.relative}";`, "attention decoder import");
-  }
+
   fs.writeFileSync(target, source);
   if (rowTarget !== target) fs.writeFileSync(rowTarget, primarySource);
   syntaxCheck(target);

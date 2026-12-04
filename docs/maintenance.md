@@ -64,3 +64,13 @@ State words in the maintenance records are dispositions, not marketing promises:
 
 An upstream-owned patch is useful history and a regression oracle, not part of the default staging
 fleet. A benched patch should remain excluded until a real job justifies reactivating it.
+
+
+## Pruning obsolete ports
+
+Use the vendor offer's publication date when applying the operator's two-week cleanup window,
+not merely a date embedded in an application version. Keep the latest qualified Windows/Linux
+profile and its necessary evidence even when older, until that platform is re-ported. Remove
+superseded profiles, branch-specific fixtures, source diffs and screenshots together with their
+imports and documentation references. Retain shared behavior, packaging and lifecycle tests that
+still protect a supported target. Git history owns the removed port records.

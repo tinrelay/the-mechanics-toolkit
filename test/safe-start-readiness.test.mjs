@@ -11,8 +11,7 @@ const assets = path.join(root, "webview/assets");
 const build = path.join(root, ".vite/build");
 const main = fs.readFileSync(mainProcessAsset(root), "utf8");
 const current33106=main.includes('em=new ty.kec;em.add(J),em.add(eo)');
-const renderer = current33106?readRendererModule({file:path.join(assets,"async/334728.54c7a8a753.js"),id:"SPoH",parameters:["e","t","n"]}):fs.readFileSync(uniqueAsset(assets,
-  main.includes('v=require("./bootstrap-BLyztc2V.js")') || main.startsWith("exports.ids=[916],exports.modules={") ? /^app-primary-.*\.js$/ : /^app-initial-.*\.js$/), "utf8");
+const renderer = current33106 ? readRendererModule({file:path.join(assets,"async/334728.54c7a8a753.js"),id:"SPoH",parameters:["e","t","n"]}) : fs.readFileSync(uniqueAsset(assets, /^app-initial-.*\.js$/), "utf8");
 
 assert.ok(main.includes("--tmtk-safe-start-marker="),
   "the trusted stock ready message invokes Codex's existing relaunch-marker writer");
@@ -20,11 +19,7 @@ assert.ok(main.includes("e.startsWith(`--tmtk-safe-start-marker=`)"),
   "Windows activation can carry its launch-only marker without an inherited environment");
 assert.ok(main.includes("i.startsWith(r)&&n.length===2&&/^[0-9a-z-]+$/.test(n[0])"),
   "the Windows marker is bounded to one of this user's TMTK rescue incidents");
-const markerOwner = current33106 ? fs.readFileSync(path.join(build,"early-bootstrap-404-b2ed6611a40f1bee.js"),"utf8") : main.startsWith("exports.ids=[916],exports.modules={")
-  ? fs.readFileSync(path.join(build, "early-bootstrap-339-aea964a206c655e4.js"), "utf8")
-  : main.includes('v=require("./bootstrap-BLyztc2V.js")')
-  ? fs.readFileSync(path.join(build, "bootstrap-BLyztc2V.js"), "utf8")
-  : main;
+const markerOwner = current33106 ? fs.readFileSync(path.join(build,"early-bootstrap-404-b2ed6611a40f1bee.js"),"utf8") : main;
 assert.ok(/[$A-Z_a-z][$\w]*=`CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH`/.test(markerOwner) ||
   markerOwner.includes("markerPath:t=process.env.CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH?.trim()"),
   "readiness uses the existing per-launch marker path environment boundary");

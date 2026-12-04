@@ -127,59 +127,6 @@ function ownershipProfile(value) {
         ['serviceNativePipePath:"darwin"===p.platform&&h?tq().env[s0]:null',
          'serviceNativePipePath:"darwin"===p.platform?(tq().env[s0]?.trim()||tl().join(t,"computer-use","tmtk-ipc","computeruse.sock")):null']
       ]
-    },
-    {
-      owner: "cB", authorizer: "cR",
-      computerUseOwners: [
-        "async function ZC({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:n,socketPeerAuthorizer:i=cR()})",
-        "async function uv({services:e,pipePath:t=`/tmp/codex-host-services-${(0,tb.randomUUID)()}.sock`,socketPeerAuthorizer:r=cR()})",
-        "y=await cy({maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:cR()})"
-      ],
-      computerUseSocket: [
-        [
-          'async function lD({sourceServiceAppPath:e,codexHome:t}){if("darwin"!==process.platform||',
-          'async function lD({sourceServiceAppPath:e,codexHome:t}){if("darwin"===process.platform&&!process.env[rN]?.trim()){let r=ei().join(t,"computer-use","tmtk-ipc");await ek().mkdir(r,{recursive:!0,mode:448}),await ek().chmod(r,448),process.env[rN]=ei().join(r,"computeruse.sock")}if("darwin"!==process.platform||'
-        ],
-        [
-          'serviceNativePipePath:"darwin"===h.platform&&u?eq().env[rN]:null',
-          'serviceNativePipePath:"darwin"===h.platform?(eq().env[rN]?.trim()||ei().join(t,"computer-use","tmtk-ipc","computeruse.sock")):null'
-        ]
-      ],
-      ownerPrefix: "callTool:e,listTools:t,readBrowserAccess:r,prepareTaskWorkspace:n,assignTaskProject:i,listTaskProjects:s,pipePath:a,socketPeerAuthorizer:o=",
-      contracts: ['n=!r&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION',
-        'e=cP((0,en.join)(i,"native","browser-use-peer-authorization.node"))',
-        'e.authorizeSocketPeer(s,n)', 'dynamic_app_tools_peer_rejected', 'missing-socket-file-descriptor']
-    },
-    {
-      owner: "c$", authorizer: "cF",
-      ownerPrefix: "callTool:e,listTools:t,readBrowserAccess:r,prepareTaskWorkspace:n,assignTaskProject:i,listTaskProjects:s,pipePath:a,socketPeerAuthorizer:o=",
-      contracts: [
-        'n=!r&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION',
-        'e=cO((0,en.join)(i,"native","browser-use-peer-authorization.node"))',
-        'e.authorizeSocketPeer(s,n)',
-        'dynamic_app_tools_peer_rejected',
-        'missing-socket-file-descriptor'
-      ]
-    },
-    {
-      owner: "Zue", authorizer: "od", envConst: "Bue", addonConst: "Vue", addon: "a", devVar: "r",
-      ownerPrefix: "callTool:e,listTools:t,readBrowserAccess:n,prepareTaskWorkspace:r,assignTaskProject:i,listTaskProjects:a,pipePath:o,socketPeerAuthorizer:s="
-    },
-    { owner: "$ce", authorizer: "kl", envConst: "Kce", addonConst: "qce", addon: "i" },
-    { owner: "Tse", authorizer: "Dl", envConst: "vse", addonConst: "yse", addon: "i" },
-    { owner: "zie", authorizer: "nd", envConst: "Mie", addonConst: "Nie", addon: "i" },
-    { owner: "mie", authorizer: "Tf", envConst: "sie", addonConst: "cie", addon: "i" },
-    { owner: "Cae", authorizer: "gd", envConst: "gae", addonConst: "_ae", addon: "i" },
-    { owner: "goe", authorizer: "Gu", envConst: "loe", addonConst: "uoe", addon: "i" },
-    { owner: "Hse", authorizer: "Ql", envConst: "Fse", addonConst: "Ise", addon: "i" },
-    { owner: "_ce", authorizer: "pu", envConst: "uce", addonConst: "dce", addon: "i" },
-    {
-      owner: "doe", authorizer: "gf", envConst: "noe", addonConst: "roe", addon: "i",
-      ownerPrefix: "callTool:e,listTools:t,readBrowserAccess:n,prepareTaskWorkspace:r,pipePath:i,socketPeerAuthorizer:a="
-    },
-    {
-      owner: "Rae", authorizer: "cp", envConst: "Dae", addonConst: "Oae", addon: "i",
-      ownerPrefix: "callTool:e,listTools:t,readBrowserAccess:n,prepareTaskWorkspace:r,assignTaskProject:i,listTaskProjects:a,pipePath:o,socketPeerAuthorizer:s="
     }
   ];
   const pristine = profiles.filter(profile =>

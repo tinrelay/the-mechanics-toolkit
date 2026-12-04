@@ -3,11 +3,8 @@ import {parse} from "acorn";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { build9922 } from "../patches/reasoning-retention/profiles/build9922.mjs";
-import { build10789 } from "../patches/reasoning-retention/profiles/build10789.mjs";
-import { build11645 } from "../patches/reasoning-retention/profiles/build11645.mjs";
-import { build22943 } from "../patches/reasoning-retention/profiles/build22943.mjs";
-import { linuxBuild9771, linuxBuild10954 } from "../patches/reasoning-retention/profiles/linux.mjs";
+
+import {linuxBuild9647, linuxBuild10954} from "../patches/reasoning-retention/profiles/linux.mjs";
 
 import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
 import {reasoningOwners33106,build33106} from "../patches/reasoning-retention/profiles/build33106.mjs";
@@ -23,7 +20,7 @@ const turn = current?{source:readRendererModule(owners.turn)}:uniqueSource(sourc
 const thread = current?null:uniqueSource(source=>source.includes("function MTKuseReasoningThreadRetention("),"reasoning thread owner");
 const activity = current?{source:readRendererModule(owners.activity)}:uniqueSource(source=>source.includes("isCollapsed:!r&&(a??!i)")||source.includes("isCollapsed:!i&&(o??!a)"),"stock collapse owner");
 const rosterPolicy = turn.source.includes("function MTKreasoningRosterValue(");
-assert.equal(rosterPolicy, true, "build-9771 reasoning retention uses the shared agent roster");
+assert.equal(rosterPolicy, true, "reasoning retention uses the shared agent roster");
 const policyOwner = turn;
 
 const decisionName = "MTKreasoningRosterValue";
@@ -66,12 +63,7 @@ const Ui = {
 };
 const hookReact = hookText.match(/return ([A-Za-z_$][\w$]*)(\(\))?\.useSyncExternalStore\(/);
 assert.ok(hookReact, "turn hook names its React owner");
-if (turn.source.includes(build10789.turn.decisionAfter)) {
-  assert.equal(hookReact[1], "de", "build-10789 uses the stock React provider");
-  assert.equal(hookReact[2], "()");
-  assert.ok(turn.source.includes("Ao=de()") && turn.source.includes("(0,Ao.useState)"),
-    "the same owner uses that provider for stock React hooks");
-}
+
 const hook = Function(hookReact[1], "globalThis", `${hookText};return MTKuseReasoningRetention`)(
   hookReact[2] ? () => Ui : Ui, realm);
 assert.equal(hook(kept), true);
@@ -84,39 +76,11 @@ policy.rules[0].keepReasoningOpen = true;
 if(!current){
 assert.ok(thread.source.includes("function MTKreasoningThreadRosterValue("),
   "thread transitions validate the same roster extension boundary");
-if (thread.source.includes(build22943.thread.ownerFunction)) {
-  assert.ok(thread.source.includes("vI=Jn()") && thread.source.includes("(0,vI.useEffect)"),
-    "build-22943 thread uses the stock React runtime");
-  const start = thread.source.indexOf("const MTKreasoningThreadNoopSubscribe=");
-  const end = thread.source.indexOf(build22943.thread.ownerFunction, start);
-  assert.ok(start >= 0 && end > start, "thread hook helper seam");
-  const threadHook = Function("gj", build22943.thread.react, "globalThis",
-    `${thread.source.slice(start, end)};return MTKuseReasoningThreadRetention`)({}, Ui, realm);
-  assert.equal(threadHook(kept), true, "thread mounting retains opted-in reasoning using real React");
-  assert.equal(threadHook(ordinary), false, "ordinary thread mounting preserves stock behavior");
-}
 
-assert.equal(
-  /if\(!MTKreasoningThreadRetained\)for\(let t of i\)[A-Za-z_$][\w$]*\([A-Za-z_$][\w$]*,\{conversationId:e,turnSearchKey:t\},!0\)/.test(thread.source) ||
-    thread.source.includes(linuxBuild9771.thread.appliedCollapse) ||
-    thread.source.includes(linuxBuild10954.thread.appliedCollapse) ||
-    thread.source.includes(build9922.thread.appliedCollapse) ||
-    thread.source.includes(build10789.thread.appliedCollapse) ||
-    thread.source.includes(build11645.thread.appliedCollapse) ||
-    thread.source.includes(build22943.thread.appliedCollapse),
-  true,
-  "the next-turn transition does not persist an automatic collapse for an opted-in task"
-);
-assert.ok(
-  /(?:\[e,[A-Za-z_$][\w$]*,G,[A-Za-z_$][\w$]*,[A-Za-z_$][\w$]*|\[e,u,ue,x,pe|\[e,l,ce,x,q|\[e,l,le,y,fe),MTKreasoningThreadRetained\]/.test(thread.source) ||
-    thread.source.includes(linuxBuild9771.thread.appliedDependencies) ||
-    thread.source.includes(linuxBuild10954.thread.appliedDependencies) ||
-    thread.source.includes(build9922.thread.appliedDependencies) ||
-    thread.source.includes(build10789.thread.appliedDependencies) ||
-    thread.source.includes(build11645.thread.appliedDependencies) ||
-    thread.source.includes(build22943.thread.appliedDependencies),
-  "the auto-collapse effect follows live retention-policy changes"
-);
+for (const key of ["appliedCollapse", "appliedDependencies"]) {
+  assert.ok([linuxBuild9647, linuxBuild10954].some(profile => thread.source.includes(profile.thread[key])),
+    "the retained thread transition follows live retention-policy changes: " + key);
+}
 
 }
 const collapseMarker = current?build33106.collapseMarker:activity.source.includes("isCollapsed:!i&&(o??!a)") ? "isCollapsed:!i&&(o??!a)" : "isCollapsed:!r&&(a??!i)";
@@ -128,13 +92,7 @@ assert.deepEqual(collapse({...base, preventAutoCollapse: false}), {shouldAllowCo
 assert.deepEqual(collapse({...base, preventAutoCollapse: true, persistedCollapsed: true}), {shouldAllowCollapse: true, isCollapsed: true}, "manual collapse still wins");
 assert.deepEqual(collapse({...base, preventAutoCollapse: true, persistedCollapsed: false}), {shouldAllowCollapse: true, isCollapsed: false}, "manual reopen still wins");
 assert.equal(
-    turn.source.includes("preventAutoCollapse:Ct||ir||MTKreasoningRetained") ||
-    turn.source.includes(linuxBuild9771.turn.appliedOwner) ||
-    turn.source.includes(linuxBuild10954.turn.appliedOwner) ||
-    turn.source.includes(build9922.turn.appliedOwner) ||
-    turn.source.includes(build10789.turn.appliedOwner) ||
-    turn.source.includes(build11645.turn.appliedOwner) ||
-    turn.source.includes(build22943.turn.appliedOwner) || current && turn.source.includes(build33106.turn.appliedOwner),
+    [linuxBuild9647, linuxBuild10954].some(profile => turn.source.includes(profile.turn.appliedOwner)) || current && turn.source.includes(build33106.turn.appliedOwner),
   true,
   "selected policy reaches the stock collapse decision"
 );

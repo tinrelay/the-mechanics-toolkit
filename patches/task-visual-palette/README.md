@@ -18,7 +18,6 @@ The room treatment follows Codex's active theme. Dark rooms dim the configured c
 canvas; light rooms fade it into a pale neutral surface, preserving the sense of place without
 turning the conversation into a saturated sheet of color.
 
-![Codex Desktop showing task-specific sidebar dots, a matching selected outline, and a room sigil](agent-colors-and-sigils.png)
 
 *The chip carries identity at a glance; the colored room and selected row carry place.*
 

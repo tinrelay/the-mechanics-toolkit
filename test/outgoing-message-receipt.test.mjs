@@ -6,11 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
-import {
-  linuxBuild9647,
-  linuxBuild9771,
-  linuxBuild10954
-} from "../patches/outgoing-message-receipt/profiles/linux.mjs";
+import {linuxBuild9647, linuxBuild10954} from "../patches/outgoing-message-receipt/profiles/linux.mjs";
 
 import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
 import {probeReceipts33106} from "./outgoing-message-receipt-33106.mjs";
@@ -58,7 +54,7 @@ const helper = owner.slice(helperStart, helperEnd);
 const dedicatedTitleOwner = fs.readdirSync(assets).some(name => {
   if (!/^app-primary-.*\.js$/.test(name)) return false;
   const source = fs.readFileSync(path.join(assets, name), "utf8");
-  const linuxProfiles = [linuxBuild9771.taskImports, linuxBuild9647.taskImports];
+  const linuxProfiles = [linuxBuild9647.taskImports];
   return source.includes("Q2t=Jf(o_,(e,{get:t})=>{") && source.includes("X2t({...n,localTitle:r})") ||
     linuxProfiles.some(profile => profile.titleOwner != null && source.includes(profile.titleOwner) &&
       source.includes(profile.titleHelper));

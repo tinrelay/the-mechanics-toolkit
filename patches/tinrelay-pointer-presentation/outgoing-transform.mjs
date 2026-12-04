@@ -6,13 +6,8 @@ import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner, isWebpackMain} fro
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { mainMessageBinding } from "./main-message-binding.mjs";
-import { incomingBuild9922 } from "./profiles/build9922.mjs";
-import { incomingBuild10789 } from "./profiles/build10789.mjs";
-import { incomingBuild11645 } from "./profiles/build11645.mjs";
-import { incomingBuild22943 } from "./profiles/build22943.mjs";
-import { incomingBuild9647, incomingBuild9771, incomingBuild10954 } from "./profiles/linux.mjs";
 
-
+import {incomingBuild9647, incomingBuild10954} from "./profiles/linux.mjs";
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -707,7 +702,7 @@ function mainHelperOwner(source) {
 }
 
 function resolveHostBus(source) {
-  const profile = [incomingBuild22943, incomingBuild11645, incomingBuild10954, incomingBuild10789, incomingBuild9922, incomingBuild9771]
+  const profile = [incomingBuild10954]
     .find(candidate => source.includes(candidate.moduleAfter));
   if (profile != null) {
     const imported = uniqueMatch(
@@ -715,10 +710,7 @@ function resolveHostBus(source) {
       new RegExp(`import\\{(?<specifiers>[^}]+)\\}from"(?<relative>\\./${escapeRegExp(profile.hostBus.module)}[^"]+\\.js)";`, "g"),
       "current host-bus import"
     );
-    if ((profile === incomingBuild11645 || profile === incomingBuild22943) &&
-        imported.groups.specifiers.includes(`${profile.hostBus.exported} as MTKtinrelayBus`)) {
-      return "MTKtinrelayBus";
-    }
+
     return uniqueMatch(
       imported.groups.specifiers,
       new RegExp(`(?:^|,)${escapeRegExp(profile.hostBus.exported)} as (?<local>${id})(?=,|$)`, "g"),
@@ -740,12 +732,8 @@ function resolveHostBus(source) {
 }
 
 function rendererProfile(source) {
-  if (source.includes(`function ${incomingBuild9922.message}(`) &&
-      source.includes(`function ${incomingBuild9922.delegation}(`) &&
-      source.includes(incomingBuild9922.moduleAfter)) {
-    return {jsx: incomingBuild9922.helperJsx, boundary: `function ${incomingBuild9922.delegation}(`, splitTurn: turnRenderer != null};
-  }
-  for (const profile of [incomingBuild22943, incomingBuild11645, incomingBuild10954, incomingBuild10789, incomingBuild9771, incomingBuild9647]) {
+
+  for (const profile of [incomingBuild10954, incomingBuild9647]) {
     if (source.includes(`function ${profile.message}(`) &&
         source.includes(`function ${profile.delegation}(`) &&
         source.includes(profile.moduleAfter)) {

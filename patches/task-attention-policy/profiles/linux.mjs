@@ -48,62 +48,6 @@ export const linuxBuild10954 = {
   }
 };
 
-export const linuxBuild9771 = {
-  suffix: "9771Linux",
-  pristineAppRoot: "function xyl(){let e=(0,wyl.c)(12),",
-  appRootBefore: "function xyl(){MTKuseAgentRoster();MTKusePaletteBootstrap();",
-  appRootAfter: "function xyl(){MTKuseAttentionBootstrap9771Linux();MTKuseAgentRoster();MTKusePaletteBootstrap();",
-  scopeAfter: "xf($)",
-  react: "Tyl",
-  decoder: "dT",
-  localMatch: "null,n.threadId",
-  remoteMatch: "null,n.taskId",
-  atomFactoryContract: "function nf(e,t,n){let r=ef(`signal`,e,",
-  atomBefore: "AOa=of($,({get:e})=>",
-  atomAfter: "MTKattentionPolicyAtom=nf($,0),AOa=of($,({get:e})=>",
-  dockBefore: "s=t===`work`?v$n({cloudThreadsAllowed:i,localThreadsAllowed:PT(e(cy)),threadKeys:o}):o;return r+",
-  dockAfter: "s=t===`work`?v$n({cloudThreadsAllowed:i,localThreadsAllowed:PT(e(cy)),threadKeys:o}):o,c=e(MTKattentionPolicyAtom);c!=null&&(s=s.filter(t=>!MTKattentionIgnoredThread9771Linux(e,t)));return r+",
-  notificationOwner: "function rfl(e,t){Ir.info(`[desktop-notifications] service starting`)",
-  notificationBefore: "let a=dYr(e.getConversation(t.conversationId)),{navigationPath:o,navigateToNotification:s}=h(t.conversationId)",
-  notificationAfter: "let a=dYr(e.getConversation(t.conversationId));if(MTKattentionIgnored9771Linux(a,t.conversationId)){Ir.debug(`[desktop-notifications] suppressed task-attention-policy turn-complete`,{safe:{conversationId:t.conversationId},sensitive:{}});return}let{navigationPath:o,navigateToNotification:s}=h(t.conversationId)",
-  primaryOwner: "function hbc(e){let t=(0,_bc.c)(148),",
-  primaryReact: "vbc",
-  titleBefore: "Tt=bf(uyc,{hostId:et??`local`,threadId:n})??Je?.title??null,Et=",
-  titleAfter: "Tt=bf(uyc,{hostId:et??`local`,threadId:n})??Je?.title??null,MTKattentionIgnoredForTask=MTKuseTaskAttention9771Linux(Tt,n),Et=",
-  pristinePrimary: [
-    "):Wt=t[25];let Gt=Wt,Kt;t[26]",
-    "Yt=Jt==null?[]:[Jt]",
-    "):en=t[45];let tn=en,nn;t[46]",
-    "hasUnreadTurn:!Rt&&lt===!0"
-  ],
-  patchedPrimary: [
-    "):Wt=t[25];let Gt=MTKattentionIgnoredForTask?{...Wt,unread:!1,unreadCount:0}:Wt,Kt;t[26]",
-    "Yt=MTKattentionIgnoredForTask?[]:Jt==null?[]:[Jt]",
-    "):en=t[45];let tn=MTKattentionIgnoredForTask?void 0:en,nn;t[46]",
-    "hasUnreadTurn:!MTKattentionIgnoredForTask&&!Rt&&lt===!0"
-  ],
-  applied: {
-    app: [
-      "const MTKattentionRosterBridge=1",
-      "MTKattentionPolicyAtom=nf($,0)",
-      "function MTKattentionIgnoredThread9771Linux(",
-      "function MTKattentionSubscribe9771Linux(",
-      "function MTKuseAttentionBootstrap9771Linux(",
-      "function xyl(){MTKuseAttentionBootstrap9771Linux();MTKuseAgentRoster();MTKusePaletteBootstrap();",
-      "s=s.filter(t=>!MTKattentionIgnoredThread9771Linux(e,t))",
-      "[desktop-notifications] suppressed task-attention-policy turn-complete"
-    ],
-    primary: [
-      "function MTKuseTaskAttention9771Linux(",
-      "MTKattentionIgnoredForTask=MTKuseTaskAttention9771Linux(Tt,n)",
-      "let Gt=MTKattentionIgnoredForTask?{...Wt,unread:!1,unreadCount:0}:Wt",
-      "Yt=MTKattentionIgnoredForTask?[]:Jt==null?[]:[Jt]",
-      "let tn=MTKattentionIgnoredForTask?void 0:en",
-      "hasUnreadTurn:!MTKattentionIgnoredForTask&&!Rt&&lt===!0"
-    ]
-  }
-};
-
 export const linuxBuild9647 = {
   suffix: "9647Linux",
   pristineAppRoot: "function PYs(){let e=(0,LYs.c)(12),",

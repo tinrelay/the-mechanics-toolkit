@@ -9,12 +9,10 @@ import { fileURLToPath } from "node:url";
 const repository = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const toolkit = path.join(repository, "bin/toolkit.mjs");
 const behavioralProbe = path.join(repository, "test/wait-thread-roster.test.mjs");
-runFixture("linux-9771", initialFixture(), /Bpn as MTKwaitStoreScope/);
+
 runFixture("linux-9647", linux9647InitialFixture(), /q as MTKwaitStoreScope/);
 runFixture("linux-10954", linux10954InitialFixture(), /XI as MTKwaitStoreScope/, true);
-runFixture("macos-10789", build10789InitialFixture(), /ZI as MTKwaitStoreScope/, true);
-runFixture("macos-11645", build11645InitialFixture(), /tSt as MTKwaitStoreScope/, true);
-runFixture("macos-21421", build21421InitialFixture(), /klt as MTKwaitStoreScope/, true);
+
 process.stdout.write("wait-thread roster transform probe passed\n");
 
 function runFixture(label, initialSource, expectedScope, splitStore = false) {
@@ -36,7 +34,6 @@ function runFixture(label, initialSource, expectedScope, splitStore = false) {
   assert.deepEqual(applied.targets, [path.join("webview", "assets", "agent-activity-item-fixture.js")]);
   const once = fs.readFileSync(ownerTarget);
   assert.match(once.toString(), expectedScope, `${label} imports the task selector's scope`);
-  if (label === "macos-11645") assert.match(once.toString(), /MTKwaitTaskLabel\(r,t\?\.kind===/);
 
   const probe = spawnSync(process.execPath, [behavioralProbe, extracted], {encoding: "utf8"});
   assert.equal(probe.status, 0, probe.stderr || probe.stdout);
@@ -68,18 +65,6 @@ function runFixture(label, initialSource, expectedScope, splitStore = false) {
   }
 }
 
-function initialFixture() {
-  return [
-    "const x=0,$=Symbol(`scope`);",
-    "function xf(e){return e}",
-    "function cT(e){return `local:${e}`}",
-    "function lT(e){return `remote:${e}`}",
-    "const lf=(...e)=>e,JF=lf($,0);",
-    "function xyl(){}",
-    "export{x as x,xf as kmn,$ as Bpn,JF as task,cT as local,lT as remote};"
-  ].join("");
-}
-
 function linux9647InitialFixture() {
   return [
     "const x=0,Q=Symbol(`scope`),qp=Symbol(`context`),pNt={useContext(){}};",
@@ -92,16 +77,6 @@ function linux9647InitialFixture() {
   ].join("");
 }
 
-function build10789InitialFixture() {
-  return [
-    'import{LX as jr,ZI as X}from"./app-shared-fixture.js";',
-    "const x=0;function Hw(e){return `local:${e}`}function Uw(e){return `remote:${e}`}",
-    "const ns=(...e)=>e,OF=ns(X,0);function Bzc(){}",
-    "const eo=(...e)=>e,fE=0,vE=eo(X,({hostId:e,conversationId:t},{get:n})=>n(fE,e)?.getThreadSummary(t)??null,0);",
-    "export{x as x,OF as task,Hw as local,Uw as remote,vE as summary};"
-  ].join("");
-}
-
 function linux10954InitialFixture() {
   return [
     'import{PX as Qr,XI as X}from"./app-shared-fixture.js";',
@@ -109,26 +84,6 @@ function linux10954InitialFixture() {
     "const Ia=(...e)=>e,n=e=>e;var pF;function yF(){return(yF=n((()=>{pF=Ia(X,0)})))()}",
     "const _s=(...e)=>e,$T=0,aE=_s(X,({hostId:e,conversationId:t},{get:n})=>n($T,e)?.getThreadSummary(t)??null,0);",
     "export{x as x,pF as task,Aw as local,jw as remote,aE as summary};"
-  ].join("");
-}
-
-function build11645InitialFixture() {
-  return [
-    'import{cUt as Jl,tSt as Q,Tk as Os,Ek as Br}from"./app-shared-fixture.js";',
-    "const to=(...e)=>e,zd=e=>e,zA=to(Q,(e,{get:t})=>{let n=zd(e);return n});",
-    "const l2i=to(Q,(e,{get:t})=>{if(e==null)return null;return s2i({...n,localTitle:r})});",
-    "function _0a(){let e=(0,b0a.c)(12),t=Jl(Q),n=0;return t}",
-    "export{zA as task,l2i as title};"
-  ].join("");
-}
-
-function build21421InitialFixture() {
-  return [
-    'import{oTt as Is,klt as Q}from"./app-shared-fixture.js";',
-    "const K=(...e)=>e,lx=e=>e,NW=K(Q,(e,{get:t})=>{let n=lx(e);return n});",
-    "const bVs=K(Q,(e,{get:t})=>{if(e==null)return null;return vVs({...i,localTitle:a})});",
-    "function DW(){let e=(0,jW.c)(12),t=Is(Q),n=0;return t}",
-    "function sx(e){return`local:${e}`}function cx(e){return`remote:${e}`}export{NW as task,bVs as title,sx as localKey,cx as remoteKey};"
   ].join("");
 }
 

@@ -6,17 +6,11 @@ import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner, isWebpackMain} fro
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { mainMessageBinding } from "./main-message-binding.mjs";
-import { incomingBuild9647, incomingBuild9771, incomingBuild10954 } from "./profiles/linux.mjs";
-import { incomingBuild9922 } from "./profiles/build9922.mjs";
-import { incomingBuild10789 } from "./profiles/build10789.mjs";
-import { incomingBuild11645 } from "./profiles/build11645.mjs";
-import { incomingBuild22943 } from "./profiles/build22943.mjs";
+import {incomingBuild9647, incomingBuild10954} from "./profiles/linux.mjs";
 
 const VISUAL_CSS = '@keyframes mtk-tinrelay-signal{0%{transform:scale(1);opacity:0}15%{opacity:.28}50%{opacity:.52}85%{opacity:.28}100%{transform:scale(1.12);opacity:0}}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal{width:100%}[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal>.group{align-items:flex-start}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]{position:relative;overflow:hidden;isolation:isolate;background:#050607!important;box-shadow:inset 0 0 0 1px #34383D;color:#F1F3F5!important}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble] *{color:#F1F3F5!important}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::before,[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::after{content:"";position:absolute;z-index:0;inset:-38%;transform-origin:14% 82%;pointer-events:none;background:repeating-radial-gradient(circle at 14% 82%,transparent 0 35px,rgba(190,196,204,.34) 35px 37px,transparent 37px 78px);animation:mtk-tinrelay-signal 6s linear infinite;will-change:transform,opacity}[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]{background:#303438!important;box-shadow:inset 0 0 0 1px #626971}[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]::before,[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]::after{inset:0;transform-origin:7% 72%;background:repeating-radial-gradient(circle at 7% 72%,transparent 0 35px,rgba(11,12,14,.52) 35px 37px,transparent 37px 78px)}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::after{animation-delay:-3s}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]>*{position:relative;z-index:1}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal .whitespace-pre-wrap{white-space:normal}@media (prefers-reduced-motion:reduce){[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::before{animation:none;transform:scale(1);opacity:.58}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::after{display:none}}html.electron-light [data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]{background:#F7F8FA!important;box-shadow:inset 0 0 0 1px #C9D0D7;color:#1B1F23!important}html.electron-light [data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble] *{color:inherit!important}html.electron-light [data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::before,html.electron-light [data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::after{background:repeating-radial-gradient(circle at 14% 82%,transparent 0 35px,rgba(69,78,88,.24) 35px 37px,transparent 37px 78px)}html.electron-light [data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]{background:#E3E7EB!important;box-shadow:inset 0 0 0 1px #B5BEC7;color:#171B1F!important}html.electron-light [data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]::before,html.electron-light [data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]::after{background:repeating-radial-gradient(circle at 7% 72%,transparent 0 35px,rgba(52,62,72,.28) 35px 37px,transparent 37px 78px)}';
 
 const OUTGOING_ALIGNMENT_CSS = '[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal>[class~="group/user-message"]{align-items:flex-start}';
-
-
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -95,24 +89,7 @@ function inspectPristineRenderer(source) {
   const profile = incomingRendererProfile(source);
   const message = functionAt(source, source.indexOf(`function ${profile.message}(`));
   const delegation = functionAt(source, source.indexOf(`function ${profile.delegation}(`));
-  if (profile === incomingBuild22943) {
-    const paletteProps = "compactActions:u,onLabelClick:d,paletteSourceTitle:MTKsourceTitle,paletteSourceId:MTKsourceId}=e";
-    const composedPalette = message.text.includes(paletteProps);
-    const props = composedPalette ? paletteProps : "compactActions:u,onLabelClick:d}=e";
-    const cache = composedPalette ? "function rx(e){let t=(0,ix.c)(23)," : "function rx(e){let t=(0,ix.c)(21),";
-    for (const contract of [cache, "collapsedLineCount:ox", props, "threadId:a", "t[15]!==h?(y=h?"]) {
-      if (!message.text.includes(contract)) throw new Error(`Upstream changed: build-22943 delegated bubble ${contract}`);
-    }
-    if (composedPalette && !message.text.includes("t[21]!==MTKsourceTitle||t[22]!==MTKsourceId?")) {
-      throw new Error("Upstream changed: build-22943 palette cache owner is missing");
-    }
-    for (const contract of ["sourceThreadId:r", "message:i", "(0,zw.jsx)(rx,"]) {
-      if (!delegation.text.includes(contract)) throw new Error(`Upstream changed: build-22943 delegation ${contract}`);
-    }
-    if (!source.includes(profile.moduleBefore)) throw new Error("Upstream changed: build-22943 delegated module");
-    resolveHostBus(source);
-    return;
-  }
+
   if (!message.text.includes(`collapsedLineCount:${profile.collapsedLines}`) || !message.text.includes("threadId:r") ||
       !delegation.text.includes("sourceThreadId:r") || !delegation.text.includes("message:i") ||
       count(delegation.text, `(0,${profile.delegationJsx}.jsx)(${profile.message},`) !== 1) {
@@ -216,19 +193,7 @@ function inspectAppliedRendererBase(source) {
   const profile = incomingRendererProfile(source);
   const message = functionAt(source, source.indexOf(`function ${profile.message}(`));
   const delegation = functionAt(source, source.indexOf(`function ${profile.delegation}(`));
-  if (profile === incomingBuild22943) {
-    const composedPalette = message.text.includes("paletteSourceTitle:MTKsourceTitle,paletteSourceId:MTKsourceId");
-    const cache = composedPalette ? [23, 24] : [21, 22];
-    for (const contract of ["messageNode:MTKmessageNode}=e", "MTKmessageNode??(h?", "MTKmessageNode?null:d?",
-      `t[${cache[0]}]=MTKmessageNode`, `t[${cache[1]}]=MTKmessageNode`]) {
-      if (!message.text.includes(contract)) throw new Error(`Tinrelay build-22943 postcondition missing: ${contract}`);
-    }
-    if (!delegation.text.includes("messageNode:MTKtinrelayPointerNode(i,a)")) {
-      throw new Error("Tinrelay build-22943 pointer presentation is missing");
-    }
-    resolveHostBus(source);
-    return;
-  }
+
   for (const contract of ["messageNode:MTKmessageNode", "MTKmessageNode??(f?"]) {
     if (!message.text.includes(contract) && !delegation.text.includes(contract)) {
       throw new Error(`Tinrelay renderer postcondition missing: ${contract}`);
@@ -298,27 +263,8 @@ function inspectAppliedMainBase(source) {
 }
 
 function incomingRendererProfile(value) {
-  if (value.includes(`function ${incomingBuild22943.delegation}(`) &&
-      value.includes(`function ${incomingBuild22943.message}(`) &&
-      (value.includes(incomingBuild22943.moduleBefore) || value.includes(incomingBuild22943.moduleAfter))) {
-    return incomingBuild22943;
-  }
-  if (value.includes(`function ${incomingBuild11645.delegation}(`) &&
-      value.includes(`function ${incomingBuild11645.message}(`) &&
-      (value.includes(incomingBuild11645.moduleBefore) || value.includes(incomingBuild11645.moduleAfter))) {
-    return incomingBuild11645;
-  }
-  if (value.includes(`function ${incomingBuild10789.delegation}(`) &&
-      value.includes(`function ${incomingBuild10789.message}(`) &&
-      (value.includes(incomingBuild10789.moduleBefore) || value.includes(incomingBuild10789.moduleAfter))) {
-    return incomingBuild10789;
-  }
-  if (value.includes(`function ${incomingBuild9922.delegation}(`) &&
-      value.includes(`function ${incomingBuild9922.message}(`) &&
-      (value.includes(incomingBuild9922.moduleBefore) || value.includes(incomingBuild9922.moduleAfter))) {
-    return incomingBuild9922;
-  }
-  for (const profile of [incomingBuild10954, incomingBuild9771, incomingBuild9647]) {
+
+  for (const profile of [incomingBuild10954, incomingBuild9647]) {
     if (value.includes(`function ${profile.delegation}(`) &&
         value.includes(`function ${profile.message}(`) &&
         (value.includes(profile.moduleBefore) || value.includes(profile.moduleAfter))) {
@@ -340,7 +286,6 @@ function patchRenderer(value) {
       `import{${imported.groups.specifiers},${profile.hostBus.exported} as ${hostBus}}from"${imported.groups.relative}";`,
       "Tinrelay host-bus import");
   }
-  if (profile === incomingBuild22943) return patch22943Renderer(patched, hostBus, profile);
 
   const messageStart = patched.indexOf(`function ${profile.message}(`);
   const message = functionAt(patched, messageStart);
@@ -391,37 +336,6 @@ function patchRenderer(value) {
   return patched;
 }
 
-function patch22943Renderer(value, hostBus, profile) {
-  let patched = value;
-  const start = patched.indexOf("function rx(e){");
-  const message = functionAt(patched, start);
-  const composedPalette = message.text.includes("compactActions:u,onLabelClick:d,paletteSourceTitle:MTKsourceTitle,paletteSourceId:MTKsourceId}=e,");
-  const cache = composedPalette ? [23, 24] : [21, 22];
-  let after = replaceOnce(message.text, `function rx(e){let t=(0,ix.c)(${cache[0]}),`,
-    `function rx(e){let t=(0,ix.c)(${cache[0] + 2}),`, "build-22943 delegated cache size");
-  after = replaceOnce(after, composedPalette
-    ? "compactActions:u,onLabelClick:d,paletteSourceTitle:MTKsourceTitle,paletteSourceId:MTKsourceId}=e,"
-    : "compactActions:u,onLabelClick:d}=e,",
-    composedPalette
-      ? "compactActions:u,onLabelClick:d,paletteSourceTitle:MTKsourceTitle,paletteSourceId:MTKsourceId,messageNode:MTKmessageNode}=e,"
-      : "compactActions:u,onLabelClick:d,messageNode:MTKmessageNode}=e,", "build-22943 delegated message node");
-  after = replaceOnce(after, "t[15]!==h?(y=h?(0,ax.jsx)(Pv,",
-    `t[15]!==h||t[${cache[0]}]!==MTKmessageNode?(y=MTKmessageNode??(h?(0,ax.jsx)(Pv,`, "build-22943 bubble cache dependency");
-  after = replaceOnce(after, "):null,t[7]=i,t[8]=f,t[9]=p,t[10]=a,t[11]=c,t[12]=l,t[13]=o,t[14]=s,t[15]=h,t[16]=y):y=t[16]",
-    `):null),t[7]=i,t[8]=f,t[9]=p,t[10]=a,t[11]=c,t[12]=l,t[13]=o,t[14]=s,t[15]=h,t[${cache[0]}]=MTKmessageNode,t[16]=y):y=t[16]`, "build-22943 bubble cache storage");
-  after = replaceOnce(after, "t[4]!==n||t[5]!==d?(v=d?",
-    `t[4]!==n||t[5]!==d||t[${cache[1]}]!==MTKmessageNode?(v=MTKmessageNode?null:d?`, "build-22943 label cache dependency");
-  after = replaceOnce(after, "t[4]=n,t[5]=d,t[6]=v):v=t[6]",
-    `t[4]=n,t[5]=d,t[${cache[1]}]=MTKmessageNode,t[6]=v):v=t[6]`, "build-22943 label cache storage");
-  patched = patched.slice(0, message.start) + after + patched.slice(message.end);
-  const delegation = functionAt(patched, patched.indexOf("function Lw(e){"));
-  const delegated = replaceOnce(delegation.text, "(rx,{conversationId:n,label:p,message:i,",
-    "(rx,{conversationId:n,label:p,message:i,messageNode:MTKtinrelayPointerNode(i,a),",
-    "build-22943 pointer presentation");
-  patched = patched.slice(0, delegation.start) + rendererHelpers(hostBus, profile) + delegated + patched.slice(delegation.end);
-  return patched;
-}
-
 function rendererHelpers(hostBus, profile = {jsx:"Tb", messageComponent:"Eg"}) {
   const jsx = profile.helperJsx ?? profile.jsx;
   return `${pointerHelpers(jsx)}${scrollHelpers()}${presentationHelpers(hostBus, jsx, profile.messageComponent)}`;
@@ -438,7 +352,6 @@ function scrollHelpers() {
 function presentationHelpers(hostBus, jsx = "Tb", messageComponent = "Eg") {
   return `const MTKtinrelayHostBus=${hostBus};function MTKtinrelayEnsureStyle(){if(document.getElementById("mtk-tinrelay-signal-style"))return;let e=document.createElement("style");e.id="mtk-tinrelay-signal-style",e.textContent=${JSON.stringify(VISUAL_CSS + OUTGOING_ALIGNMENT_CSS)},document.head.appendChild(e)}function MTKtinrelayMessageView({body:e,outgoing:t,screenReaderStatus:n,sentAtMs:r}){MTKtinrelayEnsureStyle();return(0,${jsx}.jsxs)("div",{"data-mtk-tinrelay-pointer":!0,"data-mtk-tinrelay-outgoing":t||void 0,className:"mtk-tinrelay-signal w-full",children:[n==null?null:(0,${jsx}.jsx)("span",{"aria-label":n,className:"sr-only",children:n}),(0,${jsx}.jsx)(${messageComponent},{message:e,alignment:"end",sentAtMs:r,collapsedLineCount:6,compactActions:!1,cwd:null,hostId:"local"})]})}function MTKtinrelayIncomingView(e,t,n){return(0,${jsx}.jsxs)("div",{className:"flex w-full flex-col items-end justify-end gap-1",children:[(0,${jsx}.jsxs)("div",{className:"text-size-chat-sm flex items-center gap-1 px-1 py-0.5 text-codex-description",children:["📡 ",e]}),(0,${jsx}.jsx)(MTKtinrelayMessageView,{body:t,outgoing:!1,sentAtMs:n})]})}function MTKtinrelayDeliveryView({delivery:e,sentAtMs:t}){let n=MTKtinrelayAddress(e.author_label,e.sender_ship)+" → "+MTKtinrelayAddress(e.attention_label,e.local_ship);return MTKtinrelayIncomingView(n,e.body,t)}function MTKtinrelayPointerView({pointerText:e,sentAtMs:t}){let n=MTKtinrelayPointerFromMessage(e),[r,i]=MTKtinrelayReact.useState({status:"loading"}),a=MTKtinrelayReact.useRef(null),o=MTKtinrelayReact.useRef(!1),d=MTKtinrelayReact.useRef(null);MTKtinrelayReact.useEffect(()=>{let s=MTKtinrelayHostBus.subscribe("mtk-tinrelay-pointer-result",e=>{if(e?.requestId!==a.current)return;a.current=null;if(e.ok!==!0||e.transmission==null){i({status:"error",error:typeof e.error==="string"?e.error:"Tinrelay inspection failed."});return}let t=e.transmission;t.localId===n.local_id&&t.localShip===n.local_ship&&t.senderShip===n.sender_ship&&t.attentionLabel===n.attention_label&&(t.authorLabel===null||typeof t.authorLabel==="string"&&t.authorLabel.length>0)&&typeof t.body==="string"?(i({status:"ready",transmission:t}),MTKtinrelayScheduleScroll(d.current)):i({status:"error",error:"Tinrelay inspection did not match this pointer."})});if(!o.current){o.current=!0,d.current=MTKtinrelayScrollSnapshot();let c=crypto.randomUUID();a.current=c,MTKtinrelayHostBus.dispatchMessage("mtk-tinrelay-pointer-inspect",{requestId:c,pointerText:e})}return s},[n.local_id,n.local_ship,n.sender_ship,n.attention_label]);let u=r.status==="ready"?MTKtinrelayAddress(r.transmission.authorLabel,r.transmission.senderShip)+" → "+MTKtinrelayAddress(r.transmission.attentionLabel,r.transmission.localShip):"Tinrelay transmission from "+MTKtinrelayAddress(null,n.sender_ship),c=r.status==="ready"?r.transmission.body:r.status==="error"?r.error:"Inspecting…",l=r.status==="error"?"Tinrelay inspection failed":null;return l==null?MTKtinrelayIncomingView(u,c,t):(0,${jsx}.jsxs)("div",{className:"flex w-full flex-col items-end justify-end gap-1",children:[(0,${jsx}.jsxs)("div",{className:"text-size-chat-sm flex items-center gap-1 px-1 py-0.5 text-codex-description",children:["📡 ",u]}),(0,${jsx}.jsx)(MTKtinrelayMessageView,{body:c,outgoing:!1,screenReaderStatus:l,sentAtMs:t})]})}`;
 }
-
 
 function patchMain(value, config) {
   const profile = mainProcessProfile(value);
@@ -515,7 +428,6 @@ function patchTinrelayLabelOwner(value, profile = incomingRendererProfile(value)
   after = replaceOnce(after, before, replacement, "Tinrelay stock delegated-label suppression");
   return value.slice(0, message.start) + after + value.slice(message.end);
 }
-
 
 function resolveHostBus(source) {
   const profile = incomingRendererProfile(source);

@@ -3,7 +3,7 @@ import {probeDelegationRetention33106} from './delegation-retention-33106.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { linuxBuild9771, linuxBuild10954 } from "../patches/cross-task-attribution/profiles/linux.mjs";
+import {linuxBuild10954} from "../patches/cross-task-attribution/profiles/linux.mjs";
 import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
 import {attributionOwner33106} from "../patches/cross-task-attribution/profiles/build33106.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
@@ -90,27 +90,10 @@ const titleImport = uniqueMatch(
 const titleOwner = fs.readFileSync(path.resolve(path.dirname(ownerPath), titleImport.relative), "utf8");
 const titleExport = importedExport(titleImport.specifiers, "MTKtitleAtom");
 const titleInternal = exportedInternal(titleOwner, titleExport);
-const linuxSelector = linuxBuild9771.titleSelector;
-if (titleInternal === linuxBuild10954.titleSelector.atom &&
-    titleOwner.includes(linuxBuild10954.titleSelector.atomOwner)) {
-  assert.ok(titleOwner.includes(linuxBuild10954.titleSelector.helperOwner),
-    "Linux build-10954 title atom retains its stock selector owner");
-} else if (titleInternal === linuxSelector.atom && titleOwner.includes(linuxSelector.atomOwner)) {
-  assert.ok(titleOwner.includes(linuxSelector.helperOwner),
-    "Linux build-9771 title atom retains its stock selector owner");
-} else if (titleInternal === "uyc" && titleOwner.includes("uyc=uf($,")) {
-  assert.ok(titleOwner.includes("cyc({...n,localTitle:r})"),
-    "build-9922 title atom retains its stock selector owner");
-} else if (titleInternal === "yBs" && titleOwner.includes("yBs=ns(X,")) {
-  assert.ok(titleOwner.includes("_Bs({...n,localTitle:r})"),
-    "build-10789 title atom retains its stock selector owner");
-} else if (titleInternal === "l2i" && titleOwner.includes("l2i=to(Q,")) {
-  assert.ok(titleOwner.includes("s2i({...n,localTitle:r})"),
-    "build-11645 title atom retains its stock selector owner");
-} else if (titleInternal === "bVs" && titleOwner.includes("bVs=K(Q,")) {
-  assert.ok(titleOwner.includes("vVs({...i,localTitle:a})"),
-    "build-22943 title atom retains its stock selector owner");
-} else assert.fail("title atom is not owned by a current qualified profile");
+assert.equal(titleInternal, linuxBuild10954.titleSelector.atom);
+assert.ok(titleOwner.includes(linuxBuild10954.titleSelector.atomOwner));
+assert.ok(titleOwner.includes(linuxBuild10954.titleSelector.helperOwner),
+  "the retained Linux selector keeps its stock title owner");
 assert.ok(titleOwner.includes("hasConversation") && titleOwner.includes("liveTitle") &&
   (titleOwner.includes("localTitle:r") || titleOwner.includes("localTitle:i") || titleOwner.includes("localTitle:a")),
 "title selector retains its stock task metadata");

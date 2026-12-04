@@ -28,7 +28,6 @@ The current macOS renderer's native model-settings loading state suspends the gu
 settings, the model catalog, or locked selections are hydrating. Temporary defaults are not a
 mismatch. Once loading finishes, a genuine mismatch warns immediately without a grace timer.
 
-![The model identity guard locking the composer after a pinned task is switched away from its expected model](model-identity-guard-demo.webp)
 
 *The task remains readable, but another message cannot be sent until the pinned model and effort
 are restored.*

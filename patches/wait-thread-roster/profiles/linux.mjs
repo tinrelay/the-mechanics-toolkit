@@ -1,10 +1,4 @@
-export const linuxBuild9771 = {
-  taskImports: {
-    owner: "function xyl(){",
-    atom: "JF=lf($,",
-    internals: ["xf", "$", "JF", "cT", "lT"]
-  }
-};
+
 
 export const linuxBuild10954 = {
   taskImports: {

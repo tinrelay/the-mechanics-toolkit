@@ -4,14 +4,8 @@ import {runBuild33106} from "./profiles/build33106.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { build9922Contracts } from "./profiles/build9922.mjs";
-import { build10789Contracts } from "./profiles/build10789.mjs";
-import { build11645Contracts } from "./profiles/build11645.mjs";
-import { build21421Contracts } from "./profiles/build21421.mjs";
-import { build22943Contracts } from "./profiles/build22943.mjs";
-import { linuxBuild9647Contracts, linuxBuild9771Contracts, linuxBuild10954Contracts } from "./profiles/linux.mjs";
 
-
+import {linuxBuild9647Contracts, linuxBuild10954Contracts} from "./profiles/linux.mjs";
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -22,10 +16,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
 if(matchesBuild33106(root)){console.log(JSON.stringify(runBuild33106({root,command})));process.exit(0);}
 
 const assets = path.join(root, "webview/assets");
-const runtime = fs.readdirSync(assets).filter(name => /^app-runtime-.*\.js$/.test(name) &&
-  fs.readFileSync(path.join(assets, name), "utf8").includes(build22943Contracts[0]));
-if (runtime.length > 1) throw new Error("Upstream changed: ambiguous terminal runtime");
-const target = runtime.length === 1 ? path.join(assets, runtime[0]) : uniqueAsset(assets, /^app-initial-.*\.js$/);
+const target = uniqueAsset(assets, /^app-initial-.*\.js$/);
 const commandBefore =
   "{id:`toggleTerminal`,titleIntlId:`codex.command.toggleTerminal`," +
   "descriptionIntlId:`codex.commandDescription.toggleTerminal`,requiredAccess:`codexLocal`," +
@@ -87,19 +78,7 @@ function inspectState(value, commands) {
 }
 
 function verifyOwnedBehavior(value) {
-  if (value.includes(build22943Contracts[0])) {
-    const primary = fs.readFileSync(uniqueAsset(assets, /^app-primary-.*\.js$/), "utf8");
-    const shared = fs.readFileSync(uniqueAsset(assets, /^app-shared-.*\.js$/), "utf8");
-    if (build22943Contracts.slice(0, 3).every(contract => count(value, contract) === 1) &&
-        count(primary, build22943Contracts[3]) === 1 && count(shared, build22943Contracts[4]) === 1) return;
-    throw new Error("Upstream changed: build-22943 terminal ownership");
-  }
-  if (build21421Contracts.every(contract => count(value, contract) === 1)) return;
-  if (build11645Contracts.every(contract => count(value, contract) === 1)) return;
-  if (commandTargets.length === 3 &&
-      build10789Contracts.every(contract => count(value, contract) === 1)) return;
-  if (build9922Contracts.every(contract => count(value, contract) === 1)) return;
-  if (linuxBuild9771Contracts.every(contract => count(value, contract) === 1)) return;
+
   if (linuxBuild10954Contracts.every(contract => count(value, contract) === 1)) return;
   if (linuxBuild9647Contracts.every(contract => count(value, contract) === 1)) return;
   throw new Error("Upstream changed: missing qualified terminal toggle contract");
@@ -132,7 +111,7 @@ function commandOwners() {
   if (count(fs.readFileSync(target, "utf8"), commandBefore) === 1 ||
       count(fs.readFileSync(target, "utf8"), commandAfter) === 1) return [target];
   const build = path.join(root, ".vite/build");
-  const srcMatches = fs.readdirSync(build).filter(name => (/^src-.*\.js$/.test(name) || name === "early-bootstrap-339-aea964a206c655e4.js") &&
+  const srcMatches = fs.readdirSync(build).filter(name => /^src-.*\.js$/.test(name) &&
     [commandBefore, commandAfter].some(seam => fs.readFileSync(path.join(build, name), "utf8").includes(commandVariant(fs.readFileSync(path.join(build, name), "utf8"), seam))));
   if (srcMatches.length !== 1) {
     throw new Error(`Upstream changed: found ${srcMatches.length} terminal command source chunks`);

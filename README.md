@@ -157,7 +157,7 @@ Desktop staging may then verify and place that same-version binary into a candid
 | Source patch | Qualified source | Repair |
 | --- | --- | --- |
 | [Standalone-output compaction](source-patches/standalone-output-compaction/) | Dormant on current macOS CLI `0.171.0-alpha.13.2`; exact earlier diffs retained | Desktop now marks delegation output for retention and the stock CLI enables that contract by default. |
-| [ChatGPT query depth](source-patches/chatgpt-query-depth/) | Prior build `11645` CLI source revision only | Raises one crate-local stable-Rust recursion limit for hosts whose build hits the compiler's query-depth ceiling. The current macOS CLI builds without it. |
+| [ChatGPT query depth](source-patches/chatgpt-query-depth/) | Retained Windows/Ubuntu CLI source target only | Raises one crate-local stable-Rust recursion limit for hosts whose build hits the compiler's query-depth ceiling. The current macOS CLI builds without it. |
 
 ## Documentation map
 
