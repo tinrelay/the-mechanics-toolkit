@@ -21,11 +21,11 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.37` targets macOS Desktop `26.1123.101703` / build `33106`. It preserves the new
+TMTK `0.2.38` targets macOS Desktop `26.1201.41126` / build `33981`. It preserves the new
 separate native and renderer archives and verifies both throughout staging and supervised
 replacement. The outgoing task and TinRelay source-turn fixes carry forward, alongside protected
 menus, wait colors, room styling and stable macOS permission identity. The bundled CLI is stock
-`0.173.0-alpha.4.1`; the local compaction repair remains inactive. Candidate proof and live
+`0.174.0-alpha.17`; the local compaction repair remains inactive. Candidate proof and live
 acceptance remain separate.
 Local instruction replacements now share `~/.codex/overrides/`, including exact app-tool
 descriptions and upstream snapshots; see [setup and migration](docs/local-instruction-overrides.md).
@@ -39,7 +39,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1123.101703`, build `33106` | Room, messaging, named waits, radio reconstruction/order and notice display accepted. Reasoning completion/manual-fold check remains pending. |
+| macOS ARM64 application | `26.1201.41126`, build `33981` | Build adopted; corrected incoming-radio candidate passes signed static proof, with its live acceptance pending. |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |
@@ -60,7 +60,7 @@ or compatible with an unnamed build. See [platform compatibility](docs/platform-
 before porting or adopting a candidate.
 
 The optional macOS Computer Use repair preserves the existing helper permission identity. Its
-private-socket vendor-Node and unsigned-client checks retain earlier evidence; native accessibility
+current private-socket probe accepts vendor Node and rejects unsigned clients; native accessibility
 and dedicated Chrome create/read/close retain evidence from the preceding accepted build; neither
 has a new live result for this release. Protected-menu behavior has packaged probes; manual
 menu checks remain pending.
@@ -69,7 +69,7 @@ consent; ordinary same-identity updates preserve those grants.
 Main-app Screen Recording consent is separate from helper consent. Verified replacement handles
 main-app signer transitions; [stable signing](docs/macos-local-signing.md) explains stale-grant
 repair and capture qualification.
-The default macOS example selects 18 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0237).
+The default macOS example selects 18 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0238).
 
 ## Ordinary use
 

@@ -4,15 +4,15 @@ import fs from "node:fs";
 import {mainProcessAsset} from "../src/main-process-asset.mjs";
 import path from "node:path";
 
-import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
-import {tinrelayOwners33106} from "../patches/tinrelay-pointer-presentation/profiles/build33106.mjs";
+import {matchesBuild33981} from "../patches/runtime-json-reload/profiles/build33981.mjs";
+import {tinrelayOwners33981} from "../patches/tinrelay-pointer-presentation/profiles/build33981.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 import {parse} from "acorn";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: tinrelay-pointer-presentation.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const current=matchesBuild33106(root), moduleOwners=current?tinrelayOwners33106(root):null;
+const current=matchesBuild33981(root), moduleOwners=current?tinrelayOwners33981(root):null;
 const renderer = current?moduleOwners.renderer.file:unique(fs.readdirSync(assets).filter(name =>
   /^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/.test(name)
 ).map(name => path.join(assets, name)), "delegated message renderer");
@@ -37,7 +37,7 @@ if(current){
   const wrapper=tree.body.find(node=>node.type==="FunctionDeclaration"&&node.id.name==="ee");
   const cache=Array(25).fill(Symbol.for("react.memo_cache_sentinel"));let bubbleRenders=0;
   const jsx={jsx:(type,props)=>{if(type===NativeMessageBubble)bubbleRenders++;return{type,props}},jsxs:(type,props)=>({type,props})};
-  const render=Function("i","a","X","R","return ("+rendererSource.slice(wrapper.start,wrapper.end)+")")(
+  const render=Function("l","a","Y","R","return ("+rendererSource.slice(wrapper.start,wrapper.end)+")")(
     {c:()=>cache},jsx,{A:(...values)=>values.join(" ")},{R:NativeMessageBubble}
   );
   const props={label:"Sender",message:"hello",compactActions:false};
@@ -172,6 +172,39 @@ assert.equal(pointerNode(deliveryText, null).props.sentAtMs, receivedAt * 1000,
   "receipt time supplies the stock timestamp when the native time is absent");
 assert.equal(pointerNode(deliveryText, 1_789_605_296_000).props.sentAtMs, 1_789_605_296_000,
   "a valid native timestamp remains authoritative");
+
+if (current) {
+  // Exercise the native delegation owner, not just the injected parser. A valid helper
+  // wired into another message component cannot replace the received task message.
+  const tree = parse(rendererSource, {ecmaVersion: "latest", sourceType: "module"});
+  const owner = tree.body.find(node => node.type === "FunctionDeclaration" && node.id.name === "e5");
+  assert.ok(owner, "native delegated-message owner");
+  const cache = Array(19).fill(Symbol.for("react.memo_cache_sentinel"));
+  const state = {_U: () => null};
+  const jsx = {Fragment: "fragment", jsx: (type, props) => ({type, props}), jsxs: (type, props) => ({type, props})};
+  const bindings = {
+    l: {c: size => {assert.equal(size, cache.length); return cache;}},
+    a: jsx, c: state, MTKcrossTaskState: state,
+    MTKtitleAtom: {}, MTKsourceThreadAtom: {}, MTKsenderFromSource: () => null,
+    MTKdelegatedAccentColor: "accent", MTKtinrelayPointerNode: pointerNode,
+    p: {Zp: () => () => {}}, eY: {C: "Codex"}, D: {bF: "app"},
+    e1: {A: "app"}, eX: {B: "asset"}, e0: {A: "app"}, m: {A: "label"},
+    d: {JXB: id => id}, e2: {v: id => id}, ee: "bubble-wrapper"
+  };
+  const render = Function(...Object.keys(bindings),
+    rendererSource.slice(owner.start, owner.end) + ";return e5;")(...Object.values(bindings));
+  const props = {conversationId: "receiver", sourceThreadId: "receiver", hostId: "local",
+    cwd: "/projects/receiver", sentAtMs: 1_789_605_296_000};
+  const unlabeledText = `TINRELAY MESSAGE DELIVERY\n${JSON.stringify({...delivery, author_label: null})}`;
+  const result = render({...props, message: unlabeledText});
+  assert.ok(result.props.messageNode, "a received TinRelay envelope reaches the radio renderer");
+  assert.deepEqual(result.props.messageNode.props.delivery, {...normalizedDelivery, author_label: null});
+  assert.equal(result.props.messageNode.props.sentAtMs, props.sentAtMs);
+  assert.equal(render({...props, message: pointerText}).props.messageNode.props.pointerText, pointerText,
+    "legacy pointers reach the same delegated-message hook");
+  assert.equal(render({...props, message: "Ordinary task message"}).props.messageNode, null,
+    "ordinary delegated messages keep the native bubble");
+}
 
 const helpersStart = mainSource.indexOf("const MTKtinrelayClient=");
 const helpersEnd = [
@@ -338,6 +371,18 @@ const incomingRadio = radioViews.incoming("Sender → Receiver", "Incoming radio
 assert.ok(incomingRadio.props.className.includes("items-end"), "incoming radio sender label is right-aligned");
 const radioBubble = radioViews.message(incomingRadio.props.children[1].props).props.children[1];
 assert.equal(radioBubble.props.alignment, "end", "incoming radio explicitly uses the native narrow right-aligned bubble");
+const deliveryViewOwner = parse(rendererHelpers, {ecmaVersion: "latest"}).body.find(
+  node => node.type === "FunctionDeclaration" && node.id.name === "MTKtinrelayDeliveryView");
+const addressOwner = parse(rendererHelpers, {ecmaVersion: "latest"}).body.find(
+  node => node.type === "FunctionDeclaration" && node.id.name === "MTKtinrelayAddress");
+const deliveryView = Function("MTKtinrelayIncomingView",
+  rendererHelpers.slice(addressOwner.start, addressOwner.end) +
+  rendererHelpers.slice(deliveryViewOwner.start, deliveryViewOwner.end) + ";return MTKtinrelayDeliveryView;")(
+  radioViews.incoming);
+const unlabeledRadio = deliveryView({delivery: {...normalizedDelivery, author_label: null}, sentAtMs: 123});
+assert.equal(unlabeledRadio.props.children[0].props.children[1],
+  `@${delivery.sender_ship} → ${delivery.attention_label}@${delivery.local_ship}`,
+  "a null author renders the ship-wide address in the radio label");
 const outgoingHostBus = unique([...new Set([...rendererHelpers.matchAll(
   /(?<bus>[$A-Z_a-z][$\w]*)\.subscribe\("mtk-tinrelay-outgoing-result"/g
 )].map(match => match.groups.bus))], "outgoing renderer host bus");

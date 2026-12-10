@@ -21,7 +21,7 @@ export async function probeInstructionNotice(functions,text) {
   }
   const names=["MTKinstructionNoticeEscape","MTKinstructionNoticeRender","MTKshowInstructionNotice"];
   const code=names.map(name=>{assert.ok(functions.has(name),"actual packaged nonmodal helper: "+name);return text(functions.get(name))}).join("\n");
-  const show=Function("P","let MTKinstructionNoticeWindow=null,MTKinstructionNoticeLoaded=false;const MTKinstructionNotices=new Map;"+code+";return MTKshowInstructionNotice")({randomUUID:()=>"notice-"+(++serial)});
+  const show=Function(code.includes("MTKoverrideCrypto.")?"MTKoverrideCrypto":"P","let MTKinstructionNoticeWindow=null,MTKinstructionNoticeLoaded=false;const MTKinstructionNotices=new Map;"+code+";return MTKshowInstructionNotice")({randomUUID:()=>"notice-"+(++serial)});
   const native={BrowserWindow:Window};
   let firstResult,secondResult;
   const first=show(native,{message:"Tool instructions changed",detail:"One <unsafe> & literal tool name"}).then(value=>{firstResult=value});

@@ -1,20 +1,20 @@
-import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner33106}from '../../agent-roster/profiles/build33106.mjs';
+import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner33981}from '../../agent-roster/profiles/build33981.mjs';
 const owner=(root,file,id,parameters=['e','t','n'])=>({file:path.join(root,'webview/assets/async',file),id,parameters});
-export function dotOwners33106(root){return{policy:rosterOwner33106(root),deletion:owner(root,'400187.2ef54b8a93.js','tLki'),menus:['330419.1efb11c057.js','209376.98c0e4b93a.js'].map((f,i)=>owner(root,f,'SeWp',['e','t','n'])),rebootMenus:['330419.1efb11c057.js'].map((f,i)=>owner(root,f,'j4fy',['e','t','n'])),reboot:owner(root,'775336.0a68f9b7ac.js','PSog',['e','t','o'])}}
-export function dotHelper33106(helper){return helper.replace('e.query.getData(UC,t)?.id','e.query.getData(MTKdotMetadata,MTKdotNormalize(t))?.id')}
-export function runBuild33106({root,command,helper}){
- const o=dotOwners33106(root),h=dotHelper33106(helper),entries=[];
- const policy=readRendererModule(o.policy),binding=';const MTKdotMetadata=n("TYK1").cloudAeonByThreadId$,MTKdotNormalize=n("DBCl").JXB;';
+export function dotOwners33981(root){return{policy:rosterOwner33981(root),deletion:owner(root,'710843.f4148803f3.js','tLki'),menus:['471688.91d832a7d0.js','517449.4152d8357f.js'].map((f,i)=>owner(root,f,'SeWp',['e','t','n'])),rebootMenus:['471688.91d832a7d0.js','517449.4152d8357f.js'].map((f,i)=>owner(root,f,'j4fy',['e','t','n'])),reboot:owner(root,'775336.0a68f9b7ac.js','PSog',['e','t','o'])}}
+export function dotHelper33981(helper){return helper.replace('e.query.getData(UC,t)?.id','e.query.getData(MTKdotMetadata,MTKdotNormalize(t))?.id')}
+export function runBuild33981({root,command,helper}){
+ const o=dotOwners33981(root),h=dotHelper33981(helper),entries=[];
+ const policy=readRendererModule(o.policy),binding=';const MTKdotMetadata=n("TYK1").cloudAeonByThreadId$,MTKdotNormalize=n("J6j4").JXB;';
  if(command==='apply'&&!policy.includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze('))throw Error('Dot protection requires roster');
  entries.push({owner:o.policy,source:policy,pairs:[[null,binding+h]]});
  const deletion=readRendererModule(o.deletion);
- one(deletion,'if((0,m.rf)(e,n.threadId)?.id!==t)throw Error("The Dot deletion target is no longer current")');
- entries.push({owner:o.deletion,source:deletion,pairs:[["function I(e,t,n,I){","function I(e,t,n,I){if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t))return;"],["if(!w()||e.get(g.kO,E).has(n.threadId))return;","if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t)||!w()||e.get(g.kO,E).has(n.threadId))return;"]]});
+ one(deletion,'let r=(0,m.rf)(e,n.threadId);if(r?.id!==t)throw Error("The Dot deletion target is no longer current")');
+ entries.push({owner:o.deletion,source:deletion,pairs:[["function I(e,t,n,I){","function I(e,t,n,I){if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t))return;"],["if(!P()||e.get(g.kO,E).has(n.threadId))return;","if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t)||!P()||e.get(g.kO,E).has(n.threadId))return;"]]});
  for(const [index,target]of o.menus.entries()){
-  const source=readRendererModule(target),names=[['u','i','o','d'],['c','a','l','s']][index];
+  const source=readRendererModule(target),names=['u','r','o','d'];
   const [open,param,thread,metadata]=names;
   one(source,`${metadata}=${target.parameters.at(-1)}("TYK1")`);
-  const before=`async function ${open}(e,t,${param}=e.get(${thread}.qX,t)){`,menuBefore=`bo:function(e,t,n,{hidePrimaryPersonalDot:${index===0?"i":"a"}=!1}={}){`;
+  const before=`async function ${open}(e,t,${param}=e.get(${thread}.qX,t)){`,menuBefore=`bo:function(e,t,n,{hidePrimaryPersonalDot:r=!1}={}){`;
   entries.push({owner:target,source,pairs:[[before,before+`if(globalThis.__MTK_DOT_POLICY__.protected("delete",(0,${metadata}.rf)(e,t)?.id,t))return;`],[menuBefore,menuBefore+`if(globalThis.__MTK_DOT_POLICY__.protected("delete",(0,${metadata}.rf)(e,t)?.id,t))return null;`]]});
  }
  for(const[index,target]of o.rebootMenus.entries()){

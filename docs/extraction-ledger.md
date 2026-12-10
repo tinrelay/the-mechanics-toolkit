@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1123.101703` / `33106` | 18 default; 19 with Computer Use | Adopted: room, native messaging, named waits, radio reconstruction/order and notices accepted. Reasoning completion/manual-fold remains pending. |
+| macOS ARM64 application | `26.1201.41126` / `33981` | 18 default; 19 with Computer Use | Build adopted; corrected incoming-radio candidate passes signed static proof, with its live acceptance pending. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,50 +40,32 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.37 maintains exact `build33106` profiles and replaces the superseded macOS profile.
-Native and renderer code occupy separate ASARs; inspection, staging, seals and supervised identity
-cover both. The bundled stock CLI advances to `0.173.0-alpha.4.1`. The local compaction repair
-remains inactive; this does not establish general unmarked-output retention or handled-input
-replay correctness.
+TMTK 0.2.38 maintains exact `build33981` profiles, replacing the superseded macOS profile.
+The stock bundled CLI is `0.174.0-alpha.17`; the local compaction source repair remains inactive.
+The actual packaged sender retains its version-gated `retain: true` delegation contract. This is
+not evidence of general unmarked-output retention or handled-input replay correctness.
 
-App context and exact native MCP descriptions use `overrides/*.override.md`, paired with generated
-`.default.md` snapshots. Both catalog paths have packaged probes and actual messaging-description
-delivery was confirmed in sender and recipient chats. Native ACK and a later delegated result
-succeeded. All previously observed tool changes, including unoverridden tools, require individual
-OK in a persistent nonmodal review window. First encounters remain quiet. Unchanged snapshots and
-acknowledgments are not rewritten; close/failure leaves the prior baseline unacknowledged. The
-corrected first display has operator acceptance; the earlier automated discovery miss is kept
-separate. The real two-entry OK channel has direct live evidence.
+Native main/startup, shared instruction utilities, renderer application root, chat rooms, message
+projection, menus and disclosure owners moved. Exact profiles follow those owners. New native MCP
+token/peer checks remain intact. Local app-context and tool-description overrides keep their
+whole-block/literal replacement, snapshot and individual-OK semantics; the new bundled app text
+has a changed fingerprint. Upstream section slots do not replace the local whole-block contract.
 
-Task receipts remain at their native call positions; native transcript IDs suppress hoisted
-cache duplicates. Named waits use native standalone/persistent tags and have visible running and
-completed name/color evidence. Room styling follows resolved conversation identity, with normalized
-sidebar metadata for title fallback; affected room color/sigil acceptance is recorded.
+Packaged behavior probes exercise native client hydration, sender identity, receipts at source-call
+positions, named waits outside collapse, TinRelay canonical transcript/stdout hydration and ordering,
+resolved room identity, protected deletion/archive, instruction notices and reasoning manual folds.
+The corrected incoming radio hook targets native delegation rather than scheduled messages; an
+actual-component regression covers full deliveries, null-author routes and legacy pointers.
+Reasoning's disclosure memo now also follows live default-policy changes. The optional native
+helper has a new full-image hash and relocated authorization functions; signer identity is stable.
 
-TinRelay capture selects native command metadata, including shell-quoted commands, and hydrates
-withheld stdout through the stock detail reader independently of collapsed activity. Strict
-acceptance JSON, matching observer evidence and acknowledged source-turn anchors remain required.
-A fresh outgoing card preceded its incoming return and remained visible in order after completion
-and restart, outside collapsed activity. Older unloaded-history cases are not claimed.
-
-Reasoning retention reaches both legacy activity and unified timeline groups. Packaged probes cover
-exact policy defaults, fold/reopen, remount and roster changes. Some fresh turns delivered public
-summaries, while other short turns did not. The actual completion/next-turn/manual-fold live gate
-remains pending; a configured value alone is not acceptance.
-
-Complete signed19 staging passed composed and post-repack probes, initializer/export checks,
-changed-module syntax, byte-identical reapplication, native payload preservation, signature and
-both archive/framework seals. The final notice-load correction passed its timing regression;
-full repository checks are recorded with the release. Supervised adoption reached renderer
-readiness with exact canonical hashes. The main app's ScreenCapture permission was preserved.
-The unchanged normalized Computer Use helper, its persistent signer and earlier Chrome/accessibility
-acceptance are inherited evidence; no fresh browser/capture or manual protected-menu tour was run.
-No auth, privacy or chat-history reset belongs to this release.
-
-The [macOS runbook](../qualification/macos.md) records exact package hashes, live evidence and
-unrun gates. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md) retain
-their existing targets and receipts. The workbench retains one compressed vendor ZIP and compact
-proof; the adopted loose candidate, extracted trees and transaction-only rollback were removed.
+The [macOS runbook](../qualification/macos.md) owns the exact current package, candidate proof and
+outstanding live gates. Prior build33106 acceptance remains explicitly earlier evidence, not new
+build33981 acceptance. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md)
+retain their existing exact targets and receipts. The signed19 candidate passed composed/post-repack probes, byte-identical reapplication, archive
+seals, signatures and native preservation. The scope/export audit covered32 changed JavaScript
+files,46 factories and231 added imported-member uses, with no new unbound references, duplicate
+patch bindings or missing exports. Staging, adoption and live qualification remain separate. No application replacement, privacy reset or history mutation belongs to static porting.
 
 ## Extraction rule
 

@@ -1,10 +1,39 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.37` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.38` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.38
+
+The macOS target advances to Codex Desktop `26.1201.41126` / build `33981`, with the stock bundled
+CLI `0.174.0-alpha.17`. Stage the complete fleet against this exact package and keep the persistent
+local signing identity. Windows and Linux retain their existing targets. The local compaction
+source repair stays inactive; the packaged delegation sender still marks its external output for
+retention, which does not establish general replay correctness.
+
+This is a structural port of native startup, the renderer application root, message presentation,
+chat-room and sidebar owners. New native MCP token and peer checks remain intact; the helper's
+existing narrow fallback remains separate. The optional Computer Use repair pins the new helper
+image and relocated functions, while preserving the same local signing requirement.
+
+Upstream now has section-level instruction slots and substantially shorter app instructions.
+TMTK still replaces the entire app-context block from `~/.codex/overrides/app-context.override.md`,
+keeps base instructions outside it, refreshes upstream snapshots and requires explicit OK for
+changed defaults. Existing local files remain literal and are not overwritten. Expect the app
+instruction-change notice after adoption; it does not block typing in the main chat.
+
+Reasoning retention also invalidates the native disclosure memo when its exact-task default changes.
+A focused regression reproduces stale props without this invalidation; manual folds still win.
+Incoming TinRelay presentation uses the delegated-message owner, so native self-delivery becomes a
+radio card instead of retaining the local agent's attribution. A null author displays as `@ship`.
+Existing delivered messages can render through that corrected hook without resending them.
+The new candidate's static checks and live acceptance are separate. After supervised adoption,
+open a real named chat, test native send/wait/direct ACK and TinRelay outgoing/return order through
+collapse and reopen, and check colors, protected menus and reasoning fold/reopen. See the
+[current macOS receipt](qualification/macos.md). No new live acceptance is claimed before restart.
 
 ## 0.2.37
 

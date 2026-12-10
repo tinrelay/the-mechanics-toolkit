@@ -15,6 +15,78 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.38 — Desktop 33981 candidate
+
+Target: Codex Desktop `26.1201.41126` / build `33981`, 18 default patches or 19 with optional
+Computer Use. Official ARM64 [vendor ZIP](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1201.41126.zip),
+published December4 23:24:41UTC, length648568601, SHA256
+`a4843925893ed66060e8b3c9ae7a77f5556b0b9edf93348e22fd5331dc806e13`.
+Sparkle Ed25519, vendor deep signature and notarization staple verified.
+Native ASAR SHA256 `05840a4e07133d80d22cb1653841c1679c903090bd230d0f59f523f0be1541ce`;
+renderer ASAR SHA256 `b6a93f6112445258f41c4b1b629bf8af689b76f89d9541e104f5060d70c8a2a1`.
+The bundled CLI is stock `0.174.0-alpha.17`, SHA256
+`fc619f029971ada5ad68194b4fef0155f84d08d24378d8e07fde30ebf240ca30`;
+no Rust source repair is selected.
+
+### Ported seams
+
+Native main startup and shared instruction ownership changed, as did renderer bootstrap, rooms,
+message projection/action components and sidebar menus. Native MCP now has additional token and
+peer-authorizer arguments; these remain unchanged. The exact Node fallback and private socket stay
+separate. New upstream app-context section slots coexist with TMTK's literal whole-block override;
+base instructions are preserved. Changed upstream defaults remain an explicit-OK notice.
+
+The helper's normalized stock image is
+`85bfc863d2d4db68f5281d1011562f91416efb6c7c1fbc534550a91e97e9fcbd`;
+the repaired image is
+`d14924c07b3096dc9c8f6d0b6d7382bec0ac683d433de8532b16e6296a9e6b55`.
+Disassembly identifies the parent authorization entry at `0x188434` and the exported SlimCore
+same-team/developer-team entries at `0xdf7e94` / `0xdf7e04`. The first64 bytes after the patched
+entry match the prior helper, and enum3 remains authorized. Stock private-socket ping rejects the
+vendor Node runtime under local ancestry; unsigned Python is also rejected. The staged repaired
+helper answers the vendor Node version ping (`CodexComputerUseIPC-5`) while unsigned Python
+remains rejected. Both isolated processes/socket directories were cleaned up. No privacy or real
+Computer Use operation was exercised.
+
+The binding audit found an obsolete metadata normalizer import; the pending-menu probe found a
+minified name that now denotes a boolean instead of the native chat ID. Both current profiles use
+the new owners. A red/green disclosure-memo probe also caught stale policy defaults and now verifies
+invalidation while retaining manual fold/reopen behavior.
+
+### Qualification status
+
+The signed19 candidate passed composed and post-repack probes, changed-module syntax, initializer
+activation, byte-identical second application, both ASAR/framework seals, signatures and native
+payload preservation. All32 changed JavaScript files match the signed candidate. Scope/export
+audit:46 changed factories and231 added imported-member uses, with no new unbound names,
+duplicate patch bindings or missing exports. Stock CLI bytes match the pristine vendor. The
+main app and helper designated signing requirements both match the installed build; no signer
+transition is required.
+
+Candidate native ASAR SHA256
+`7ef36b2bac3ceaaf351a83024d3775840ab9e35db6277c6be62151ccb66938cd`;
+renderer ASAR SHA256
+`70c8298ad98141db1fe3348b760407acee3310ddef7ef72fbae6ccdb55f6f088`.
+`npm run check`, full `npm test` and whitespace validation passed. Linux production DEB/RPM
+staging fixtures were explicitly platform-skipped on macOS.
+
+Build33981 is already installed. The December9 candidate corrects the incoming TinRelay hook:
+the prior profile attached it to the scheduled-message component instead of the delegated-message
+component. A regression fails on the installed renderer and passes after the corrected transform,
+including a null-author delivery rendered with the canonical `@ship` label. Native self-delivery
+and sender attribution remain unchanged. The packaged incoming/outgoing, attribution and palette
+probes pass through repacking; second application is byte-identical. Against the installed app,
+the native ASAR is identical and exactly one renderer member differs solely by the hook move.
+The installed renderer ASAR remains
+`c2768738634381b21ff851ab95aa690593f499d83b82cc299163f5f813671a40`.
+
+This corrected candidate has not been adopted or launched, and the supervisor has not been armed.
+After the next authorized supervised restart, reopen an existing received TinRelay message and
+check its radio presentation and null-author route without resending it. This static repair does
+not supply missing live acceptance for unrelated port surfaces. The workbench retains one official
+compressed vendor ZIP, one signed unlaunched candidate and compact receipts; extracted pristine
+and ASAR trees were removed.
+
 ## TMTK 0.2.37 — Desktop 33106 release
 
 Target: Codex Desktop `26.1123.101703` / build `33106`, 18 default patches or 19 with the optional

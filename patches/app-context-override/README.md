@@ -35,7 +35,10 @@ tool change has its own OK; only that action records its new fingerprint. Closin
 leaves the change unacknowledged for retry. Multiple notices share one window. It does not open a
 diff or change the override. Ordinary minifier renaming and unrelated
 bundle changes do not trigger it. The fingerprint covers the owned app-context text templates,
-builder text, heartbeat guidance and scheduling-tool terminology. It does not monitor external
+builder text and the sections it owns. The current upstream builder uses a shorter app-context
+and optional section slots; TMTK preserves their generated default as the snapshot, then replaces
+the whole block when a local file exists. Guidance delivered outside that block remains separately
+owned. It does not monitor external
 skills, project guidance, remote feature settings or model instructions outside that ownership.
 
 The review window renders its entries after its page-load promise completes, and is shown only
@@ -46,13 +49,13 @@ that ordering and verifies the OK rows. The page declares its title instead of i
 The owned seams are the exact native instruction module and its app-ready caller. The transform
 rejects unknown or partial owners and reports presence through the existing renderer patch registry.
 Focused tests resolve packaged Node externals and execute the actual builder with an isolated
-temporary Codex home, covering literal/empty overrides, removal, default snapshots, hosted tool
-rewriting, stock fallback, and
+temporary Codex home, covering literal/empty overrides, removal, default snapshots, hosted options, stock fallback, and
 notification acknowledgment/retry. Other tests cover fingerprint changes, drift and reapplication.
 Staging does not install, launch, edit a live profile, create an override or schedule work.
 
 The first live trial exposed a binding error: the helper used the native crypto variable as fs.
-The corrected helper uses the existing filesystem binding. The regression probe resolves both
+The current helper uses explicit prefixed imports of the packaged filesystem, crypto, path and
+Codex-home modules, avoiding minified alias collisions. The regression probe resolves both
 bindings from the packaged bootstrap instead of injecting fs under an assumed variable name.
 
 

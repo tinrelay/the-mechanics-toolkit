@@ -5,12 +5,12 @@ import path from "node:path";
 
 import {linuxBuild9647Contracts, linuxBuild10954Contracts} from "../patches/terminal-toggle/profiles/linux.mjs";
 
-import {matchesBuild33106} from "../patches/runtime-json-reload/profiles/build33106.mjs";
-import {probeTerminal33106} from "./terminal-toggle-33106.mjs";
+import {matchesBuild33981} from "../patches/runtime-json-reload/profiles/build33981.mjs";
+import {probeTerminal33981} from "./terminal-toggle-33981.mjs";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: terminal-toggle.test.mjs EXTRACTED_ASAR_ROOT");
 
-if(matchesBuild33106(root)){probeTerminal33106(root);process.exit(0);}
+if(matchesBuild33981(root)){probeTerminal33981(root);process.exit(0);}
 const assets = path.join(root, "webview/assets");
 const names = fs.readdirSync(assets);
 const runtime = names.filter(name => false);

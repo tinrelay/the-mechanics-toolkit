@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild33106} from "../runtime-json-reload/profiles/build33106.mjs";
-import {runBuild33106} from "./profiles/build33106.mjs";
+import {matchesBuild33981} from "../runtime-json-reload/profiles/build33981.mjs";
+import {runBuild33981} from "./profiles/build33981.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -13,8 +13,8 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: reasoning-retention.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if (matchesBuild33106(root)) {
-  process.stdout.write(JSON.stringify(runBuild33106({root, command, reasoningHook, reasoningThreadHook}))+"\n");
+if (matchesBuild33981(root)) {
+  process.stdout.write(JSON.stringify(runBuild33981({root, command, reasoningHook, reasoningThreadHook}))+"\n");
   process.exit(0);
 }
 

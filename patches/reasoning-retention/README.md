@@ -43,9 +43,11 @@ auto-collapse write. The current macOS renderer has removed that effect, so its 
 the turn-level policy. The unified timeline bypasses the legacy activity component, so its group
 disclosure independently subscribes to the same exact-task policy. It opens opted-in groups by
 default and records explicit manual folds beside the native expanded-group keys in the existing
-turn scope. That distinction is needed because the native set otherwise represents both an
-untouched default and a manual fold as the absence of an expanded key. No separate store or
-history is added. Unscoped disclosures retain the native local toggle. Manual fold/reopen still wins.
+turn scope. That distinction is needed because the native default otherwise represents both an
+untouched group and a manual fold as unexpanded. The current native writer uses keyed boolean
+atoms; older retained platforms use their own stock representation. No separate store or history
+is added. The final disclosure memo also depends on the policy default, so a live roster change
+refreshes its props even without a persisted collapse state. Unscoped disclosures retain the native local toggle. Manual fold/reopen still wins.
 
 The transform also verifies the upstream collapse contract: `preventAutoCollapse` affects the
 default completed state, while an explicit persisted collapse still wins. It patches the automatic

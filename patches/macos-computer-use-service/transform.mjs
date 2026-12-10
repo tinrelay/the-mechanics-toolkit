@@ -2,11 +2,11 @@ import crypto from "node:crypto";
 
 // Re-signing replaces the signature and updates its command and __LINKEDIT extent, but no
 // executable payload. Normalize those size fields when pinning the complete unsigned image.
-const stockHash = "ce8e991b5fb75c0154dc6cc09cff5c757021d601b7564d85cb18bd2ff05ae590";
-const appliedHash = "6f004be22b8b6deaadfff44689d36a5959345171e69373baeddbde827f5be268";
-const parentGate = 0x188420;
-const sameTeamRequirement = 0xdf1b40;
-const developerTeam = 0xdf1ab0;
+const stockHash = "85bfc863d2d4db68f5281d1011562f91416efb6c7c1fbc534550a91e97e9fcbd";
+const appliedHash = "d14924c07b3096dc9c8f6d0b6d7382bec0ac683d433de8532b16e6296a9e6b55";
+const parentGate = 0x188434;
+const sameTeamRequirement = 0xdf7e94;
+const developerTeam = 0xdf7e04;
 
 export function helperState(bytes) {
   const hash = imageHash(bytes);

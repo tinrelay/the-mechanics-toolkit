@@ -1,6 +1,6 @@
 # Local instruction overrides
 
-On the current macOS build-33106 target, TMTK 0.2.37 keeps local instruction replacements
+On the current macOS build-33981 target, TMTK 0.2.38 keeps local instruction replacements
 together under `~/.codex/overrides/`.
 The directory follows the app's configured Codex home, including `CODEX_HOME`.
 Files contain literal Markdown. They are data, not templates or executable code.

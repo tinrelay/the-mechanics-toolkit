@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {parse} from 'acorn';
 import {readRendererModule} from '../src/renderer-module.mjs';
-import {tinrelayOwners33106} from '../patches/tinrelay-pointer-presentation/profiles/build33106.mjs';
+import {tinrelayOwners33981} from '../patches/tinrelay-pointer-presentation/profiles/build33981.mjs';
 
-export function probeTranscript33106(root){
- const source=readRendererModule(tinrelayOwners33106(root).renderer),ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+export function probeTranscript33981(root){
+ const source=readRendererModule(tinrelayOwners33981(root).renderer),ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
  const names=['MTKtinrelayTranscriptCommand','MTKtinrelayCaptureSourceTurn','MTKtinrelayCaptureTurn','MTKtinrelayOutgoingAcceptance'];
  const functions=names.map(name=>{const node=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===name);assert.ok(node,'native transcript capture exists: '+name);return source.slice(node.start,node.end)}).join('');
  const accepted={state:'accepted',sender_ship:'source-ship',recipient_ship:'target-ship',transmission_id:'12345678-1234-4234-8234-123456789abc'};

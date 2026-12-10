@@ -1,11 +1,11 @@
 import path from 'node:path';
 import {readRendererModule,writeRendererModule} from '../../../src/renderer-module.mjs';
-export const waitOwners33106=root=>[{file:path.join(root,'webview/assets/async/990214.254d8a3a22.js'),id:'acby',parameters:['e','t','a']}];
-export const waitProfiles33106=[{loader:'a',namespace:'o.PD',genericRender:'P',icon:'N',jsx:'i',container:'u.F',classNames:'(0,r.A)',spinner:'m.N',iconFunction:'N',summaryWrapper:'b.o',normalize:'(0,h.JXB)',hostBridge:'A.O1',routeFlag:'(()=>false)',newRoute:'(0,h._RT)',oldRoute:'(0,h._RT)',sendTool:'x.vN'}];
-export function runBuild33106({root,command,buildHelper}){
- const owners=waitOwners33106(root),targets=[];let states=[];
+export const waitOwners33981=root=>[{file:path.join(root,'webview/assets/async/990214.564385a85e.js'),id:'acby',parameters:['e','t','n']}];
+export const waitProfiles33981=[{loader:'n',namespace:'l.PD',genericRender:'z',icon:'S',jsx:'r',container:'u.F',classNames:'(0,i.A)',spinner:'m.N',iconFunction:'S',summaryWrapper:'b.o',normalize:'(0,v.JXB)',hostBridge:'A.O1',routeFlag:'(()=>false)',newRoute:'(0,v._RT)',oldRoute:'(0,v._RT)',sendTool:'x.vN'}];
+export function runBuild33981({root,command,buildHelper}){
+ const owners=waitOwners33981(root),targets=[];let states=[];
  for(let index=0;index<owners.length;index++){
-  const owner=owners[index],p=waitProfiles33106[index];let source=readRendererModule(owner);
+  const owner=owners[index],p=waitProfiles33981[index];let source=readRendererModule(owner);
   const entry=`{namespace:${p.namespace},render:${p.genericRender},renderAgentActivityIcon:${p.icon},tool:${p.sendTool}}`;
   const receiptEntry=`{namespace:${p.namespace},persistentInCollapsedConversation:!0,render:MTKrenderOutboundMessage,renderAgentActivityIcon:${p.icon},standaloneInConversation:!0,tool:${p.sendTool}}`;
   const sendEntry=source.includes(entry)?entry:receiptEntry;

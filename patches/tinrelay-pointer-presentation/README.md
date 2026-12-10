@@ -57,6 +57,11 @@ soft breaks while blank-line paragraph boundaries remain visible. Named endpoint
 directions. Inspection is automatic and one-shot; malformed or mismatched data becomes a small
 local error rather than approximate rendering.
 
+On the current macOS profile, the replacement hook belongs to the native delegated-message
+component. The packaged probe invokes that component with a full delivery, a null author, and a legacy pointer,
+then checks that ordinary task messages retain their native bubble. Parser-only tests cannot
+establish that the received message reaches the radio surface.
+
 When either direction settles into its hoisted radio card, the patch returns the conversation to
 the bottom after the layout has caught up only if the reader was no more than one viewport away
 before the change. It never pulls someone back down while they are reading older history.
