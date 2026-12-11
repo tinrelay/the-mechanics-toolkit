@@ -1,22 +1,22 @@
 import assert from 'node:assert/strict';
 import {parse} from 'acorn';
 import {readRendererModule} from '../src/renderer-module.mjs';
-import {waitOwners33981,waitProfiles33981} from '../patches/wait-thread-roster/profiles/build33981.mjs';
-export function probeWait33981(root){
- for(const[index,owner]of waitOwners33981(root).entries()){
-  const source=readRendererModule(owner),p=waitProfiles33981[index],ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+import {waitOwners36969,waitProfiles36969} from '../patches/wait-thread-roster/profiles/build36969.mjs';
+export function probeWait36969(root){
+ for(const[index,owner]of waitOwners36969(root).entries()){
+  const source=readRendererModule(owner),p=waitProfiles36969[index],ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
   let registryEntry;walk(ast,n=>{if(n.type==='ObjectExpression'&&n.properties.some(p=>p.key?.name==='tool'&&p.value?.value==='wait_threads'))registryEntry=n});assert.ok(registryEntry);
   const flags=Object.fromEntries(registryEntry.properties.filter(p=>['persistentInCollapsedConversation','standaloneInConversation'].includes(p.key?.name)).map(p=>[p.key.name,Function('return '+source.slice(p.value.start,p.value.end))()]));
   assert.equal(flags.standaloneInConversation,true,'named wait is a standalone activity unit');
   assert.equal(flags.persistentInCollapsedConversation,true,'named wait stays visible when other activity collapses');
   const classifier=readRendererModule({...owner,id:'NQNw'});let classifyNode;walk(parse(classifier,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(['FunctionDeclaration','FunctionExpression'].includes(n.type)&&classifier.slice(n.start,n.end).includes('case"dynamic-tool-call":'))classifyNode=n});assert.ok(classifyNode);
-  const classify=Function('o','c','return ('+classifier.slice(classifyNode.start,classifyNode.end)+')')({rF:()=>flags},(item,kind)=>({item,kind}));
+  const classify=Function('l','c','return ('+classifier.slice(classifyNode.start,classifyNode.end)+')')({rF:()=>flags},(item,kind)=>({item,kind}));
   assert.equal(classify({type:'dynamic-tool-call',tool:'wait_threads'}).kind,'standalone','native classifier honors the wait registry flags');
-  const activityOwner={file:owner.file.replace('990214.564385a85e.js','407859.53f2d155f9.js'),parameters:['e','t','n']};
-  const persistence=readRendererModule({...activityOwner,id:'Usao'});let persistNode;walk(parse(persistence,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='FunctionDeclaration'&&n.id.name==='h')persistNode=n});assert.ok(persistNode);
+  const activityOwner={file:owner.file.replace('990214.23974004b3.js','407859.f15f319ef9.js'),parameters:['e','t','n']};
+  const persistence=readRendererModule({...activityOwner,id:'Usao'});let persistNode;walk(parse(persistence,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='FunctionDeclaration'&&n.id.name==='f')persistNode=n});assert.ok(persistNode);
   const isPersistent=Function('return ('+persistence.slice(persistNode.start,persistNode.end)+')')();
   const activity=readRendererModule({...activityOwner,id:'lAsD'});let partitionNode;walk(parse(activity,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='FunctionExpression'&&activity.slice(n.start,n.end).includes('return{collapsibleUnits:s,expandedUnits:r,persistentUnits:o,'))partitionNode=n});assert.ok(partitionNode);
-  const partition=Function('MTKtinrelayOutgoingAcceptance','h','g','f','return ('+activity.slice(partitionNode.start,partitionNode.end)+')')(()=>null,{HC:()=>false,Gx:isPersistent},{Q1:()=>flags.persistentInCollapsedConversation},{Yr:()=>false});
+  const partition=Function('MTKtinrelayOutgoingAcceptance','h','x','g','return ('+activity.slice(partitionNode.start,partitionNode.end)+')')(()=>null,{HC:()=>false,Gx:isPersistent},{Q1:()=>flags.persistentInCollapsedConversation},{Yr:()=>false});
   const waitUnit={kind:'standalone',item:{item:{type:'dynamic-tool-call',tool:'wait_threads'}}};
   for(const inProgress of [true,false]){const result=partition([waitUnit],{hasFollowingFinalAnswer:true,isTurnInProgress:inProgress});assert.deepEqual(result.persistentUnits,[waitUnit],'running and completed named waits remain outside collapsed activity');assert.deepEqual(result.collapsibleUnits,[])}
 
@@ -27,20 +27,20 @@ export function probeWait33981(root){
   const makeElement=(type,props,key)=>{assert.ok(typeof type==='function'||typeof type==='string','wait card renders a defined component');return {type,props,key}};
   const jsx={jsx:makeElement,jsxs:makeElement};
   const nativeImports=new Map(ast.body.filter(x=>x.type==='VariableDeclaration').flatMap(x=>x.declarations).filter(x=>x.init?.type==='CallExpression'&&x.init.callee.name===p.loader&&typeof x.init.arguments[0]?.value==='string').map(x=>[x.id.name,x.init.arguments[0].value]));
-  const nativeOwners={dqpP:{file:owner.file,id:'dqpP',parameters:['e','t','n']},HOLv:{file:owner.file.replace('990214.564385a85e.js','475694.7a62fe1312.js'),id:'HOLv',parameters:['e','t','i']},wbOy:{file:owner.file.replace('990214.564385a85e.js','115821.cda27c1844.js'),id:'wbOy',parameters:['e','t','n']},MFk9:{file:owner.file,id:'MFk9',parameters:['e','t','n']}};
+  const nativeOwners={dqpP:{file:owner.file.replace('990214.23974004b3.js','308930.d685bbb8ef.js'),id:'dqpP',parameters:['e','t','n']},HOLv:{file:owner.file.replace('990214.23974004b3.js','475694.38ef6fc77a.js'),id:'HOLv',parameters:['e','t','i']},wbOy:{file:owner.file.replace('990214.23974004b3.js','663349.3f94a4df2a.js'),id:'wbOy',parameters:['e','t','n']},MFk9:{file:owner.file.replace('990214.23974004b3.js','308930.d685bbb8ef.js'),id:'MFk9',parameters:['e','t','n']}};
   for(const reference of [p.container,p.spinner,p.summaryWrapper]){
    const [local,key]=reference.split('.'),id=nativeImports.get(local),target=nativeOwners[id];assert.ok(target,'current native component owner '+reference);
    const body=readRendererModule(target),nodes=parse(body,{ecmaVersion:'latest',sourceType:'module'}),exports=new Set;
    walk(nodes,n=>{if(n.type==='CallExpression'&&n.callee?.property?.name==='d'&&n.arguments[0]?.name===target.parameters[1])for(const arg of n.arguments.slice(1).filter(x=>x.type==='ObjectExpression'))for(const prop of arg.properties)exports.add(prop.key.name??prop.key.value)});
    assert.ok(exports.has(key),'wait card requires an actual native export: '+id+'.'+key);
   }
-  const nativeContainerExports={},loadContainer=id=>({ABep:jsx,QosV:{c:n=>Array(n).fill(Symbol.for('react.memo_cache_sentinel'))},on57:{A:(...x)=>x.filter(Boolean).join(' ')}}[id]??assert.fail('unexpected native container dependency '+id));
+  const nativeContainerExports={},loadContainer=id=>({ABep:jsx,QosV:{c:n=>Array(n).fill(Symbol.for('react.memo_cache_sentinel'))},on57:{A:(...x)=>x.filter(Boolean).join(' ')},gKdT:{A:{label:"label",firstLineIcon:"first-line",icon:"icon"}}}[id]??assert.fail('unexpected native container dependency '+id));
   loadContainer.d=(target,getters,values)=>{for(const [key,get]of Object.entries(getters))Object.defineProperty(target,key,{get});Object.assign(target,values)};
   Function('e','t','n',readRendererModule(nativeOwners.dqpP))({},nativeContainerExports,loadContainer);
   assert.equal(typeof nativeContainerExports.F,'function','actual native container is callable');
-  const values={[p.jsx]:jsx,[p.container.split('.')[0]]:nativeContainerExports,[p.classNames.match(/,([\w$]+)\./)[1]]:{A:(...x)=>x.filter(Boolean).join(' ')},[p.spinner.split('.')[0]]:{N:'spinner'},[p.summaryWrapper.split('.')[0]]:{o:'summary-wrapper'},[p.normalize.match(/,([\w$]+)\./)[1]]:{JXB:x=>'normalized:'+x,Cv$:x=>'/new/'+x,_RT:x=>'/local/'+x},[p.hostBridge.split('.')[0]]:{O1:{dispatchHostMessage:x=>dispatched.push(x)}},[p.iconFunction]:()=>null};
+  const values={[p.jsx]:jsx,[p.container.split('.')[0]]:nativeContainerExports,[p.classNames.match(/,([\w$]+)\./)[1]]:{A:(...x)=>x.filter(Boolean).join(' ')},[p.spinner.split('.')[0]]:{N:'spinner'},[p.summaryWrapper.split('.')[0]]:{op:'summary-wrapper'},[p.normalize.match(/,([\w$]+)\./)[1]]:{JXB:x=>'normalized:'+x,Cv$:x=>'/new/'+x,_RT:x=>'/local/'+x},[p.hostBridge.split('.')[0]]:{O1:{dispatchHostMessage:x=>dispatched.push(x)}},[p.iconFunction]:()=>null};
   const realm={__MTK_PATCH_REGISTRY__:{apiVersion:1,packages:{taskVisualPalette:{version:1,resolveTaskColor:()=> '#22AA44'},crossTaskAttribution:{version:3,resolveTaskLabel:({title})=>title.split(' — ')[0]}}}};
-  const imports=id=>({'Q840':{gh:()=>scope},'OWtl':{u:scope},'tl5a':{HX:titleAtom,ok:threadAtom}}[id]??assert.fail('unexpected import '+id));
+  const imports=id=>({'xIlt':{gh:()=>scope},'OWtl':{u:scope},'tl5a':{HX:titleAtom,ok:threadAtom}}[id]??assert.fail('unexpected import '+id));
   const api=Function(p.loader,'globalThis',...Object.keys(values),bindings+helpers+';return {render:MTKWaitThreadRoster,navigate:MTKwaitNavigate};')(imports,realm,...Object.values(values));
   const render=()=>api.render({item:{arguments:{targets:[{hostId:'local',threadId:'ada'}]},completed:true},variant:'row'});
   const collect=node=>node==null?[]:typeof node==='object'?[node,...Object.values(node.props??{}).flatMap(x=>Array.isArray(x)?x.flatMap(collect):collect(x))]:[];
@@ -57,6 +57,6 @@ export function probeWait33981(root){
   realm.__MTK_PATCH_REGISTRY__.packages.taskVisualPalette.resolveTaskColor=()=>null;
   assert.equal(collect(render()).find(n=>n.type==='button').props.style,undefined,'removing the palette clears both text color properties');
  }
- console.log('wait-thread roster 33981 behavior probe passed');
+ console.log('wait-thread roster 36969 behavior probe passed');
 }
 function walk(n,f){if(!n||typeof n!=='object')return;if(n.type)f(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(x=>walk(x,f));else if(v&&typeof v==='object')walk(v,f)}

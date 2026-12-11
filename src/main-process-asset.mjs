@@ -4,7 +4,7 @@ import path from "node:path";
 export function mainProcessAsset(root) {
   const build = path.join(root, ".vite/build");
   const legacy = fs.readdirSync(build).filter(name => /^main-.*\.js$/.test(name));
-  const profiles = [{version: "26.1201.41126", build: "33981", chunk: 916, hash: "3539fd2a37f1bebe", bootstrapChunk: 719, bootstrap: "fc71538768f4be45", module: 46455, loaderModule: 9319, logger: "ewn", logging: "tb"}];
+  const profiles = [{version: "26.1204.51411", build: "36969", chunk: 916, hash: "e17b53b8d0d9c1f6", bootstrapChunk: 719, bootstrap: "2d00182ffbf047aa", module: 3722, loaderModule: 9319, logger: "ewd", logging: "tv"}];
   if (legacy.length === 1 && !profiles.some(profile => fs.existsSync(path.join(build, `early-bootstrap-${profile.chunk}-${profile.hash}.js`)))) return path.join(build, legacy[0]);
   if (legacy.length !== 0) throw new Error("Upstream changed: ambiguous main-process assets");
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
@@ -32,7 +32,7 @@ export function mainMessageAnchor(source) {
 
 export function mainLoggerOwner(source) {
   const pattern = isWebpackMain(source)
-    ? /let ewn=\(0,tb\.vB9\)\("electron-message-handler"\)/g
+    ? /let ewd=\(0,tv\.vB9\)\("electron-message-handler"\)/g
     : /var [$\w]+=[$\w]+\.(?:i|Lt|a)\(`electron-message-handler`\)/g;
   const owners = [...source.matchAll(pattern)];
   if (owners.length !== 1) throw new Error("Upstream changed: main logger owner is not unique");

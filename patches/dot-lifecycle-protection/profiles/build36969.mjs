@@ -1,20 +1,20 @@
-import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner33981}from '../../agent-roster/profiles/build33981.mjs';
+import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner36969}from '../../agent-roster/profiles/build36969.mjs';
 const owner=(root,file,id,parameters=['e','t','n'])=>({file:path.join(root,'webview/assets/async',file),id,parameters});
-export function dotOwners33981(root){return{policy:rosterOwner33981(root),deletion:owner(root,'710843.f4148803f3.js','tLki'),menus:['471688.91d832a7d0.js','517449.4152d8357f.js'].map((f,i)=>owner(root,f,'SeWp',['e','t','n'])),rebootMenus:['471688.91d832a7d0.js','517449.4152d8357f.js'].map((f,i)=>owner(root,f,'j4fy',['e','t','n'])),reboot:owner(root,'775336.0a68f9b7ac.js','PSog',['e','t','o'])}}
-export function dotHelper33981(helper){return helper.replace('e.query.getData(UC,t)?.id','e.query.getData(MTKdotMetadata,MTKdotNormalize(t))?.id')}
-export function runBuild33981({root,command,helper}){
- const o=dotOwners33981(root),h=dotHelper33981(helper),entries=[];
- const policy=readRendererModule(o.policy),binding=';const MTKdotMetadata=n("TYK1").cloudAeonByThreadId$,MTKdotNormalize=n("J6j4").JXB;';
+export function dotOwners36969(root){return{policy:rosterOwner36969(root),deletion:owner(root,'952782.9d28e6f4fa.js','tLki'),menus:[owner(root,'330419.219b74672e.js','SeWp')],rebootMenus:[owner(root,'330419.219b74672e.js','j4fy')],reboot:owner(root,'775336.7b355e170f.js','PSog',['e','t','o'])}}
+export function dotHelper36969(helper){return helper.replace('e.query.getData(UC,t)?.id','e.query.getData(MTKdotMetadata,MTKdotNormalize(t))?.id')}
+export function runBuild36969({root,command,helper}){
+ const o=dotOwners36969(root),h=dotHelper36969(helper),entries=[];
+ const policy=readRendererModule(o.policy),binding=';const MTKdotMetadata=n("TYK1").cloudAeonByThreadId$,MTKdotNormalize=n("HYmQ").JXB;';
  if(command==='apply'&&!policy.includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze('))throw Error('Dot protection requires roster');
  entries.push({owner:o.policy,source:policy,pairs:[[null,binding+h]]});
  const deletion=readRendererModule(o.deletion);
  one(deletion,'let r=(0,m.rf)(e,n.threadId);if(r?.id!==t)throw Error("The Dot deletion target is no longer current")');
- entries.push({owner:o.deletion,source:deletion,pairs:[["function I(e,t,n,I){","function I(e,t,n,I){if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t))return;"],["if(!P()||e.get(g.kO,E).has(n.threadId))return;","if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t)||!P()||e.get(g.kO,E).has(n.threadId))return;"]]});
+ entries.push({owner:o.deletion,source:deletion,pairs:[["function y(e,t,n,y){","function y(e,t,n,y){if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t))return;"],["if(!P()||e.get(g.kO,E).has(n.threadId))return;","if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t)||!P()||e.get(g.kO,E).has(n.threadId))return;"]]});
  for(const [index,target]of o.menus.entries()){
-  const source=readRendererModule(target),names=['u','r','o','d'];
+  const source=readRendererModule(target),names=['s','i','r','l'];
   const [open,param,thread,metadata]=names;
   one(source,`${metadata}=${target.parameters.at(-1)}("TYK1")`);
-  const before=`async function ${open}(e,t,${param}=e.get(${thread}.qX,t)){`,menuBefore=`bo:function(e,t,n,{hidePrimaryPersonalDot:r=!1}={}){`;
+  const before=`async function ${open}(e,t,${param}=e.get(${thread}.qX,t)){`,menuBefore=`b:function(e,t,n){`;
   entries.push({owner:target,source,pairs:[[before,before+`if(globalThis.__MTK_DOT_POLICY__.protected("delete",(0,${metadata}.rf)(e,t)?.id,t))return;`],[menuBefore,menuBefore+`if(globalThis.__MTK_DOT_POLICY__.protected("delete",(0,${metadata}.rf)(e,t)?.id,t))return null;`]]});
  }
  for(const[index,target]of o.rebootMenus.entries()){
@@ -24,7 +24,7 @@ export function runBuild33981({root,command,helper}){
   const matches=[...canonical.matchAll(/function g\(e,t\)\{if\(!e.get\(([A-Za-z_$][\w$]*)\.JW,"970190263"\)\)return null;/g)];if(matches.length!==1)throw Error('Unknown dot reboot menu owner');
   const before=matches[0][0];entries.push({owner:target,source,pairs:[[before,before.replace('if(!e.get(', 'if(globalThis.__MTK_DOT_POLICY__.rebootProtected(e,t)||!e.get(')]]});
  }
- const reboot=readRendererModule(o.reboot);entries.push({owner:o.reboot,source:reboot,pairs:[["t=async()=>{let e=await i.Request.postResponse(\"/cloud-aeons/primary/reboot\",","t=async()=>{globalThis.__MTK_DOT_POLICY__.assertReboot(I,v);let e=await i.Request.postResponse(\"/cloud-aeons/primary/reboot\","],["assertRequestCurrent:()=>{if(!I.get(y.JW,\"970190263\")","assertRequestCurrent:()=>{globalThis.__MTK_DOT_POLICY__.assertReboot(I,v);if(!I.get(y.JW,\"970190263\")"]]});
+ const reboot=readRendererModule(o.reboot);entries.push({owner:o.reboot,source:reboot,pairs:[["t=async()=>{let e=await i.Request.postResponse(\"/cloud-aeons/primary/reboot\",","t=async()=>{globalThis.__MTK_DOT_POLICY__.assertReboot(W,v);let e=await i.Request.postResponse(\"/cloud-aeons/primary/reboot\","],["assertRequestCurrent:()=>{if(!W.get(y.JW,\"970190263\")","assertRequestCurrent:()=>{globalThis.__MTK_DOT_POLICY__.assertReboot(W,v);if(!I.get(y.JW,\"970190263\")"]]});
  const vectors=entries.flatMap(e=>e.pairs.map(([before,after])=>({green:count(e.source,after)===1,red:before===null?!e.source.includes('MTKdotLifecyclePolicy'):count(e.source,before)===1&&!e.source.includes(after)})));
  const applied=vectors.every(x=>x.green);if(!applied&&!vectors.every(x=>x.red))throw Error('Partial dot lifecycle module patch: '+entries.flatMap(e=>e.pairs.filter(([b,a])=>b!==null&&count(e.source,b)!==1&&count(e.source,a)!==1).map(([b])=>e.owner.id+': '+b)).join('; '));
  if(command==='apply'&&!applied)for(const e of entries){let s=e.source;for(const[before,after]of e.pairs)s=before===null?s+after:s.replace(before,()=>after);writeRendererModule(e.owner,s);}

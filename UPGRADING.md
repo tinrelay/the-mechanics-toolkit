@@ -1,10 +1,40 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.38` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.40` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.40
+
+The macOS target advances to Codex Desktop `26.1204.51411` / build `36969`, with the stock bundled
+CLI `0.176.0-alpha.10`. Windows and Linux keep their existing qualified targets. Stage the complete
+fleet against the exact package and reuse the persistent local signing identity. The local
+compaction source repair remains inactive; the actual sender still requests retained delegation
+output, which does not establish general handled-input replay correctness.
+
+This port follows the new renderer state bindings, native sender-label component, message/timeline
+owners, sidebar menus and native browser session-key arguments. Named sender labels preserve
+navigation. The incoming radio hook remains on native delegated messages, including null-author
+`@ship` deliveries. Outgoing receipts and radio cards retain their source-turn placement through
+activity collapse. Local instruction files remain literal; new upstream defaults require explicit
+OK without blocking the main chat. No local override contents are replaced by staging.
+
+Outgoing task messages now have one live and settled timeline owner. Codex's lightweight turn
+summary can omit tool calls, so the owner reads only native task-message metadata and retains
+those per-item detail readers while the turn is mounted. Pending, sent and failed cards stay
+outside collapsed work. Native transcript positions place each reply after its incoming request,
+including a later request received after an earlier final answer. Existing IDs no longer suppress
+saved cards. No stored history is reordered, and no messages are replayed. This changes the
+current macOS renderer only; other platform profiles keep their existing qualification.
+
+The optional Computer Use repair pins this package's exact helper image and relocated functions.
+Its persistent signer and immediate vendor-peer requirement stay unchanged. December 11 adoption
+reached renderer readiness after the operator cleared a Keychain prompt; the application bytes
+needed no rescue repair. Native send/wait/direct ACK and TinRelay outgoing/incoming visibility
+passed. See the [current macOS receipt](qualification/macos.md) for the exact evidence and remaining
+feature-specific gates. Static proof and those bounded live results are separate claims.
 
 ## 0.2.38
 

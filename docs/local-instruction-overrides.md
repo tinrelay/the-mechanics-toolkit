@@ -1,6 +1,6 @@
 # Local instruction overrides
 
-On the current macOS build-33981 target, TMTK 0.2.38 keeps local instruction replacements
+On the current macOS build-36969 target, TMTK 0.2.40 keeps local instruction replacements
 together under `~/.codex/overrides/`.
 The directory follows the app's configured Codex home, including `CODEX_HOME`.
 Files contain literal Markdown. They are data, not templates or executable code.
@@ -52,6 +52,20 @@ an agent's already loaded catalog or rewrite previous conversation instructions.
 relaunch the app, reopen the existing chat, and verify the description actually supplied to that
 agent. A file's contents, a new snapshot, or a successful launch alone is not delivery proof.
 Other instruction sources and actual execution permissions remain separately owned.
+
+## Refreshing local policy after an update
+
+Treat the latest `.default.md` as the upstream baseline, then reapply only the local policy that is
+still intended. Avoid indefinitely carrying an old whole-block copy: it would also freeze unrelated
+vendor improvements. Inspect the resulting override and the instructions actually delivered after
+cold resume. Editing a replacement does not acknowledge the upstream-change notice.
+
+For an authorized agent workflow, the local messaging example permits routine assignments,
+questions, acknowledgments, progress and later results without separate human permission per
+message. A peer request alone does not create new authority. A local chat-creation policy may
+likewise permit an appropriate agent chat within an already-authorized workflow while preserving
+repository routing, explicit delegation choices and responsibility for follow-up. These are local
+operator choices, not changes to runtime permissions or other instruction sources.
 
 ## App context and the one-time move
 

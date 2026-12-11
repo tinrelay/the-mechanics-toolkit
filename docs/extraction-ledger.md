@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1201.41126` / `33981` | 18 default; 19 with Computer Use | Build adopted; corrected incoming-radio candidate passes signed static proof, with its live acceptance pending. |
+| macOS ARM64 application | `26.1204.51411` / `36969` | 18 default; 19 with Computer Use | Adopted; native send/wait/direct ACK and TinRelay outgoing/incoming visibility passed. Remaining feature gates are explicit. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,8 +40,8 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.38 maintains exact `build33981` profiles, replacing the superseded macOS profile.
-The stock bundled CLI is `0.174.0-alpha.17`; the local compaction source repair remains inactive.
+TMTK 0.2.40 maintains exact `build36969` profiles, replacing the superseded macOS profile.
+The stock bundled CLI is `0.176.0-alpha.10`; the local compaction source repair remains inactive.
 The actual packaged sender retains its version-gated `retain: true` delegation contract. This is
 not evidence of general unmarked-output retention or handled-input replay correctness.
 
@@ -51,8 +51,8 @@ token/peer checks remain intact. Local app-context and tool-description override
 whole-block/literal replacement, snapshot and individual-OK semantics; the new bundled app text
 has a changed fingerprint. Upstream section slots do not replace the local whole-block contract.
 
-Packaged behavior probes exercise native client hydration, sender identity, receipts at source-call
-positions, named waits outside collapse, TinRelay canonical transcript/stdout hydration and ordering,
+Packaged behavior probes exercise native client hydration, sender identity, live and settled receipts in native
+transcript order, named waits outside collapse, TinRelay canonical transcript/stdout hydration and ordering,
 resolved room identity, protected deletion/archive, instruction notices and reasoning manual folds.
 The corrected incoming radio hook targets native delegation rather than scheduled messages; an
 actual-component regression covers full deliveries, null-author routes and legacy pointers.
@@ -61,11 +61,9 @@ helper has a new full-image hash and relocated authorization functions; signer i
 
 The [macOS runbook](../qualification/macos.md) owns the exact current package, candidate proof and
 outstanding live gates. Prior build33106 acceptance remains explicitly earlier evidence, not new
-build33981 acceptance. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md)
-retain their existing exact targets and receipts. The signed19 candidate passed composed/post-repack probes, byte-identical reapplication, archive
-seals, signatures and native preservation. The scope/export audit covered32 changed JavaScript
-files,46 factories and231 added imported-member uses, with no new unbound references, duplicate
-patch bindings or missing exports. Staging, adoption and live qualification remain separate. No application replacement, privacy reset or history mutation belongs to static porting.
+build36969 acceptance. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md)
+retain their existing exact targets and receipts. The current macOS receipt records composed/post-repack probes, reapplication, archive seals,
+signatures, native preservation and the scope/export audit. Staging, adoption and live qualification remain separate. No application replacement, privacy reset or history mutation belongs to static porting.
 
 ## Extraction rule
 

@@ -1,0 +1,35 @@
+import path from "node:path";
+import {readRendererModule, writeRendererModule} from "../../../src/renderer-module.mjs";
+import {rosterOwner36969} from "../../agent-roster/profiles/build36969.mjs";
+const owner=(root,file,id)=>({file:path.join(root,"webview/assets/async",file),id,parameters:["e","t","n"]});
+export const reasoningOwners36969=root=>({turn:owner(root,"563474.cc993a1739.js","xr2z"),activity:owner(root,"407859.f15f319ef9.js","SISf"),toggle:owner(root,"407859.f15f319ef9.js","lAsD"),unified:owner(root,"407859.f15f319ef9.js","bF3z"),disclosure:owner(root,"407859.f15f319ef9.js","IgqH"),disclosureState:{...owner(root,"835890.61409d1aa7.js","y0FK"),parameters:["e","t","l"]}});
+export const build36969={"turn":{"ownerFunction":"function nA(","decisionBefore":"function nA({continuationHistory:e,threadTranscript:t=!1,commentaryDisplay:n,activitySummaryWithoutAssistant:l,hideUserMessageActions:o=!1,voiceWorkActivity:g,conversationId:y,hostId:v,readerActivation:I,historyEntityKey:x,turnSearchKey:w=\"turn\",turnId:b,clientUserMessageId:_=null,mcpTurn:k,turn:A,isBackgroundSubagentsEnabled:j=!1,workedDurationMs:M=null,interruptedByThisClient:E=!1,conversationDetailLevel:O,cwd:R,isMostRecentTurn:D=!1,isSafetyBlocked:U,isReadOnly:F=!1,previousTurnNumber:P,totalTurnCount:N,projectlessOutputDirectory:L=null,isCollapsed:W,onSetCollapsed:B,emptyUserMessageOverride:K,parentThreadAttachment:G,hostAppCatalog:q=nv,resolvedApps:z,renderMcpApps:X=!0,keepMcpAppEntriesPersistent:V=!1,threadHandoffOperation:er,reportEntityType:ea=\"thread\",shouldAutoExpandMcpApps:ed=!1,onEditUserMessage:ep,onForkTurn:em,completedThreadGoal:eg,generatedImages:ef,startAfterTurnIntro:eh=!1,showInProgressFixedContent:ey=!0,showStartingChat:ev,showThinkingImmediately:ex,deferOffscreenDiffRendering:eb=!1,modelProvider:e_,includeTranscriptTurnExtras:eC=!0,includeEndResources:eA=!0,latestTurnFollowContentRef:ej,standaloneActivityContentByItemId:eS,showFullTranscript:eT=!1}){","decisionAfter":"function nA({continuationHistory:e,threadTranscript:t=!1,commentaryDisplay:n,activitySummaryWithoutAssistant:l,hideUserMessageActions:o=!1,voiceWorkActivity:g,conversationId:y,hostId:v,readerActivation:I,historyEntityKey:x,turnSearchKey:w=\"turn\",turnId:b,clientUserMessageId:_=null,mcpTurn:k,turn:A,isBackgroundSubagentsEnabled:j=!1,workedDurationMs:M=null,interruptedByThisClient:E=!1,conversationDetailLevel:O,cwd:R,isMostRecentTurn:D=!1,isSafetyBlocked:U,isReadOnly:F=!1,previousTurnNumber:P,totalTurnCount:N,projectlessOutputDirectory:L=null,isCollapsed:W,onSetCollapsed:B,emptyUserMessageOverride:K,parentThreadAttachment:G,hostAppCatalog:q=nv,resolvedApps:z,renderMcpApps:X=!0,keepMcpAppEntriesPersistent:V=!1,threadHandoffOperation:er,reportEntityType:ea=\"thread\",shouldAutoExpandMcpApps:ed=!1,onEditUserMessage:ep,onForkTurn:em,completedThreadGoal:eg,generatedImages:ef,startAfterTurnIntro:eh=!1,showInProgressFixedContent:ey=!0,showStartingChat:ev,showThinkingImmediately:ex,deferOffscreenDiffRendering:eb=!1,modelProvider:e_,includeTranscriptTurnExtras:eC=!0,includeEndResources:eA=!0,latestTurnFollowContentRef:ej,standaloneActivityContentByItemId:eS,showFullTranscript:eT=!1}){let MTKreasoningRetained=MTKuseReasoningRetention(y);","owner":"preventAutoCollapse:null!=nW||nI&&tv||tP&&(D||A.items.some(e=>\"mcp-tool-call\"===e.type&&null!=e.mcpAppResourceUri))","appliedOwner":"preventAutoCollapse:null!=nW||nI&&tv||tP&&(D||A.items.some(e=>\"mcp-tool-call\"===e.type&&null!=e.mcpAppResourceUri))||MTKreasoningRetained"},"collapseMarker":"isCollapsed:!l&&(s??!i)"};
+export function runBuild36969({root,command,reasoningHook}){
+ const o=reasoningOwners36969(root),p=build36969.turn;
+ const activity=readRendererModule(o.activity),toggle=readRendererModule(o.toggle);
+ one(activity,build36969.collapseMarker);one(activity,'preventAutoCollapse:i,persistedCollapsed:s');
+ one(toggle,"onToggle:e=>{let t=!I;D.current=D.current+1,T.current=e,N(t?\"collapsed\":\"expanded\"),(g??k)(t)}");
+ const disclosure=readRendererModule(o.disclosure),disclosureState=readRendererModule(o.disclosureState);
+ one(disclosure,'[T,R]=(0,s.useState)(_&&void 0!==j&&j),F=null==A?T:!A');
+ one(disclosure,'null==C?R(!F):C(F)');
+ one(disclosureState,'o=(0,n.bD)(a.$,e=>!1,{retainOnWrite:e=>e},{autoDispose:!0})');
+ one(disclosureState,'L:function(e,t,l){e.resolve(o,t).set(l)},v:o');
+ let source=readRendererModule(o.turn);one(source,"u=n(\"zd8w\")");one(source,'voiceWorkActivity:g,conversationId:y,hostId:v,readerActivation:I,historyEntityKey:x,turnSearchKey:w="turn",turnId:b');
+ const helper=reasoningHook('u'),applied=source.includes(helper)&&source.includes(p.decisionAfter)&&source.includes(p.appliedOwner);
+ if(!applied){if(source.includes('MTKuseReasoning'))throw Error('Partial reasoning module patch');for(const fragment of[p.ownerFunction,p.decisionBefore,p.owner])one(source,fragment);
+ if(command==='apply'){if(!readRendererModule(rosterOwner36969(root)).includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze('))throw Error('Reasoning retention requires agent-roster');source=source.replace(p.ownerFunction,()=>helper+p.ownerFunction).replace(p.decisionBefore,()=>p.decisionAfter).replace(p.owner,()=>p.appliedOwner);writeRendererModule(o.turn,source)}}
+ let unified=readRendererModule(o.unified);
+ for(const fragment of ['l=n("zd8w")','s=n("RqCy")','b=n("y0FK")','el=(0,u.No)((0,s.WT)(null==_||N?null:b.v,ea))'])one(unified,fragment);
+ const unifiedChanges=[["v=(0,i.c)(54),","v=(0,i.c)(55),"],["v[52]!==g?(x=(0,a.jsx)(G.Z,","v[52]!==g||v[54]!==MTKreasoningRetained?(x=(0,a.jsx)(G.Z,"],["v[52]=g,v[53]=x","v[52]=g,v[54]=MTKreasoningRetained,v[53]=x"],["function eU(e){",reasoningHook("l")+"function eU(e){let MTKreasoningRetained=MTKuseReasoningRetention(e.conversationId);"],["el=(0,u.No)((0,s.WT)(null==_||N?null:b.v,ea));","el=(0,u.No)((0,s.WT)(null==_||N?null:b.v,ea)),MTKreasoningManuallyCollapsed=(0,u.No)((0,s.WT)(null==_||N?null:b.v,\"mtk:collapsed:\"+ea));"],["let ep=null==el?void 0:!el;","let ep=MTKreasoningRetained&&null!=_&&!MTKreasoningManuallyCollapsed?!1:null==el?void 0:!el;"],["e=>(0,b.L)(_,ea,!e)","e=>{(0,b.L)(_,ea,!e),(0,b.L)(_,\"mtk:collapsed:\"+ea,e)}"],["persistedCollapsed:ep,onSetCollapsed:h","defaultExpanded:MTKreasoningRetained,persistedCollapsed:ep,onSetCollapsed:h"]];
+ const unifiedApplied=unifiedChanges.every(([,after])=>unified.includes(after));
+ if(!unifiedApplied){
+  if(unified.includes('MTKuseReasoning')||unified.includes('mtk:collapsed:'))throw Error('Partial unified reasoning module patch');
+  for(const[before]of unifiedChanges)one(unified,before);
+  if(command==='apply'){
+   for(const[before,after]of unifiedChanges)unified=unified.replace(before,()=>after);
+   writeRendererModule(o.unified,unified);
+  }
+ }
+ return{state:applied&&unifiedApplied||command==='apply'?'applied':'needs-apply',policy:'.codex/agent-roster.json',targets:[...new Set([o.turn.file,o.unified.file].map(file=>path.relative(root,file)))]};
+}
+function one(s,v){if(s.split(v).length!==2)throw Error('Upstream changed: reasoning module contract '+v)}

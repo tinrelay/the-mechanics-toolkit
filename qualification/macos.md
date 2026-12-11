@@ -15,7 +15,112 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
-## TMTK 0.2.38 — Desktop 33981 candidate
+## TMTK 0.2.40 — Desktop 36969 adoption
+
+Target: Codex Desktop `26.1204.51411` / build `36969`, 18 default patches or19 with optional
+Computer Use. Both native production and public appcasts offered this exact build. Official ARM64
+[vendor ZIP](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1204.51411.zip),
+published December9 03:25:16UTC, length665122421, SHA256
+`9e41b762c79b4bb5463e5bc7b75cce30099394cb444f41be8c1b98a447802f0e`.
+Sparkle Ed25519, vendor deep signature and notarization staple verified. Native ASAR SHA256
+`0cb47d4c712741a54cef7340ed0e46409ddcc48c627124ad71be137b7ba56afe`;
+renderer ASAR SHA256 `a62a4b75c74d4298fc44f9bf36908d543b6c8d7e6da237c34cb9ce91d6f4aef6`.
+Stock CLI `0.176.0-alpha.10`: the `codex-cli/bin/codex` wrapper SHA256 is
+`50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8`; the nested
+`CodexCLI.app/Contents/MacOS/codex` executable SHA256 is
+`5b71d219ecdadaac7a0e6d6e525206e3241094ee5201684e7d6ad4dacfcd9e33`.
+No Rust source repair is selected, and staged CLI bytes equal the pristine vendor.
+
+### Ported seams and proof
+
+The application root, reactive bindings, sender labels, message/timeline factories, menus and native
+startup moved. Exact profiles follow the new owners and preserve native browser session-key/token
+arguments. A named sender keeps navigation; an unresolved sender keeps the native linked label
+without an enclosing button. The actual delegated-message regression covers null-author radio
+self-delivery and legacy pointers. Current probes also execute native title hydration, RPC readiness,
+receipts through collapse, transcript/stdout hydration, named waits, resolved room identity,
+protected lifecycle menus, reasoning folds and instruction delivery/notice acknowledgments.
+
+The scope/export audit caught a stale remote-row compiler binding. Executed initializer/builder
+probes caught stale Computer Use path and app-context body variables. These were repaired before
+staging; source-string matching alone would not have established the consumer contract.
+
+The optional helper's normalized stock/repaired image hashes are
+`4e6c7f8fd98b77aa52739ee161087c4b7361b9dc1b710f5bbcfde921f1203897` /
+`74b7adf2f7c13ff91ea3947da4ea29ab3334923867ee664ba848045d533b085b`.
+The parent gate moved to `0x18990c`; exported same-team/developer-team entries are
+`0xe0b970` / `0xe0b8e0`. The original prologue and unique following56 bytes identify the parent
+entry. An isolated private-socket test rejects vendor Node on stock, returns
+`CodexComputerUseIPC-5` on the repaired helper, and rejects unsigned Python on both. Both helper
+processes and private socket directories were removed. No privacy or real Computer Use operation
+was exercised. The main app and helper designated signing requirements match the installed build.
+
+The final signed19 candidate passed composed/post-repack probes, changed-module syntax,
+byte-identical second application, both ASAR/framework seals, signatures and native-package
+preservation. Candidate native ASAR SHA256
+`86f69fa7981921a24018d7870252b597a37c07ef35bb97c9457cff3ba4c67ad3`;
+renderer ASAR SHA256
+`f01fb368ca1af97e479b8c6bdf81d8adacc89788b2705205685344c01150d17c`.
+All42 changed JavaScript files match the final candidate. The scope/export audit covers54 changed
+factories and237 added imported-member uses, with no new unbound names, duplicate patch bindings
+or missing exports. `npm run check`, full `npm test` and whitespace validation passed; Linux
+production DEB/RPM staging fixtures were explicitly platform-skipped on macOS.
+
+### Outgoing task-message timeline repair
+
+The installed app required expanding Thinking/Working before an outgoing card appeared. The
+initial candidate shared that suppression logic: a native call ID hid the saved fallback even if
+its row was hidden, and lightweight turn items could omit tools entirely. A focused probe
+reproduced the gap before implementation.
+
+The current parent turn now reads only task-message metadata through native transcript selectors
+and retains/releases per-item detail readers independently of collapsed activity children. One
+persistent row shows pending, sent or failed state. The ordered merge uses native transcript IDs
+and incoming rows' source identity, placing each reply below its request, including requests
+arriving after an earlier final answer. Send rows stay outside work when the turn settles. Native
+first-response/follow-content and footer ownership are preserved; no DOM movement, polling,
+stored-history rewrite or message replay is involved. Existing cache formats and bounds remain.
+Acknowledged sends keep their timestamp and do not regress while native metadata catches up.
+
+Regressions cover the actual injected hook and merge, two request/reply pairs, a later request
+after an earlier answer, sparse pagination, withheld arguments, reader retention/release, pending
+and failed display, acknowledged persistence and cold transcript IDs. The prior native-ID
+suppression expectation was replaced by the user-requested visibility invariant. Signed full-fleet
+proof and the binding audit below include this repair. The earlier clean trace qualified the
+initial port's bindings; it did not establish this newly reported display behavior.
+
+Relative to the initial port candidate, exactly three renderer members change: the conversation
+owner, parent turn owner and task-tool registry/presence descriptor. The native archive, stock CLI
+and Computer Use repair remain unchanged. All42 patched JavaScript members match the signed
+candidate. The full signed19 stage, post-repack probes, byte-identical second apply and complete
+repository checks pass again. The current receipt descriptor is version6.
+
+### Adoption boundary
+
+On December 11 the supervisor adopted this exact candidate and accepted primary renderer
+readiness. The first launch exited before readiness; the operator identified a Keychain prompt on
+another display. No source or application bytes were changed during the rescue turn, and the next
+supervised launch of the same archives reached readiness. Record this as adoption with an
+operator-assisted launch detour, not a clean first-attempt patchset pass or proof of automatic
+code repair. The temporary rollback was removed when the supervisor transaction completed.
+
+A real named chat loaded. Native send/wait and a direct task-message ACK passed. A TinRelay
+self-ping was accepted and returned through the normal bridge; the operator confirmed both outgoing
+and incoming cards were visible. No extra replay or queue manipulation was used. These results
+qualify those observed paths. Multi-exchange chronology, collapse/reopen ordering, existing
+null-author `@ship` presentation, colors/sigils, protected menus, reasoning manual fold/reopen and
+browser/Computer Use still have packaged probes or explicitly earlier evidence rather than new
+feature-specific live observations. The CLI's retained delegation request is not proof of general
+compaction precedence or consumed-input replay.
+
+The workbench retains one vendor ZIP, one signed candidate and compact receipts; disposable
+extractions are removed after verification.
+
+## TMTK 0.2.38 — Desktop 33981 checkpoint
+
+Superseded by the36969 port. Source checkpoint `47fa9e0` was committed and pushed before that
+port began. Its corrected incoming-radio candidate was never adopted; superseded bulk artifacts
+were removed, with compact receipts retained. The statements below describe its prior proof.
 
 Target: Codex Desktop `26.1201.41126` / build `33981`, 18 default patches or 19 with optional
 Computer Use. Official ARM64 [vendor ZIP](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1201.41126.zip),

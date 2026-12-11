@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import {instructionFingerprint,transformInstructions} from '../patches/app-context-override/transform.mjs';
 
-const fixture='exports.ids=[7],exports.modules={77757(e,t,r){r.d(t,{eUd:()=>rJ});let rz="coordination",rQ="prose";function rJ({baseInstructions:r,instructionOverrides:a,threadToolsEnabled:c,sidebarSectionToolsEnabled:l}){let S=a?.desktopContextSection??"desktop";S+=c&&l?"### Sidebar Organization":"";return rZ(r,`<app-context>\\n${S}\\n</app-context>`)}function rZ(...e){return e.filter(Boolean).join("\\n\\n")}}};';
+const fixture='exports.ids=[7],exports.modules={842(e,t,r){r.d(t,{uO7:()=>oE});let rQ="coordination",rJ="prose";function rZ({baseInstructions:n,instructionOverrides:s,hostedAutomationsEnabled:d=!1}){let E=s?.desktopContextSection??"desktop";return rX(n,`<app-context>\\n${E}\\n</app-context>`)}function rX(...e){return e.filter(Boolean).join("\\n\\n")}function oE(e){return rZ(e)}}};';
 const first=transformInstructions(fixture);
 assert.equal(first.state,'needs-apply');
 assert.equal(transformInstructions(first.source).source,first.source,'reapply preserves bytes');
 assert.equal(transformInstructions(first.source).fingerprint,instructionFingerprint(fixture),'the override does not fingerprint its own text');
-assert.equal(instructionFingerprint(fixture.replace('let S=','let f=').replace('S+=','f+=').replace('${S}','${f}')),first.fingerprint,'minifier-only renaming does not announce new instructions');
+assert.equal(instructionFingerprint(fixture.replace('let E=','let f=').replace('${E}','${f}')),first.fingerprint,'minifier-only renaming does not announce new instructions');
 assert.notEqual(instructionFingerprint(fixture.replace('"desktop"','"changed desktop"')),first.fingerprint,'bundled instruction changes are detected');
-for(const text of [fixture.replace('77757(','77758('),fixture.replace('instructionOverrides:a','instructionOverrides:b'),fixture.replace('return rZ(r,','return other(r,'),first.source.replace('app-context.override.md','unexpected.md')])assert.throws(()=>transformInstructions(text),/changed|contract|Partial/i,'unknown or partial ownership fails closed');
+for(const text of [fixture.replace('842(','843('),fixture.replace('instructionOverrides:s','instructionOverrides:b'),fixture.replace('return rX(n,','return other(n,'),first.source.replace('app-context.override.md','unexpected.md')])assert.throws(()=>transformInstructions(text),/changed|contract|Partial/i,'unknown or partial ownership fails closed');
 console.log('app-context transform: exact owner, reapply, instruction fingerprint and drift rejection passed');
 
 const {mcpCatalogBindings,transformMcpCatalogDelivery}=await import('../patches/app-context-override/transform.mjs');

@@ -23,16 +23,21 @@ receipt remains neutral. Persistent receipts also use Codex's native assistant a
 the copy button copies the complete sent prompt, and the timestamp is the time the successful send
 was accepted into the private presentation cache.
 
-The receipt stays in the causal order of the turn: after the user message that requested the send,
-and before the assistant activity and response that followed it.
+On the current macOS target, each send has one persistent timeline row as soon as its arguments
+are available. Its label follows pending, sent or failed state. The row remains outside collapsed
+Thinking/Working activity when the turn settles. Native transcript positions interleave replies
+with received requests; a reply follows the request that preceded its call, even when several
+requests and sends share one turn. Wall-clock discovery time does not determine placement.
 
-On the current macOS target, a successful send keeps its receipt at the native call's position,
-even after the presentation cache acknowledges it. The native transcript's item IDs suppress a
-second saved card at the start of the turn; ordinary lightweight turn items may omit tool calls.
-If the native call is absent, the turn still reconstructs its saved receipt. Rows recover a missing
-history turn ID from the matching native activity key. Failed attempts retain their own visible
-state, so a manual retry is not presented as an earlier success. Other platform targets retain
-their existing qualified integration.
+Codex's lightweight turn projection may omit tools entirely. A narrow native transcript selector
+reads only task-message calls and retains their per-item detail readers while the turn is mounted.
+It releases those readers on unmount. Native incoming rows retain their source identity for the
+ordered merge; ordinary activity and native follow-content/footer ownership are preserved. The
+same calls are excluded from collapsible work, so expansion cannot create a second copy. A native
+call ID alone never hides an acknowledged saved card. Pagination gaps are tolerated. When a saved
+call has no loaded transcript position yet, its temporary fallback is before the final answer;
+loading the native positions restores exact ordering. Other platform targets keep their existing
+qualified integration.
 
 After the send tool reports success, a bounded private presentation cache records the call ID,
 source task and turn, destination, and message text. The assistant-turn renderer reattaches that
@@ -92,6 +97,11 @@ reader must resolve the title; the plain signal reader returns the selector obje
 The regression preserves that distinction, checks named and newly hydrated recipients, and rejects
 an applied receipt with the wrong hook even though its import exists.
 
+The current ordering probe covers live/completed sends, two request/reply pairs in one turn,
+collapsed native rows, sparse pagination, the actual injected helper, withheld arguments,
+per-item retention/release and saved receipts whose native call IDs already exist. These checks
+exercise presentation; they do not send test correspondence or establish live visual acceptance.
+
 Current package and live evidence belongs in the fleet
 [extraction ledger](../../docs/extraction-ledger.md).
 
@@ -100,6 +110,7 @@ Current package and live evidence belongs in the fleet
 - replacing delivery acknowledgments or proving receipt by the destination;
 - parsing the prompt to infer a recipient;
 - retaining an unbounded or authoritative message archive;
-- changing task routing, hydration, or send semantics;
+- changing task routing or send semantics;
+- hydrating unrelated tool details or altering stored conversation history;
 - requiring the task palette or renderer registry;
 - accepting an approximately matching future renderer.

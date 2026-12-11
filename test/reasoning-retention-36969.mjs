@@ -3,38 +3,38 @@ import {parse} from "acorn";
 import path from "node:path";
 import {readRendererModule} from "../src/renderer-module.mjs";
 
-export function probeUnifiedReasoning33981(root) {
+export function probeUnifiedReasoning36969(root) {
   const read=(file,id)=>readRendererModule({file:path.join(root,"webview/assets/async",file),id,parameters:["e","t","n"]});
-  const source=read("407859.53f2d155f9.js","toTV"),nodes=[];
+  const source=read("407859.f15f319ef9.js","bF3z"),nodes=[];
   walk(parse(source,{ecmaVersion:"latest"}),node=>nodes.push(node));
-  const group=nodes.find(node=>node.type==="FunctionDeclaration"&&node.id.name==="eD"),groupNodes=[];
+  const group=nodes.find(node=>node.type==="FunctionDeclaration"&&node.id.name==="eU"),groupNodes=[];
   walk(group,node=>groupNodes.push(node));
-  const collapsed=groupNodes.find(node=>node.type==="VariableDeclarator"&&node.id.name==="ei");
-  const decide=Function("Z","b","MTKreasoningRetained","MTKreasoningManuallyCollapsed",
+  const collapsed=groupNodes.find(node=>node.type==="VariableDeclarator"&&node.id.name==="ep");
+  const decide=Function("el","_","MTKreasoningRetained","MTKreasoningManuallyCollapsed",
     "return "+source.slice(collapsed.init.start,collapsed.init.end));
   assert.equal(decide(false,{},true,false),false,"unified completed reasoning stays open for an opted-in chat");
   assert.equal(decide(false,{},false,false),true,"ordinary unified groups retain their native default");
-  const props=groupNodes.find(node=>node.type==="ObjectExpression"&&node.properties.some(p=>p.key.name==="persistedCollapsed"));
-  const defaultOpen=props.properties.find(p=>p.key.name==="defaultExpanded");
+  const props=groupNodes.find(node=>node.type==="ObjectExpression"&&node.properties.some(p=>p.key?.name==="persistedCollapsed"));
+  const defaultOpen=props.properties.find(p=>p.key?.name==="defaultExpanded");
   assert.ok(defaultOpen,"unscoped groups also receive the exact-task default");
   assert.equal(Function("MTKreasoningRetained","return "+source.slice(defaultOpen.value.start,defaultOpen.value.end))(true),true);
-  const publication=groupNodes.find(node=>node.type==='ConditionalExpression'&&source.slice(node.consequent.start,node.consequent.end).includes('(0,a.jsx)(K.Z,'));
+  const publication=groupNodes.find(node=>node.type==='ConditionalExpression'&&source.slice(node.consequent.start,node.consequent.end).includes('(0,a.jsx)(G.Z,'));
   assert.ok(publication,'the native memo owns the final disclosure props');
-  const publish=Function('g','ee','ea','el','c','ei','p','h','a','K','MTKreasoningRetained','let f;return ('+source.slice(publication.start,publication.end)+')');
-  const memo=Array(50).fill(Symbol.for('react.memo_cache_sentinel')),children={},onToggle=()=>{},onExpand=()=>{},jsx={jsx:(type,props)=>({type,props})};
+  const publish=Function('v','er','eu','em','f','ep','h','g','a','G','MTKreasoningRetained','let x;return ('+source.slice(publication.start,publication.end)+')');
+  const memo=Array(55).fill(Symbol.for('react.memo_cache_sentinel')),children={},onToggle=()=>{},onExpand=()=>{},jsx={jsx:(type,props)=>({type,props})};
   const publishWith=retained=>publish(memo,true,children,false,'summary',undefined,onToggle,onExpand,jsx,{Z:'disclosure'},retained);
   assert.equal(publishWith(false).props.defaultExpanded,false);
   assert.equal(publishWith(true).props.defaultExpanded,true,'a live policy change invalidates native disclosure props even without a stored collapse state');
-  const callback=groupNodes.find(node=>node.type==="ArrowFunctionExpression"&&source.slice(node.start,node.end).includes("w.L"));
-  const disclosure=load(read("407859.53f2d155f9.js","IgqH"),"Z");
-  const stateModule=read("835890.23e77fcb9a.js","y0FK");
+  const callback=groupNodes.find(node=>node.type==="ArrowFunctionExpression"&&source.slice(node.start,node.end).includes("b.L"));
+  const disclosure=load(read("407859.f15f319ef9.js","IgqH"),"Z");
+  const stateModule=readRendererModule({file:path.join(root,"webview/assets/async/835890.61409d1aa7.js"),id:"y0FK",parameters:["e","t","l"]});
   const stateExports={};
-  const loader=id=>id==="Q840"?{bD:(_parent,initial)=>({initial})}:{$:{}};
+  const loader=id=>id==="RqCy"?{bD:(_parent,initial)=>({initial})}:{$:{}};
   loader.d=(_target,_getters,values)=>Object.assign(stateExports,values);
-  Function("n","t",stateModule)(loader,{});
-  const entries=new Map,scope={set(atom,key,value){entries.set(key,value)},get(atom,key){return entries.get(key)??atom.initial()}};
+  Function("l","t",stateModule)(loader,{});
+  const entries=new Map,scope={resolve(atom,key){return {set(value){entries.set(key,value)}}},get(atom,key){return entries.get(key)??atom.initial()}};
   const expanded=key=>scope.get(stateExports.v,key);
-  const toggle=Function("w","b","Q","return ("+source.slice(callback.start,callback.end)+")")(stateExports,scope,"group:reasoning");
+  const toggle=Function("b","_","ea","return ("+source.slice(callback.start,callback.end)+")")(stateExports,scope,"group:reasoning");
   const scoped=retained=>disclosure.render({canExpand:true,defaultExpanded:retained,
     persistedCollapsed:decide(expanded("group:reasoning"),scope,retained,expanded("mtk:collapsed:group:reasoning")),onSetCollapsed:toggle});
   assert.equal(scoped(true).expanded,true);
@@ -53,7 +53,7 @@ export function probeUnifiedReasoning33981(root) {
   assert.equal(unscoped().expanded,true);
   unscoped().onToggle();
   assert.equal(unscoped().expanded,false,"unscoped native local toggles remain usable");
-  const helperStart=source.indexOf("const MTKreasoningNoopSubscribe="),helperEnd=source.indexOf("function eD(");
+  const helperStart=source.indexOf("const MTKreasoningNoopSubscribe="),helperEnd=source.indexOf("function eU(");
   assert.ok(helperStart>=0&&helperStart<helperEnd);
   let keep=true;
   const hook=Function("l","globalThis",source.slice(helperStart,helperEnd)+";return MTKuseReasoningRetention")(

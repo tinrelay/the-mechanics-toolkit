@@ -4,15 +4,15 @@ import fs from "node:fs";
 import {mainProcessAsset} from "../src/main-process-asset.mjs";
 import path from "node:path";
 
-import {matchesBuild33981} from "../patches/runtime-json-reload/profiles/build33981.mjs";
-import {tinrelayOwners33981} from "../patches/tinrelay-pointer-presentation/profiles/build33981.mjs";
+import {matchesBuild36969} from "../patches/runtime-json-reload/profiles/build36969.mjs";
+import {tinrelayOwners36969} from "../patches/tinrelay-pointer-presentation/profiles/build36969.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 import {parse} from "acorn";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: tinrelay-pointer-presentation.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const current=matchesBuild33981(root), moduleOwners=current?tinrelayOwners33981(root):null;
+const current=matchesBuild36969(root), moduleOwners=current?tinrelayOwners36969(root):null;
 const renderer = current?moduleOwners.renderer.file:unique(fs.readdirSync(assets).filter(name =>
   /^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/.test(name)
 ).map(name => path.join(assets, name)), "delegated message renderer");
@@ -23,21 +23,21 @@ if(current){
   // Initialize the actual injected bindings; helper-only probes otherwise hide missing modules.
   const tree=parse(rendererSource,{ecmaVersion:"latest",sourceType:"module"});
   const imports=tree.body.filter(node=>node.type==="VariableDeclaration").flatMap(node=>node.declarations);
-  const nativeBubble=imports.find(node=>node.id.name==="R");
+  const nativeBubble=imports.find(node=>node.id.name==="F");
   assert.equal(rendererSource.slice(nativeBubble.init.start,nativeBubble.init.end),'n("M2br")');
-  assert.ok(rendererSource.includes('(0,a.jsx)(R.R,{alignment:y,accentColor:u,message:p,'));
+  assert.ok(rendererSource.includes('(0,a.jsx)(F.R,{alignment:y,accentColor:u,message:p,'));
   function NativeMessageBubble(){}
   const modules={zd8w:{},ABep:{},TL6G:{O1:{}},M2br:{R:NativeMessageBubble}};
   const declaration=tree.body.find(node=>node.type==="VariableDeclaration"&&node.declarations.some(d=>d.id.name==="MTKtinrelayMessageComponent"));
   assert.ok(declaration,"incoming renderer binding declaration");
-  const component=Function("n","R",rendererSource.slice(declaration.start,declaration.end)+";return MTKtinrelayMessageComponent;")(
+  const component=Function("n","F",rendererSource.slice(declaration.start,declaration.end)+";return MTKtinrelayMessageComponent;")(
     id=>{assert.ok(modules[id],"injected binding resolves a current native module: "+id);return modules[id]},modules.M2br
   );
   assert.equal(component,NativeMessageBubble,"radio uses the stock delegated-message bubble");
-  const wrapper=tree.body.find(node=>node.type==="FunctionDeclaration"&&node.id.name==="ee");
+  const wrapper=tree.body.find(node=>node.type==="FunctionDeclaration"&&node.id.name==="ea");
   const cache=Array(25).fill(Symbol.for("react.memo_cache_sentinel"));let bubbleRenders=0;
   const jsx={jsx:(type,props)=>{if(type===NativeMessageBubble)bubbleRenders++;return{type,props}},jsxs:(type,props)=>({type,props})};
-  const render=Function("l","a","Y","R","return ("+rendererSource.slice(wrapper.start,wrapper.end)+")")(
+  const render=Function("l","a","en","F","return ("+rendererSource.slice(wrapper.start,wrapper.end)+")")(
     {c:()=>cache},jsx,{A:(...values)=>values.join(" ")},{R:NativeMessageBubble}
   );
   const props={label:"Sender",message:"hello",compactActions:false};
@@ -177,9 +177,9 @@ if (current) {
   // Exercise the native delegation owner, not just the injected parser. A valid helper
   // wired into another message component cannot replace the received task message.
   const tree = parse(rendererSource, {ecmaVersion: "latest", sourceType: "module"});
-  const owner = tree.body.find(node => node.type === "FunctionDeclaration" && node.id.name === "e5");
+  const owner = tree.body.find(node => node.type === "FunctionDeclaration" && node.id.name === "ta");
   assert.ok(owner, "native delegated-message owner");
-  const cache = Array(19).fill(Symbol.for("react.memo_cache_sentinel"));
+  const cache = Array(21).fill(Symbol.for("react.memo_cache_sentinel"));
   const state = {_U: () => null};
   const jsx = {Fragment: "fragment", jsx: (type, props) => ({type, props}), jsxs: (type, props) => ({type, props})};
   const bindings = {
@@ -187,12 +187,12 @@ if (current) {
     a: jsx, c: state, MTKcrossTaskState: state,
     MTKtitleAtom: {}, MTKsourceThreadAtom: {}, MTKsenderFromSource: () => null,
     MTKdelegatedAccentColor: "accent", MTKtinrelayPointerNode: pointerNode,
-    p: {Zp: () => () => {}}, eY: {C: "Codex"}, D: {bF: "app"},
-    e1: {A: "app"}, eX: {B: "asset"}, e0: {A: "app"}, m: {A: "label"},
-    d: {JXB: id => id}, e2: {v: id => id}, ee: "bubble-wrapper"
+    f: {Zp: () => () => {}}, e7: {C: "Codex"}, L: {bF: "app"},
+    e6: {A: "app"}, e3: {B: "asset"}, e4: {A: "app"}, p: {A: "label"},
+    u: {JXB: id => id}, tn: {v: id => id}, ea: "bubble-wrapper",d:{No:()=>null},i:{WT:()=>null},tl:"native-label"
   };
   const render = Function(...Object.keys(bindings),
-    rendererSource.slice(owner.start, owner.end) + ";return e5;")(...Object.values(bindings));
+    rendererSource.slice(owner.start, owner.end) + ";return ta;")(...Object.values(bindings));
   const props = {conversationId: "receiver", sourceThreadId: "receiver", hostId: "local",
     cwd: "/projects/receiver", sentAtMs: 1_789_605_296_000};
   const unlabeledText = `TINRELAY MESSAGE DELIVERY\n${JSON.stringify({...delivery, author_label: null})}`;
@@ -465,7 +465,7 @@ assert.match(rendererHelpers,
   "incoming and outgoing bodies reuse Codex's stock user-message hover actions");
 assert.ok(!rendererHelpers.includes('maxWidth:"min(38rem,86%)"'),
   "Tinrelay does not maintain a competing message-width rule");
-assert.equal((rendererSource.match(current?/messageNode:MTKtinrelayPointerNode\(h,f\)/g:/messageNode:MTKtinrelayPointerNode\(i,a\)/g) ?? []).length, 1,
+assert.equal((rendererSource.match(current?/messageNode:MTKtinrelayPointerNode\(h,g\)/g:/messageNode:MTKtinrelayPointerNode\(i,a\)/g) ?? []).length, 1,
   "only delegated messages receive the pointer presentation seam and native event time");
 assert.ok(rendererHelpers.includes("function MTKtinrelayPointerNode(e,t)") &&
   rendererHelpers.includes("MTKtinrelayPointerView,{pointerText:e,sentAtMs:t}"),

@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-import {probeDelegationRetention33981} from './delegation-retention-33981.mjs';
+import {probeDelegationRetention36969} from './delegation-retention-36969.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {linuxBuild10954} from "../patches/cross-task-attribution/profiles/linux.mjs";
-import {matchesBuild33981} from "../patches/runtime-json-reload/profiles/build33981.mjs";
-import {attributionOwner33981} from "../patches/cross-task-attribution/profiles/build33981.mjs";
+import {matchesBuild36969} from "../patches/runtime-json-reload/profiles/build36969.mjs";
+import {attributionOwner36969} from "../patches/cross-task-attribution/profiles/build36969.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
-import {probeAttribution33981} from "./cross-task-attribution-33981.mjs";
+import {probeAttribution36969} from "./cross-task-attribution-36969.mjs";
 
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: cross-task-attribution.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const moduleOwner = matchesBuild33981(root) ? attributionOwner33981(root) : null;
-if(moduleOwner)probeDelegationRetention33981(root);
+const moduleOwner = matchesBuild36969(root) ? attributionOwner36969(root) : null;
+if(moduleOwner)probeDelegationRetention36969(root);
 const owners = moduleOwner != null ? [path.relative(assets, moduleOwner.file)] : fs.readdirSync(assets).filter(name => {
   if (!name.endsWith(".js")) return false;
   const source = fs.readFileSync(path.join(assets, name), "utf8");
@@ -35,7 +35,7 @@ const completeSource = externalBubbleImport?.groups?.relative == null
 
 const helperStart = source.indexOf("var MTKdelegatedBubbleStyle=");
 const helperTail = source.slice(helperStart);
-const componentBoundary = moduleOwner == null ? helperTail.match(/function [$A-Z_a-z][$\w]*\(e\)\{let t=/) : /function e5\(e\)\{/.exec(helperTail);
+const componentBoundary = moduleOwner == null ? helperTail.match(/function [$A-Z_a-z][$\w]*\(e\)\{let t=/) : /function ta\(e\)\{/.exec(helperTail);
 assert.ok(helperStart >= 0 && componentBoundary, "attribution helper seam");
 const bindingStart = helperTail.indexOf("const MTKcrossTaskStoreHook=");
 const sharedStoreImported = source.includes("LX as MTKcrossTaskStoreHook,ZI as MTKcrossTaskStoreScope") ||
@@ -75,7 +75,7 @@ assert.ok(api.MTKdelegatedBubbleStyle.backgroundColor.includes("interactive-bg-a
   "unmapped delegation keeps the existing semantic accent fallback");
 
 if (moduleOwner != null) {
-  probeAttribution33981(source, helper);
+  probeAttribution36969(source, helper);
   process.exit(0);
 }
 
