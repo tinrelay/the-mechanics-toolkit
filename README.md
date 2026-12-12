@@ -21,11 +21,11 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.40` targets macOS Desktop `26.1204.51411` / build `36969`. It preserves the new
+TMTK `0.2.41` targets macOS Desktop `26.1209.22210` / build `38863`. It preserves the new
 separate native and renderer archives and verifies both throughout staging and supervised
 replacement. The outgoing task and TinRelay source-turn fixes carry forward, alongside protected
 menus, wait colors, room styling and stable macOS permission identity. The bundled CLI is stock
-`0.176.0-alpha.10`; the local compaction repair remains inactive. Candidate proof and live
+`0.177.1`; the local compaction repair remains inactive. Candidate proof and live
 acceptance remain separate.
 Outgoing task cards appear live and stay outside collapsed work when the turn settles. Native
 transcript order keeps a reply below the incoming request it follows; cached call IDs alone no
@@ -42,7 +42,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1204.51411`, build `36969` | Adopted; native send/wait/direct ACK and TinRelay outgoing/incoming visibility passed. Remaining feature gates are recorded in the macOS runbook. |
+| macOS ARM64 application | `26.1209.22210`, build `38863` | Signed 19-patch stage and supervised adoption passed; named message/wait/ACK, TinRelay send/return order and operator visual acceptance passed. Remaining feature-specific limits are in the macOS runbook. |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |

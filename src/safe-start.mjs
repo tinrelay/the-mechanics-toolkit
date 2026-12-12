@@ -230,6 +230,35 @@ function isContained(relative, pathApi = path) {
     !pathApi.isAbsolute(relative);
 }
 
+// One application replacement transaction spans preparation, its dialog and any rescue handoff.
+// An abnormal exit leaves the named state inspectable instead of guessing that replacement ended.
+export function acquireRestartTransaction(rescueRoot, app, stateFile) {
+  const key = crypto.createHash("sha256").update(path.resolve(app)).digest("hex").slice(0, 16);
+  const file = path.join(rescueRoot, `restart-${key}.lock`);
+  const token = crypto.randomUUID();
+  try {
+    fs.writeFileSync(file, JSON.stringify({app: path.resolve(app), stateFile: path.resolve(stateFile), token}) + "\n", {flag: "wx", mode: 0o600});
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+    let existing;
+    try { existing = JSON.parse(fs.readFileSync(file, "utf8")); } catch {}
+    throw new Error(`a restart is already armed or recovering; use the existing dialog/state: ${existing?.stateFile ?? file}`);
+  }
+  return {file, token};
+}
+
+export function verifyRestartTransaction(transaction) {
+  if (transaction == null) return; // Incidents created before this guard may still finish recovery.
+  const current = JSON.parse(fs.readFileSync(transaction.file, "utf8"));
+  if (current.token !== transaction.token) throw new Error("application restart transaction ownership changed");
+}
+
+export function releaseRestartTransaction(transaction) {
+  if (transaction == null) return;
+  verifyRestartTransaction(transaction);
+  fs.unlinkSync(transaction.file);
+}
+
 export function acquireRescueLease(incidentDirectory, {
   ownerPid = process.pid,
   processChecker = processExists,

@@ -11,11 +11,11 @@ if (!process.argv[2]) throw new Error("usage: native-app-tools-peer-authorizatio
 const build = path.join(root, ".vite/build");
 const source = fs.readFileSync(mainProcessAsset(root), "utf8");
 const start = source.indexOf("function MTKnativeAppToolsPeerAuthorizer()");
-const current=source.includes('em=new tv.kec;em.add(Q),em.add(el)');
+const current=source.includes('ey=new tv.kec;ey.add(ee),ey.add(eu)');
 let helperNode;const ast=parse(source,{ecmaVersion:"latest",sourceType:"module"});walk(ast,x=>{if(x.type==="FunctionDeclaration"&&x.id?.name==="MTKnativeAppToolsPeerAuthorizer")helperNode=x});
 const end = helperNode?.end??source.indexOf("async function ", start);
-const owner = current ? "36969" : source.slice(end).match(/^async function ([A-Za-z_$][\w$]*)\(/)?.[1];
-const profiles = {"36969": {authorizer:"oz",addon:"t",socketVar:"n",authParam:"h",devVar:"i"}};
+const owner = current ? "38863" : source.slice(end).match(/^async function ([A-Za-z_$][\w$]*)\(/)?.[1];
+const profiles = {"38863": {authorizer:"rr",addon:"t",socketVar:"i",authParam:"h",devVar:"n"}};
 const profile = Object.hasOwn(profiles, owner) ? profiles[owner] : null;
 assert.ok(profile, "known native app-tools owner");
 assert.ok(start >= 0 && end > start, "localized native app-tools peer helper");
@@ -54,14 +54,14 @@ assert.equal(
 
 if(current){
  probeNativeBrowserBuilder(source,ast);
- for(const seam of ['async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:n,sessionPipeKey:i,socketPeerAuthorizer:s=MTKnativeAppToolsPeerAuthorizer()})','async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,t7.randomUUID)()}.sock`,socketPeerAuthorizer:r=MTKnativeAppToolsPeerAuthorizer()})','b=await cK({sessionPipeKey:i,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:MTKnativeAppToolsPeerAuthorizer()})'])assert.equal(count(source,seam),1);
+ for(const seam of ['async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:i,sessionPipeKey:n,socketPeerAuthorizer:s=MTKnativeAppToolsPeerAuthorizer()})','async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,tX.randomUUID)()}.sock`,socketPeerAuthorizer:r=MTKnativeAppToolsPeerAuthorizer()})','b=await c8({sessionPipeKey:n,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:MTKnativeAppToolsPeerAuthorizer()})'])assert.equal(count(source,seam),1);
  let initializer;walk(ast,node=>{if(node.type==='FunctionExpression'&&source.slice(node.start,node.start+65).startsWith('async function({source:e,codexHome:t})'))initializer=node});assert.ok(initializer);
  const env={CODEX_ELECTRON_SKIP_COMPUTER_USE_CANONICAL_REFRESH:'1'},calls=[],processStub={platform:'darwin',env};
- const initialize=Function('process','td','sJ','tP','return ('+source.slice(initializer.start,initializer.end)+')')(processStub,()=>path.posix,'SKY_CUA_SERVICE_NATIVE_PIPE_PATH',()=>({async mkdir(p,o){calls.push(['mkdir',p,o])},async chmod(p,m){calls.push(['chmod',p,m])}}));
+ const initialize=Function('process','td','s7','tP','return ('+source.slice(initializer.start,initializer.end)+')')(processStub,()=>path.posix,'SKY_CUA_SERVICE_NATIVE_PIPE_PATH',()=>({async mkdir(p,o){calls.push(['mkdir',p,o])},async chmod(p,m){calls.push(['chmod',p,m])}}));
  await initialize({source:'/unused',codexHome:'/private/codex'});assert.equal(env.SKY_CUA_SERVICE_NATIVE_PIPE_PATH,'/private/codex/computer-use/tmtk-ipc/computeruse.sock');assert.deepEqual(calls,[['mkdir','/private/codex/computer-use/tmtk-ipc',{recursive:true,mode:448}],['chmod','/private/codex/computer-use/tmtk-ipc',448]]);
  env.SKY_CUA_SERVICE_NATIVE_PIPE_PATH='/private/explicit.sock';await initialize({source:'/unused',codexHome:'/private/codex'});assert.equal(calls.length,2);assert.equal(env.SKY_CUA_SERVICE_NATIVE_PIPE_PATH,'/private/explicit.sock');
- const begin=source.indexOf('function({nativePipeDirectory:e,nativePipeEnabled:t=!1,serviceAppPath:r,serviceNativePipePath:n}={})'),end=source.indexOf('):{}',begin)+1;assert.ok(begin>=0&&end>begin);
- const runtime=env=>Function('g','unused','r_','d','c','sG','sJ','sQ','td','r','u','return ('+source.slice(begin,end)+')')({platform:'darwin'},false,()=>({env}),{serviceAppPath:'/helper.app'},null,'SKY_CUA_SERVICE_PATH','SKY_CUA_SERVICE_NATIVE_PIPE_PATH','unused',()=>path.posix,'/private/codex',{serviceAppPath:'/helper.app'});
+ const begin=source.indexOf('function({nativePipeDirectory:e,nativePipeEnabled:t=!1,serviceAppPath:r,serviceNativePipePath:i}={})'),end=source.indexOf('):{}',begin)+1;assert.ok(begin>=0&&end>begin);
+ const runtime=env=>Function('g','unused','rB','d','c','s9','s7','ae','td','r','u','return ('+source.slice(begin,end)+')')({platform:'darwin'},false,()=>({env}),{serviceAppPath:'/helper.app'},null,'SKY_CUA_SERVICE_PATH','SKY_CUA_SERVICE_NATIVE_PIPE_PATH','unused',()=>path.posix,'/private/codex',{serviceAppPath:'/helper.app'});
  assert.equal(runtime(env).SKY_CUA_SERVICE_NATIVE_PIPE_PATH,'/private/explicit.sock');assert.equal(runtime({}).SKY_CUA_SERVICE_NATIVE_PIPE_PATH,'/private/codex/computer-use/tmtk-ipc/computeruse.sock');
 }
 assert.equal(count(source, `${profile.addon}.authorizeSocketPeer(${profile.socketVar ?? "t"},${profile.devVar ?? "n"},"app-server"===e)`), 1, "the native stock authorizer remains installed");
@@ -79,10 +79,10 @@ function count(haystack, needle) {
 
 function probeNativeBrowserBuilder(source, ast) {
   let builder;
-  walk(ast,node=>{if(node.type==='FunctionDeclaration'&&node.id.name==='s5')builder=node});
+  walk(ast,node=>{if(node.type==='FunctionDeclaration'&&node.id.name==='al')builder=node});
   assert.ok(builder,'the native browser builder is present');
   const nodeRepl={command:'/vendor/node',args:['runtime.mjs'],env:{modules:'/package/node_modules',node:'/vendor/node'}};
-  const make=missing=>Function('process','rD','tg','tu','td','n3','rn','rt','return ('+source.slice(builder.start,builder.end)+')')(
+  const make=missing=>Function('process','rz','tg','tu','td','na','rg','t1','return ('+source.slice(builder.start,builder.end)+')')(
     {platform:'darwin',execPath:'/desktop/ChatGPT'},'NODE_REPL_UNTRUSTED_ENV_ALLOWLIST',
     {gVp:'modules',wLF:'node',ytA:'NODE_REPL_TRUSTED_SERVICES'},{tno:'browser-backends'},()=>path.posix,{darwin:'macos'},
     {pathToFileURL:p=>new URL('file://'+p)},

@@ -21,6 +21,9 @@ import {
   resolveCli
 } from "../src/restart-platform.mjs";
 import {
+  acquireRestartTransaction,
+  verifyRestartTransaction,
+  releaseRestartTransaction,
   ensurePrivateDirectory,
   loadRescueFile,
   prepareCandidateAdoption,
@@ -75,7 +78,9 @@ function launch(applicationRoot, rescueFilePath, invocationPrompt, candidatePath
   const token = `${new Date().toISOString().replace(/[:.]/g, "-")}-${crypto.randomUUID()}`;
   const incidentDirectory = path.join(rescueRoot, token);
   fs.mkdirSync(incidentDirectory, {mode: 0o700});
+  let restartTransaction;
   try {
+    restartTransaction = acquireRestartTransaction(rescueRoot, configuration.app, path.join(incidentDirectory, "state.json"));
     if (typeof candidatePath === "string" && candidatePath.trim() !== "") {
       const {candidate, knownGood} = prepareCandidateAdoption({
         candidatePath,
@@ -90,6 +95,7 @@ function launch(applicationRoot, rescueFilePath, invocationPrompt, candidatePath
       throw new Error("--candidate-source and --known-good require --candidate");
     }
   } catch (error) {
+    releaseRestartTransaction(restartTransaction);
     fs.rmSync(incidentDirectory, {recursive: true, force: true});
     fail(`tmtk-restart: could not prepare candidate adoption: ${error.message}`, 2);
   }
@@ -97,6 +103,7 @@ function launch(applicationRoot, rescueFilePath, invocationPrompt, candidatePath
   const latestFile = path.join(rescueRoot, "latest.json");
   const state = {
     schemaVersion: 1,
+    restartTransaction,
     token,
     phase: "supervisor-started",
     startedAt: new Date().toISOString(),
@@ -110,6 +117,7 @@ function launch(applicationRoot, rescueFilePath, invocationPrompt, candidatePath
     configuration
   };
   if ((process.env.CODEX_THREAD_ID || process.env.CODEX_SESSION_ID) && state.invokingCliPid == null) {
+    releaseRestartTransaction(restartTransaction);
     fs.rmSync(incidentDirectory, {recursive: true, force: true});
     fail("tmtk-restart: could not identify the exact invoking Codex CLI process", 2);
   }
@@ -139,6 +147,19 @@ async function supervise(stateFile, {
     writeJson(stateFile, state);
     writeJson(latestFile, state);
   };
+  if (state.supersededBy != null) {
+    process.stderr.write(`TMTK restart superseded by ${state.supersededBy}; refusing a second handoff.\n`);
+    return false;
+  }
+  try {
+    if (state.restartTransaction == null) {
+      save({restartTransaction: acquireRestartTransaction(path.dirname(state.incidentDirectory), configuration.app, stateFile)});
+    }
+    verifyRestartTransaction(state.restartTransaction);
+  } catch (error) {
+    process.stderr.write(`TMTK restart ownership refused: ${error.message}\n`);
+    return false;
+  }
   try {
     if (rescuePid != null) {
       save({phase: "waiting-for-rescue-exit", rescuePid});
@@ -358,6 +379,10 @@ async function supervise(stateFile, {
     return rescue(timeoutReason, state, save, {openTerminal: openTerminalOnFailure});
   } catch (error) {
     return rescue(`safe-start supervisor failed: ${error.message}`, state, save, {openTerminal: openTerminalOnFailure});
+  } finally {
+    if (["ready", "known-good-restored-running", "ready-retention-failed", "cancelled", "restart-confirmation-failed", "rollback-retention-failed"].includes(state.phase)) {
+      releaseRestartTransaction(state.restartTransaction);
+    }
   }
 }
 

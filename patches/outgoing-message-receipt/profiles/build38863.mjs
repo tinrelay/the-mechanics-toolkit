@@ -1,0 +1,49 @@
+import {parse} from 'acorn';
+import {timelineHelpers} from '../timeline.mjs';
+import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners38863,waitProfiles38863}from '../../wait-thread-roster/profiles/build38863.mjs';import{attributionOwner38863}from '../../cross-task-attribution/profiles/build38863.mjs';import{reasoningOwners38863}from '../../reasoning-retention/profiles/build38863.mjs';
+export function receiptOwners38863(root){return{send:waitOwners38863(root),conversation:attributionOwner38863(root),dynamic:{file:path.join(root,'webview/assets/async/210371.ee4247913a.js'),id:'FeeC',parameters:['e','t','n']},turn:reasoningOwners38863(root).turn,projection:{file:path.join(root,'webview/assets/async/448563.6989a96064.js'),id:'FkWE',parameters:['e','t','n']}}}
+export function runBuild38863({root,command,buildHelper,conversationHelpers,mainHelpers,currentMainHandlers}){
+ const o=receiptOwners38863(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
+ const nativeActions=readRendererModule({file:o.conversation.file,id:'FuY9',parameters:['e','t','n']});
+ one(readRendererModule(o.conversation),'ek=n("FuY9")');one(nativeActions,'m:()=>nR');
+ for(const prop of ['copyText:_,getCopyText:R','onFork:U,sentAtMs:W,threadId:z','trailingActions:Q,renderUsedSkillsDetails:Y,actionRowRef:X'])one(nativeActions,prop);
+ const hover=readRendererModule({file:o.projection.file,id:'JyQW',parameters:['e','t','n']});
+ for(const contract of ['n.d(t,{m:()=>C})','C.Root=S','C.Content=b','C.Trigger=P','disableHoverableContent:!n'])one(hover,contract);
+ const projection=readRendererModule(o.projection);for(const s of['type:"dynamic-tool-call",callId:t.id,namespace:t.namespace,tool:t.tool,arguments:t.arguments,success:"failed"!==t.status&&t.success',"u.contentItems="])one(projection,s);
+ for(const[index,target]of o.send.entries()){
+  const p=waitProfiles38863[index],send={jsx:'MTKoutboundJsx',genericRender:'MTKoutboundGeneric',normalize:'MTKoutboundNormalize',hostBridge:'MTKoutboundBus',routeFlag:'MTKoutboundRouteFlag',newRoute:'MTKoutboundNewRoute',oldRoute:'MTKoutboundOldRoute'};
+  let helper=buildHelper(send,true,false,undefined,true);
+  const before='let r=n.hostId==null||n.hostId==="local"?MTKoutboundLocalThreadKey(n.threadId):MTKoutboundRemoteThreadKey(n.threadId),i=t.get(MTKoutboundTaskAtom,r),';
+  one(helper,before);helper=helper.replace(before,()=> 'let r=MTKoutboundUseTitle(MTKoutboundThreadAtom,{hostId:n.hostId??"local",threadId:n.threadId}),i=r==null?null:{kind:"local",summary:r.summary},');
+  const bindings=`;const MTKoutboundStoreHook=${p.loader}("fo2r").gh,MTKoutboundStoreScope=${p.loader}("OWtl").u,MTKoutboundUseTitle=${p.loader}("fo2r")._U,MTKoutboundTitleAtom=${p.loader}("Biv6").HX,MTKoutboundThreadAtom=${p.loader}("Biv6").ok,MTKoutboundJsx=${p.jsx},MTKoutboundGeneric=${p.genericRender},MTKoutboundNormalize=${p.normalize},MTKoutboundBus=${p.hostBridge},MTKoutboundRouteFlag=${p.routeFlag},MTKoutboundNewRoute=${p.newRoute},MTKoutboundOldRoute=${p.oldRoute},MTKoutboundTooltip=${p.loader}("JyQW").m,MTKoutboundReact=${p.loader}("AApV");function MTKoutboundFormattedText(e){return(0,MTKoutboundJsx.jsx)(${p.loader}("jHtb").J,e)}function MTKoutboundHover(e){const[open,setOpen]=MTKoutboundReact.useState(false);return(0,MTKoutboundJsx.jsxs)(MTKoutboundTooltip.Root,{open,onOpenChange:setOpen,delayDuration:e.delayDuration,interactive:e.interactive,children:[(0,MTKoutboundJsx.jsx)(MTKoutboundTooltip.Trigger,{children:e.children}),(0,MTKoutboundJsx.jsx)(MTKoutboundTooltip.Content,{align:e.align,side:e.side,sideOffset:e.sideOffset,maxWidth:"none",style:{padding:0},children:(0,MTKoutboundJsx.jsx)("div",{style:{maxWidth:e.tooltipMaxWidth},children:e.tooltipContent})})]})};${p.loader}.d(t,{MTKoutboundReceipt:()=>MTKOutboundMessageReceipt});`;
+  add(target,[[`{namespace:${p.namespace},render:${p.genericRender},renderAgentActivityIcon:${p.icon},tool:${p.sendTool}}`,`{namespace:${p.namespace},persistentInCollapsedConversation:!0,render:MTKrenderOutboundMessage,renderAgentActivityIcon:${p.icon},standaloneInConversation:!0,tool:${p.sendTool}}`],[null,bindings+helper]]);
+ }
+ let helpers=conversationHelpers('MTKReceiptBus','MTKOutboundReceiptReact','MTKReceiptJsx','MTKReceiptActions');
+ const capture='function MTKoutboundCaptureTurn(e,t,n){for(const i of n??[]){if(i.type!=="dynamic-tool-call"||(i.namespace!=null&&i.namespace!=="codex_app")||i.tool!=="send_message_to_thread"||i.completed!==!0||i.success!==!0)continue;const a=i.arguments;if(a==null||typeof a!=="object"||Array.isArray(a))continue;MTKoutboundRemember({callId:i.callId,contract:"outgoing-message-receipt-v1",prompt:a.prompt,recordedAtMs:Date.now(),sourceThreadId:e,sourceTurnId:t,targetHostId:a.hostId??"local",targetThreadId:a.threadId})}}';
+ const view=parse(helpers,{ecmaVersion:'latest'}).body.find(node=>node.id?.name==='MTKOutboundTurnReceipts');
+ if(!view)throw Error('Missing outgoing receipt view owner');
+ helpers=helpers.slice(0,view.start)+helpers.slice(view.end)+capture+timelineHelpers();
+ const sourceTurn='MTKoutboundSourceTurnId(es,eC,e5)';
+ const sourceTurnHelper='function MTKoutboundSourceTurnId(e,t,n){return typeof n==="string"&&n.startsWith(e+"\\0")&&n.length>e.length+1?n.slice(e.length+1):t}';
+ const lifecycle=';const MTKoutboundReceipt=n("acby").MTKoutboundReceipt,MTKOutboundReceiptReact=n("AApV"),MTKReceiptJsx=n("alUj"),MTKReceiptBus=n("TL6G").O1,MTKReceiptActions=ek.m;'+helpers+sourceTurnHelper+'n.d(t,{MTKuseOutboundTimeline:()=>MTKuseOutboundTimeline,MTKmergeOutboundTimelineRows:()=>MTKmergeOutboundTimelineRows,MTKisOutboundTaskCall:()=>MTKisOutboundTaskCall});';
+ add(o.conversation,[['W=(0,a.c)(469),','W=(0,a.c)(470),'],['W[452]!==B?(e=(0,l.jsx)(tr.w,','W[452]!==B||W[469]!=='+sourceTurn+'?(e=(0,l.jsx)(tr.w,'],['enableTimelineTargets:tN,item:B}','enableTimelineTargets:tN,item:B,sourceTurnId:'+sourceTurn+',ReceiptLifecycle:MTKOutboundReceiptLifecycle}'],['W[452]=B,W[453]=e','W[452]=B,W[469]='+sourceTurn+',W[453]=e'],[null,lifecycle]]);
+ add(o.dynamic,[['d=(0,a.c)(17),{conversationId:u,enableTimelineTargets:m,agentActivityIcon:p,isLeadingSummaryPart:f,item:h,variant:g}=e','d=(0,a.c)(20),{conversationId:u,enableTimelineTargets:m,agentActivityIcon:p,isLeadingSummaryPart:f,item:h,variant:g,sourceTurnId:MTKsourceTurnId,ReceiptLifecycle:MTKReceiptLifecycle}=e'],['d[3]!==v){n=Symbol.for("react.early_return_sentinel");','d[3]!==v||d[17]!==MTKsourceTurnId||d[18]!==MTKReceiptLifecycle||d[19]!==u){n=Symbol.for("react.early_return_sentinel");'],['t=e?.render?.(h,v,p,x)','t=e?.render?.(h,v,p,x,{conversationId:u,turnId:MTKsourceTurnId,ReceiptLifecycle:MTKReceiptLifecycle})'],['d[3]=v,d[4]=t','d[3]=v,d[17]=MTKsourceTurnId,d[18]=MTKReceiptLifecycle,d[19]=u,d[4]=t']]);
+ // The turn owns visible sends, independently of collapsible activity children. Native
+ // message rows keep their source identity so the final merge uses transcript order.
+ add(o.turn,[
+  ['var eX,eJ;let eY,e1,e2,e3,tc=','var eX,eJ;const MTKoutboundTimeline=MTKuseOutboundTimeline({conversationId:I,turnId:A,hostId:x,historyEntityKey:b,items:M.items});let eY,e1,e2,e3,tc='],
+  ['let e=E?n1:n1.filter(e=>"subagent-activity"!==e.type),t=', 'let e=(E?n1:n1.filter(e=>"subagent-activity"!==e.type)).filter(e=>!MTKisOutboundTaskCall(e)),t='],
+  ['let s={key:e,role:l.role??"keep",...l,node:t', 'let s={key:e,role:l.role??"keep",...l,MTKsource:n,node:t'],
+  ['let rE=rc.slice(),rO=rE.length;', 'let rE=MTKmergeOutboundTimelineRows(rc.slice(),MTKoutboundTimeline),rO=rc.length;'],
+  [null,';const MTKuseOutboundTimeline=n("YUQj").MTKuseOutboundTimeline,MTKmergeOutboundTimelineRows=n("YUQj").MTKmergeOutboundTimelineRows,MTKisOutboundTaskCall=n("YUQj").MTKisOutboundTaskCall;']
+ ]);
+ const native=mainProcessAsset(root),source=fs.readFileSync(native,'utf8'),logger=mainLoggerOwner(source)[0],anchor=mainMessageAnchor(source);entries.push({file:native,source,pairs:[[logger,mainHelpers('th')+logger],[anchor,currentMainHandlers()+anchor]]});
+ const vectors=entries.flatMap(e=>e.pairs.map(([b,a])=>({green:e.file ? (e.source.includes(mainHelpers('th')) && e.source.includes(currentMainHandlers())) : count(receiptCanonical(e.source),a)===1,red:b===null?!e.source.includes(a):count(e.source,b)===1&&!e.source.includes(a)})));
+ const applied=vectors.every(x=>x.green);if(!applied&&!vectors.every(x=>x.red)){const failed=entries.flatMap(e=>e.pairs.filter(([b,a])=>count(e.source,a)!==1&&(b===null?e.source.includes(a):count(e.source,b)!==1)).map(([b])=>(e.owner?.id??'native')+': '+b));throw Error('Unknown/partial outgoing module owners: '+failed.join('; '));}
+ if(command==='apply'&&!applied)for(const e of entries){let s=e.source;for(const[b,a]of e.pairs)s=b===null?s+a:s.replace(b,()=>a);if(e.owner)writeRendererModule(e.owner,s);else fs.writeFileSync(e.file,s);}
+ return{state:applied||command==='apply'?'applied':'needs-apply',targets:[...new Set(entries.map(e=>path.relative(root,e.file??e.owner.file)))]};
+}
+function count(s,v){return s.split(v).length-1}function one(s,v){if(count(s,v)!==1)throw Error('Upstream changed: outgoing module contract '+v)}
+
+// Exact later TinRelay edits extend the same memo caches and timeline props.
+function receiptCanonical(source){return source.replace('Q=(0,l.c)(456),','Q=(0,l.c)(455),').replace('l6("mtk-tinrelay-outgoing-turn-presentations",(0,s.jsxs)(s.Fragment,{children:[(0,s.jsx)(MTKtinrelayCaptureSourceTurn,{conversationId:y,turnId:b,hostId:v,historyEntityKey:x}),(0,s.jsx)(MTKtinrelayOutgoingTurnPresentations,{conversationId:y,turnId:b,turnFinished:!tv&&(A.status==="cancelled"||n6?.phase==="final_answer"),items:A.items})]}),{canOwnLatestTurnFollowContent:!1,isResponseContent:!1});','');}

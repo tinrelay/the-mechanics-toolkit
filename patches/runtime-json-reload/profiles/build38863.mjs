@@ -3,23 +3,23 @@ import path from "node:path";
 import {mainProcessAsset, mainLoggerOwner, mainMessageAnchor} from "../../../src/main-process-asset.mjs";
 import {readRendererModule, writeRendererModule} from "../../../src/renderer-module.mjs";
 
-export function matchesBuild36969(root) {
+export function matchesBuild38863(root) {
   if (!fs.existsSync(path.join(root, "package.json"))) return false;
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-  return manifest.version === "26.1204.51411" && String(manifest.codexBuildNumber) === "36969";
+  return manifest.version === "26.1209.22210" && String(manifest.codexBuildNumber) === "38863";
 }
 
-export function runtimeOwner36969(root) {
-  const entry = path.join(root, "webview/assets/348410.9d4100e689.js");
+export function runtimeOwner38863(root) {
+  const entry = path.join(root, "webview/assets/348410.46509c92a8.js");
   const html = fs.readFileSync(path.join(root, "webview/index.html"), "utf8");
-  if (!html.includes('src="/assets/348410.9d4100e689.js"')) throw new Error("Upstream changed: renderer runtime entry is not selected");
+  if (!html.includes('src="/assets/348410.46509c92a8.js"')) throw new Error("Upstream changed: renderer runtime entry is not selected");
   return {file: entry, id: "TL6G", parameters: ["e", "a", "c"], registry: "i"};
 }
 
-export function runBuild36969({root, command, rendererHelper, mainHelper}) {
-  const owner = runtimeOwner36969(root), main = mainProcessAsset(root);
+export function runBuild38863({root, command, rendererHelper, mainHelper}) {
+  const owner = runtimeOwner38863(root), main = mainProcessAsset(root);
   let renderer = readRendererModule(owner), native = fs.readFileSync(main, "utf8");
-  const before = 'let s=o.getInstance();s.initialize(),c.d(a,{},{JX:function(e,a,c){';
+  const before = 'let s=r.getInstance();s.initialize(),c.d(a,{},{JX:function(e,a,c){';
   const after = before.replace("s.initialize(),", "s.initialize(),MTKinstallRuntimeJsonReload(),");
   const logger = mainLoggerOwner(native)[0], anchor = mainMessageAnchor(native);
   const watchCase = 'case`mtk-runtime-json-watch`:MTKstartRuntimeJsonWatch(e,this.windowManager,t.roots);break;';

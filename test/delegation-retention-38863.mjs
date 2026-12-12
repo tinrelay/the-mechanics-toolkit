@@ -3,11 +3,11 @@ import path from 'node:path';
 import {readRendererModule} from '../src/renderer-module.mjs';
 
 // Exercise the packaged sender and its real capability/version comparator. No model call.
-export function probeDelegationRetention36969(root) {
+export function probeDelegationRetention38863(root) {
   const factories = new Map();
-  const file = path.join(root, 'webview/assets/async/952782.9d28e6f4fa.js');
-  for (const id of ['KBsB', 'Ehlj', 'ldD6']) factories.set(id, readRendererModule({file:id==='KBsB'?file:path.join(root,'webview/assets/async/735537.e559d179cb.js'), id, parameters:id==='KBsB'?['e','t','n']:['e','t','r']}));
-  const cache = new Map([['N2rm', {iw:'remote'}], ['HYmQ', {}]]);
+  const file = path.join(root, 'webview/assets/async/448563.6989a96064.js');
+  for (const id of ['KBsB', 'Ehlj', 'ldD6']) factories.set(id, readRendererModule({file:id==='KBsB'?file:path.join(root,'webview/assets/async/186717.f64aa26a00.js'), id, parameters:id==='KBsB'?['e','t','n']:['e','t','r']}));
+  const cache = new Map([['N2rm', {iw:'remote'}], ['meUz', {}]]);
   const load = id => {
     if (cache.has(id)) return cache.get(id);
     assert.ok(factories.has(id), 'known dependency of the packaged sender: '+id);
@@ -22,7 +22,7 @@ export function probeDelegationRetention36969(root) {
   };
   const sender = load('KBsB');
   for (const toolName of ['send_message_to_thread','create_thread']) {
-    const request=sender.on({appServerVersion:'0.176.0-alpha.10',sourceThreadId:'source',input:'current <task>',toolName});
+    const request=sender.on({appServerVersion:'0.177.1',sourceThreadId:'source',input:'current <task>',toolName});
     assert.deepEqual(request.input,[]);
     assert.equal(request.toolOutput.retain,true);
     assert.equal(request.toolOutput.name,toolName);

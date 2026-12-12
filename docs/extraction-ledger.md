@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1204.51411` / `36969` | 18 default; 19 with Computer Use | Adopted; native send/wait/direct ACK and TinRelay outgoing/incoming visibility passed. Remaining feature gates are explicit. |
+| macOS ARM64 application | `26.1209.22210` / `38863` | 18 default; 19 with Computer Use | Signed 19-patch stage and supervised adoption passed; named message/wait/ACK, TinRelay send/return order and operator visual acceptance passed. Remaining feature-specific limits are in the macOS runbook. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,8 +40,8 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.40 maintains exact `build36969` profiles, replacing the superseded macOS profile.
-The stock bundled CLI is `0.176.0-alpha.10`; the local compaction source repair remains inactive.
+TMTK 0.2.41 maintains exact `build38863` profiles, replacing the superseded macOS profile.
+The stock bundled CLI is `0.177.1`; the local compaction source repair remains inactive.
 The actual packaged sender retains its version-gated `retain: true` delegation contract. This is
 not evidence of general unmarked-output retention or handled-input replay correctness.
 
@@ -59,9 +59,9 @@ actual-component regression covers full deliveries, null-author routes and legac
 Reasoning's disclosure memo now also follows live default-policy changes. The optional native
 helper has a new full-image hash and relocated authorization functions; signer identity is stable.
 
-The [macOS runbook](../qualification/macos.md) owns the exact current package, candidate proof and
-outstanding live gates. Prior build33106 acceptance remains explicitly earlier evidence, not new
-build36969 acceptance. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md)
+The [macOS runbook](../qualification/macos.md) owns the exact current package, signed-stage proof,
+supervised adoption and December 12 messaging/card acceptance, with remaining feature-specific
+limits stated separately. Earlier-build acceptance is historical evidence, not build38863 proof. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md)
 retain their existing exact targets and receipts. The current macOS receipt records composed/post-repack probes, reapplication, archive seals,
 signatures, native preservation and the scope/export audit. Staging, adoption and live qualification remain separate. No application replacement, privacy reset or history mutation belongs to static porting.
 

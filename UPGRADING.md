@@ -1,10 +1,38 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.40` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.41` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.41
+
+Only one restart transaction may own an application, including while its Relaunch dialog is open
+or recovery is active. A repeated arm is refused before creating another backup or dialog and
+names the existing state file. If the controller dies abnormally, inspect that exact incident
+before removing its guard; a dead process alone does not prove that replacement finished.
+
+The macOS target advances to Codex Desktop `26.1209.22210` / build `38863`, with stock bundled
+CLI `0.177.1`. Windows and Linux keep their existing qualified targets. Stage the complete fleet
+with the same persistent signing identity. No agent model pin or local instruction override is
+changed by staging, and the local compaction source repair stays inactive.
+
+This port follows new renderer facades, native app-service readiness, room/composer Layout
+components, sidebar action builders, activity/timeline owners and instruction-builder bindings.
+The restart marker now follows the trusted native `rendererReady` method reached by the primary
+AppRoutes lifecycle. Custom patch messages retain the existing IPC transport. Task receipts and
+TinRelay keep native transcript ordering and independent detail retention outside collapsed work.
+TinRelay finalization requires a completed final-answer item or cancellation after the turn stops.
+The Computer Use repair pins the new full image and relocated functions while preserving its
+persistent signer and immediate vendor-peer requirement.
+
+Static qualification and adoption are separate. This release passed supervised adoption, native
+message/wait/direct ACK, TinRelay send/return order and settled operator visual acceptance. On a
+new installation, open a named chat and check messaging/wait/ACK, TinRelay ordering, colors,
+protected menus and reasoning folds.
+New upstream instruction snapshots can produce notices; local override contents remain literal.
+See the [macOS receipt](qualification/macos.md) for the final proof and live status.
 
 ## 0.2.40
 

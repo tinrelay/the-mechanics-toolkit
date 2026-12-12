@@ -15,6 +15,96 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.41 — Desktop 38863 adoption
+
+Target: Codex Desktop `26.1209.22210` / build `38863`, 18 default patches or 19 with optional
+Computer Use. The native production updater offered this exact build. Official ARM64
+[vendor ZIP](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.22210.zip),
+published December 11 16:59:42 UTC, length 687629384, SHA256
+`bc479db55e3e890cc68579df3e63f84dd826ae922fece197171f0b28339f6971`.
+Sparkle Ed25519, vendor deep signature and notarization staple verified. Native ASAR SHA256
+`d9cce2f25be340d2b94b706269325e7d1ac7e7efa5fac8d16386a3514739081d`;
+renderer ASAR SHA256 `7d65c5d3d189393254df673d14af62e6b25a3220845e8f8ca89108408ccaacd1`.
+The actual stock nested CLI reports `0.177.1`; no Rust source repair is selected.
+
+The port follows current native service readiness, renderer facades, Layout-based room/fade and
+composer surfaces, sidebar action builders, activity groups and instruction generation. Custom
+patch messages still use the stock trusted IPC route. The readiness marker follows the primary
+renderer-ready method, called by the AppRoutes lifecycle. Upstream instruction snapshots can
+change; staging preserves local override files and model pins.
+
+All generated-owner probes execute the new bindings. A focused startup-expression probe caught an
+observer attached to an unrelated local instead of the lifecycle disposer. The superseded candidate
+was removed before adoption. A Dot reboot probe also exposed a stale guard binding. Both repairs
+are bounded to this generated profile. Native send capture, transcript ordering, TinRelay stdout
+hydration, named waits, colors/protected menus, manual reasoning folds, RPC readiness and
+instruction delivery have packaged behavior probes. Static probes do not establish live acceptance.
+
+The optional helper pins normalized stock/repaired image hashes
+`c48fede8d3be59465ce1f08044eb7c2bfe5b775df3fd8515ee5a55a8224e4822` /
+`cee4af84c95e4170e5a913072dd21f60a517559c5142f0748cca54eeb6678cb0`.
+Its parent gate is `0x189a38`; exported same-team/developer-team entries are
+`0xbfa84c` / `0xbfa7bc`. The unique following 64 bytes match the qualified predecessor's parent
+owner, and current disassembly confirms its authorization enum. The signer and immediate
+vendor-peer boundary remain unchanged.
+
+The final signed 19-patch candidate passed composed and post-repack behavior probes, changed-module
+syntax, byte-identical second application, both ASAR integrity seals, signatures and native-package
+preservation. Native/renderer candidate ASAR SHA256:
+`8ab467f9d8c5e91a1b99ed3e9e2c4c72a98373fb35bf662a9a1d6111f989cc54` /
+`e95ddba263a984de97575cb0a797b93e712ea9ca54816016fb6b7d3dc55595c5`.
+The stock CLI wrapper SHA256 is `50ab38ba21d0d9f8346f32f41848382f15b556190f3c7a07e885a4fb73e379c8`;
+the nested executable SHA256 is `8dfbdacd12c84dcb0e709eafd7372f160c1b07d25c444ef60ca5854a01edf301`.
+Both are byte-identical to the pristine vendor. The final candidate audit covers 44 changed
+JavaScript files, 56 changed factories and 237 added imported-member uses, with no new unbound
+names, missing exports or duplicate patch bindings. The actual observer startup expression passes
+a causal regression. `npm run check`, `npm test` and repository hygiene pass; Linux DEB/RPM
+production staging fixtures are explicitly skipped on macOS.
+
+An isolated private socket rejects vendor Node on stock, accepts it with `CodexComputerUseIPC-5`
+on the repaired helper, and rejects unsigned Python on both. Processes and private socket roots
+were removed. No screen capture or accessibility action was requested. Main-app and helper
+designated signing requirements match the installed build; this is identity evidence, not a new
+live macOS permission exercise.
+
+Only the verified vendor ZIP, one current signed candidate and compact receipts remain in this
+campaign. Supervised adoption and opening this named chat succeeded. The December 12 live
+qualification below records the bounded feature results; no 6.3 model availability is claimed.
+
+### First adoption attempt: duplicate controller collision
+
+Two restart dialogs had been armed 14 seconds apart. Both were accepted; both controllers removed
+the other's rollback and then raced their swaps. The resulting ENOENT/ENOTEMPTY failures occurred
+before the new renderer launched. This is a supervisor ownership defect, not a renderer result.
+Recovery verified the surviving 36969 app, retained one new rollback, restored the verified 38863
+candidate, and superseded the older incident. A per-application exclusive arm now spans candidate
+preparation, the dialog and rescue handoff; it releases only at a terminal transaction state.
+The focused ownership test and syntax checks passed during recovery. The automatic-rescue
+environment exposed an existing full-test assumption about its inherited automatic-repair flag.
+After return to the GUI, the unchanged full safe-start behavior test and focused restart-transaction
+test both passed. The controller reached `ready` and released its transaction guard.
+
+### December 12 live qualification
+
+A native message reached a named colleague, who returned a direct native ACK. The explicit wait
+completed normally. Mounted outgoing receipt and completed wait labels resolve the recipient and
+use the roster color; the incoming card identifies the sender. The active waiting label was
+not separately captured during the brief turn.
+
+The TinRelay self-send was accepted, independently reported `routed`, and returned through the
+native delivery tool. Live DOM inspection found both outgoing
+and incoming cards, Markdown and fenced text, with outgoing preceding incoming in document order.
+Both were mounted during the turn. After completion, the operator confirmed the settled
+presentation looked good, closing the final-collapse visual acceptance gate.
+
+The live registry exposes the expected patch capabilities. Current room tint, sigil markers and
+sidebar palette styles are mounted. Protected-menu behavior and manual reasoning-fold interaction
+were not newly live-qualified by this message test; packaged behavior probes remain their evidence.
+Compact local receipt: `.work/frontier-26.1209.22210/live-card-qualification.json`.
+The complete `npm test` run passed after adoption, including safe-start and restart ownership.
+Linux production DEB/RPM staging fixtures remain explicitly skipped on macOS.
+Log: `.work/frontier-26.1209.22210/npm-test-post-adoption.log`.
+
 ## TMTK 0.2.40 — Desktop 36969 adoption
 
 Target: Codex Desktop `26.1204.51411` / build `36969`, 18 default patches or19 with optional

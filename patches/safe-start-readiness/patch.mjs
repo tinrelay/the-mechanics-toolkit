@@ -14,9 +14,9 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
 
 const mainTarget = mainProcessAsset(root);
 let mainSource = fs.readFileSync(mainTarget, "utf8");
-const current36969 = mainSource.includes('em=new tv.kec;em.add(Q),em.add(el)');
-const rendererTarget = current36969 ? path.join(root,"webview/assets/async/949260.10b0246b99.js") : uniqueAsset(path.join(root, "webview/assets"), /^app-initial-.*\.js$/);
-const rendererSource = current36969 ? readRendererModule({file:rendererTarget,id:"IzrL",parameters:["e","t","n"]}) : fs.readFileSync(rendererTarget, "utf8");
+const current38863 = mainSource.includes('ey=new tv.kec;ey.add(ee),ey.add(eu)');
+const rendererTarget = current38863 ? path.join(root,"webview/assets/async/925098.bb78be93a0.js") : uniqueAsset(path.join(root, "webview/assets"), /^app-initial-.*\.js$/);
+const rendererSource = current38863 ? readRendererModule({file:rendererTarget,id:"IzrL",parameters:["e","t","n"]}) : fs.readFileSync(rendererTarget, "utf8");
 let state = inspectState(mainSource, rendererSource);
 
 if (command === "apply" && state === "needs-apply") {
@@ -45,7 +45,7 @@ function inspectState(mainValue, rendererValue) {
 function verifyStockContracts(mainValue, rendererValue) {
   const profile = safeStartProfile(mainValue, rendererValue);
   const contractFamilies = profile.webpackBootstrap ? [
-    ["bootstrap writer import", ['cp=r(33136)']]
+    ["bootstrap writer import", ['cP=r(33136)']]
   ] : [
     ["relaunch marker environment", [`${profile.marker}=\`CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH\``]],
     ["development relaunch writer", [`function ${profile.writer}(`]]
@@ -74,19 +74,19 @@ function patchMain(value, rendererValue) {
 }
 
 function safeStartProfile(value, rendererValue) {
-  if (current36969) {
-    const bootstrap=fs.readFileSync(path.join(root,".vite/build/early-bootstrap-404-177788d91b0141f3.js"),"utf8");
+  if (current38863) {
+    const bootstrap=fs.readFileSync(path.join(root,".vite/build/early-bootstrap-868-c80a8c56aa1c07c1.js"),"utf8");
     for(const contract of ['33136(e,t,r){"use strict"','Ey:function({browserBackgroundNetworkingDisabled:e=process.argv.some(e=>e.split("=",1)[0]===`--${a.w4}`),markerPath:t=process.env.CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH?.trim(),writeMarker:r=', 'r.d(t,{},{$5:function(']) {
-      if(count(bootstrap,contract)!==1)throw Error("Upstream changed: build-36969 relaunch writer");
+      if(count(bootstrap,contract)!==1)throw Error("Upstream changed: build-38863 relaunch writer");
     }
-    for(const contract of ['c=n("TL6G")','[startup][renderer] app routes mounted after','c.O1.dispatchMessage("ready",{})']) {
-      if(count(rendererValue,contract)!==1)throw Error("Upstream changed: build-36969 primary renderer readiness");
+    for(const contract of ['c=n("GaA7")','[startup][renderer] app routes mounted after','c.appServices.rendererLifecycle?.ready()']) {
+      if(count(rendererValue,contract)!==1)throw Error("Upstream changed: build-38863 primary renderer readiness");
     }
-    const marker='"CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH"',writer='cp.Ey',action=readinessAction(marker,writer);
+    const marker='"CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH"',writer='cP.Ey',action=readinessAction(marker,writer);
     return {marker,writer,webpackBootstrap:true,
-      before:'case"ready":this.windowManager.markWebContentsReady(e),',
-      applied:'case"ready":this.windowManager.getRendererWindowLogFields(e).rendererWindowAppearance===`primary`&&'+action+',this.windowManager.markWebContentsReady(e),',
-      rendererReady:'c.O1.dispatchMessage("ready",{})'};
+      before:'rendererReady(e){this.windowManager.markWebContentsReady(e),',
+      applied:'rendererReady(e){this.windowManager.getRendererWindowLogFields(e).rendererWindowAppearance===`primary`&&'+action+',this.windowManager.markWebContentsReady(e),',
+      rendererReady:'c.appServices.rendererLifecycle?.ready()'};
   }
 
   const markers = [...value.matchAll(/\b([A-Za-z_$][\w$]*)=`CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH`/g)]

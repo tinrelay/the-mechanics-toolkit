@@ -9,7 +9,7 @@ const app = path.join(process.argv[2], "Contents/Resources/cua_node/lib/node_mod
 const bytes = fs.readFileSync(path.join(app, "Contents/MacOS/SkyComputerUseService"));
 assert.equal(helperState(bytes), "applied");
 assert.deepEqual(repairHelper(bytes), bytes, "reapplication preserves signed bytes");
-const altered = Buffer.from(bytes); altered[0x18990c] ^= 1;
+const altered = Buffer.from(bytes); altered[0x189a38] ^= 1;
 assert.throws(() => helperState(altered), /Upstream changed/, "partial or changed native repair fails closed");
 const verified = spawnSync("/usr/bin/codesign", ["--verify", "--deep", "--strict", app], {encoding: "utf8"});
 assert.equal(verified.status, 0, verified.stderr);

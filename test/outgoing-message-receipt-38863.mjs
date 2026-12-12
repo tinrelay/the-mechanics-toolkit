@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import{createRequire}from'node:module';import{randomUUID}from'node:crypto';import{parse}from'acorn';
-import{readRendererModule}from'../src/renderer-module.mjs';import{mainProcessAsset}from'../src/main-process-asset.mjs';import{receiptOwners36969}from'../patches/outgoing-message-receipt/profiles/build36969.mjs';import{waitProfiles36969}from'../patches/wait-thread-roster/profiles/build36969.mjs';
-export async function probeReceipts36969(root){
- const o=receiptOwners36969(root),jsx={jsx:(type,props,key)=>({type,props,key}),jsxs:(type,props,key)=>({type,props,key})};function Receipt(){}function Actions(){}
+import{readRendererModule}from'../src/renderer-module.mjs';import{mainProcessAsset}from'../src/main-process-asset.mjs';import{receiptOwners38863}from'../patches/outgoing-message-receipt/profiles/build38863.mjs';import{waitProfiles38863}from'../patches/wait-thread-roster/profiles/build38863.mjs';
+export async function probeReceipts38863(root){
+ const o=receiptOwners38863(root),jsx={jsx:(type,props,key)=>({type,props,key}),jsxs:(type,props,key)=>({type,props,key})};function Receipt(){}function Actions(){}
  const packagedExports=new Map,forwardedExports=new Map;
- for(const file of ['../10402.52fa5715f1.js','../42172.8d8d218647.js','../719734.60b49dbff3.js','../348410.9d4100e689.js','803331.7d0a944a86.js','735537.e559d179cb.js','620656.1298e6f5b8.js','952782.9d28e6f4fa.js','407859.f15f319ef9.js','990214.23974004b3.js']){
+ for(const file of ["../421959.568eeacded.js", "../746102.4e934cfa39.js", "../348410.46509c92a8.js", "156623.0f537dbf41.js", "897228.23e5da3446.js", "448563.6989a96064.js", "210371.ee4247913a.js", "990214.6d37743e34.js"]){
   const source=fs.readFileSync(path.join(root,'webview/assets/async',file),'utf8');
   const tree=parse(source,{ecmaVersion:'latest',sourceType:'module'});
   const modules=tree.body.flatMap(node=>node.declaration?.declarations??node.declarations??[]).find(node=>node.id.name===(file.includes('348410.')?'i':'__webpack_modules__')).init.properties;
@@ -19,37 +19,37 @@ export async function probeReceipts36969(root){
    packagedExports.set(module.key.name??module.key.value,exports);
   }
  }
- assert.equal(forwardedExports.get('zd8w'),'Vlts','React wrapper forwards to the packaged implementation');assert.ok(packagedExports.get('Vlts').has('useState'));packagedExports.set('zd8w',packagedExports.get('Vlts'));
- assert.equal(forwardedExports.get('ABep'),'eKDk','JSX wrapper forwards to the packaged implementation');packagedExports.set('ABep',packagedExports.get('eKDk'));
+ assert.equal(forwardedExports.get('AApV'),'iUvu','React wrapper forwards to the packaged implementation');assert.ok(packagedExports.get('iUvu').has('useState'));packagedExports.set('AApV',packagedExports.get('iUvu'));
+ assert.equal(forwardedExports.get('alUj'),'h0Ld','JSX wrapper forwards to the packaged implementation');packagedExports.set('alUj',packagedExports.get('h0Ld'));
  const conversation=readRendererModule(o.conversation),start=conversation.indexOf('const MTKoutboundReceiptContract='),end=conversation.indexOf('n.d(t,{MTKuseOutboundTimeline:',start);assert.ok(end>start);
  const listeners=new Map,dispatches=[],effects=[],realm={},react={useState:x=>[typeof x==='function'?x():x,()=>{}],useEffect:f=>effects.push(f),useMemo:f=>f()};
  const injectedStart=conversation.indexOf('const MTKoutboundReceipt='),injectedEnd=conversation.indexOf('const MTKoutboundReceiptContract=',injectedStart);
  assert.ok(injectedStart>=0&&injectedEnd>injectedStart,'actual conversation initializer is present');
- const initialImports={acby:{MTKoutboundReceipt:Receipt},zd8w:react,ABep:jsx,TL6G:{O1:{}},aomM:{m:Actions}};
+ const initialImports={acby:{MTKoutboundReceipt:Receipt},AApV:react,alUj:jsx,TL6G:{O1:{}},FuY9:{m:Actions}};
  const loadInitial=id=>{
   assert.ok(packagedExports.has(id),'conversation initializer requires a real packaged module: '+id);
   return new Proxy(initialImports[id]??{}, {get(value,key){assert.ok(packagedExports.get(id).has(key),'conversation initializer requires a real export: '+id+'.'+String(key));return value[key]}});
  };
- const nativeActions=readRendererModule({file:o.conversation.file,id:'aomM',parameters:['e','t','n']});
- assert.ok(conversation.includes('eA=n("aomM")'),'receipt reuses the existing native actions import');
- assert.ok(nativeActions.includes('m:()=>nO')&&nativeActions.includes('copyText:_')&&nativeActions.includes('sentAtMs:B')&&nativeActions.includes('actionRowRef:X'),'native action component retains the receipt props');
+ const nativeActions=readRendererModule({file:o.conversation.file,id:'FuY9',parameters:['e','t','n']});
+ assert.ok(conversation.includes('ek=n("FuY9")'),'receipt reuses the existing native actions import');
+ assert.ok(nativeActions.includes('m:()=>nR')&&nativeActions.includes('copyText:_')&&nativeActions.includes('sentAtMs:W')&&nativeActions.includes('actionRowRef:X'),'native action component retains the receipt props');
  let turnResolver;walk(parse(conversation,{ecmaVersion:'latest',sourceType:'module'}),node=>{if(node.type==='FunctionDeclaration'&&node.id?.name==='MTKoutboundSourceTurnId')turnResolver=node});assert.ok(turnResolver);
  const resolveTurn=Function('return ('+conversation.slice(turnResolver.start,turnResolver.end)+');')();
  assert.equal(resolveTurn('source',undefined,'source'+String.fromCharCode(0)+'turn'),'turn','activity identity survives absent native turnId');
  assert.equal(resolveTurn('source','native','other'+String.fromCharCode(0)+'turn'),'native');
  assert.equal(resolveTurn('source',undefined,'source'+String.fromCharCode(0)),undefined);
- let rowPublication;walk(parse(conversation,{ecmaVersion:'latest',sourceType:'module'}),node=>{if(node.type==='ConditionalExpression'&&conversation.slice(node.start,node.end).includes('Q[454]!==MTKoutboundSourceTurnId'))rowPublication=node});assert.ok(rowPublication);
- const renderRow=Function('Q','tq','ec','tN','Z','eF','e9','a','ti','MTKOutboundReceiptLifecycle','MTKoutboundSourceTurnId','let e;return ('+conversation.slice(rowPublication.start,rowPublication.end)+');');
+ let rowPublication;walk(parse(conversation,{ecmaVersion:'latest',sourceType:'module'}),node=>{if(node.type==='ConditionalExpression'&&conversation.slice(node.start,node.end).includes('W[469]!==MTKoutboundSourceTurnId'))rowPublication=node});assert.ok(rowPublication);
+ const renderRow=Function('W','tK','es','tN','B','eC','e5','l','tr','MTKOutboundReceiptLifecycle','MTKoutboundSourceTurnId','let e;return ('+conversation.slice(rowPublication.start,rowPublication.end)+');');
  const rowCache=[],nativeItem={callId:'same-item'},rowArgs=[rowCache,null,'source',false,nativeItem,undefined];
  const firstRow=renderRow(...rowArgs,'source'+String.fromCharCode(0)+'first',jsx,{w:Receipt},()=>{},resolveTurn);
  const secondRow=renderRow(...rowArgs,'source'+String.fromCharCode(0)+'second',jsx,{w:Receipt},()=>{},resolveTurn);
  assert.equal(firstRow.props.sourceTurnId,'first');assert.equal(secondRow.props.sourceTurnId,'second','reused native item publishes a changed activity source turn');
- const initialized=Function('n','eA',conversation.slice(injectedStart,injectedEnd)+';return {Receipt:MTKoutboundReceipt,Actions:MTKReceiptActions};')(loadInitial,loadInitial('aomM'));
+ const initialized=Function('n','ek',conversation.slice(injectedStart,injectedEnd)+';return {Receipt:MTKoutboundReceipt,Actions:MTKReceiptActions};')(loadInitial,loadInitial('FuY9'));
  assert.equal(initialized.Receipt,Receipt);assert.equal(initialized.Actions,Actions);
  const selectedCalls=Symbol('send selector'),nativeIds=Symbol('native ids'),scope={},retained=[],released=[];let transcript=[];
- const transcriptImports={vdpW:{ez:(predicate,project)=>{assert.equal(predicate('mcpToolCall'),true);assert.equal(predicate('commandExecution'),false);transcriptImports.project=project;return selectedCalls},hm:nativeIds,bn(_scope,key){assert.equal(_scope,scope);retained.push(key.itemId);return()=>released.push(key.itemId)}},xIlt:{gh:()=>scope,_U:(atom,key)=>{if(atom===selectedCalls)return transcript.map(transcriptImports.project);assert.equal(atom,nativeIds);return transcript.map(item=>item.id)}},OWtl:{u:scope}};
+ const transcriptImports={RzUI:{ez:(predicate,project)=>{assert.equal(predicate('mcpToolCall'),true);assert.equal(predicate('commandExecution'),false);transcriptImports.project=project;return selectedCalls},hm:nativeIds,bn(_scope,key){assert.equal(_scope,scope);retained.push(key.itemId);return()=>released.push(key.itemId)}},fo2r:{gh:()=>scope,_U:(atom,key)=>{if(atom===selectedCalls)return transcript.map(transcriptImports.project);assert.equal(atom,nativeIds);return transcript.map(item=>item.id)}},OWtl:{u:scope}};
  const api=Function('MTKReceiptBus','MTKOutboundReceiptReact','MTKReceiptJsx','MTKReceiptActions','MTKoutboundReceipt','globalThis','crypto','n',conversation.slice(start,end)+';return {remember:MTKoutboundRemember,list:MTKoutboundReceiptValues,state:MTKoutboundReceiptState,lifecycle:MTKOutboundReceiptLifecycle,timeline:MTKuseOutboundTimeline,merge:MTKmergeOutboundTimelineRows};')({subscribe:(k,f)=>listeners.set(k,f),dispatchMessage:(type,payload)=>dispatches.push({type,payload})},react,jsx,Actions,Receipt,realm,{randomUUID},id=>transcriptImports[id]??assert.fail('unexpected transcript import '+id));
- const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'tmtk-receipt-36969-'));try{
+ const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'tmtk-receipt-38863-'));try{
   const native=fs.readFileSync(mainProcessAsset(root),'utf8'),begin=native.indexOf('const MTKoutboundReceiptContract='),ast=parse(native,{ecmaVersion:'latest',sourceType:'module'});let last;
   walk(ast,x=>{if(x.type==='FunctionDeclaration'&&x.id?.name==='MTKoutboundReceiptList')last=x});assert.ok(last&&last.end>begin);
   const makeCache=()=>Function('require','process','Buffer','th',native.slice(begin,last.end)+';return {remember:MTKoutboundReceiptRemember,list:MTKoutboundReceiptList};')(createRequire(import.meta.url),process,Buffer,{app:{getPath:()=>scratch}});
@@ -87,10 +87,10 @@ export async function probeReceipts36969(root){
   transcript=[];
   assert.deepEqual(cache.remember({...record,prompt:'different'}),record,'same call identity returns its first durable record');assert.deepEqual(makeCache().list('source'),[record]);
   for(const[index,target]of o.send.entries()){
-   const source=readRendererModule(target),p=waitProfiles36969[index],nodes=parse(source,{ecmaVersion:'latest',sourceType:'module'}).body;
+   const source=readRendererModule(target),p=waitProfiles38863[index],nodes=parse(source,{ecmaVersion:'latest',sourceType:'module'}).body;
    const helper=nodes.filter(x=>x.type==='FunctionDeclaration'&&/^MTK(?:outbound|Outbound|renderOutbound)/.test(x.id.name)).map(x=>source.slice(x.start,x.end)).join('');
    const begin=source.indexOf('const MTKoutboundStoreHook='),end=source.indexOf(`;${p.loader}.d(t,{MTKoutboundReceipt:`,begin)+1,bindings=source.slice(begin,end);assert.ok(end>begin);
-   const titleAtom={},threadAtom={};let title=null;const routed=[];const imports=id=>({'xIlt':{gh:()=>({}),_U:(atom,key)=>{if(atom===titleAtom)return title;if(atom===threadAtom)return{summary:{title,cwd:'/projects/example-search'}};assert.fail('unknown title binding')}},'OWtl':{u:{}},'tl5a':{HX:titleAtom,ok:threadAtom},'ZDhX':{m:{Root:'tooltip-root',Content:'tooltip-content',Trigger:'tooltip-trigger'}},'zd8w':react,'jHtb':{J:'formatter'}}[id]??assert.fail('unknown import '+id));
+   const titleAtom={},threadAtom={};let title=null;const routed=[];const imports=id=>({'fo2r':{gh:()=>({}),_U:(atom,key)=>{if(atom===titleAtom)return title;if(atom===threadAtom)return{summary:{title,cwd:'/projects/example-search'}};assert.fail('unknown title binding')}},'OWtl':{u:{}},'Biv6':{HX:titleAtom,ok:threadAtom},'JyQW':{m:{Root:'tooltip-root',Content:'tooltip-content',Trigger:'tooltip-trigger'}},'AApV':react,'jHtb':{J:'formatter'}}[id]??assert.fail('unknown import '+id));
    const values={[p.jsx]:jsx,[p.normalize.match(/,([\w$]+)\./)[1]]:{JXB:x=>x,Cv$:x=>'/new/'+x,_RT:x=>'/local/'+x},[p.hostBridge.split('.')[0]]:{O1:{dispatchHostMessage:m=>routed.push(m)}},[p.genericRender]:()=>null};
    const features={__MTK_PATCH_REGISTRY__:{apiVersion:1,packages:{crossTaskAttribution:{version:3,resolveTaskLabel:({title,cwd})=>title?.includes(' — ')?title.split(' — ')[0]:title?cwd.split('/').at(-1)+'/'+title:null},taskVisualPalette:{version:1,resolveTaskColor:()=> '#22AA44'}}}};
    let formatterLoaded=false,formatterAvailable=false;
@@ -109,13 +109,13 @@ export async function probeReceipts36969(root){
    const formatted=collect(hover).find(x=>typeof x.type==='function');assert.ok(formatted,'hover contains deferred native formatted text');assert.equal(formatted.type(formatted.props).type,'formatter');assert.equal(formatterLoaded,true);
    title='ticket-inbox';button=collect(render({item})).find(x=>x.type==='button');assert.equal(button.props.children,'example-search/ticket-inbox','project comes from recipient summary');
   }
-  const turn=readRendererModule(o.turn),dynamic=readRendererModule(o.dynamic);assert.ok(conversation.includes('canOwnLatestTurnFollowContent: false, isResponseContent: false'));assert.ok(turn.includes('conversationId:y,turnId:b'));assert.ok(dynamic.includes('turnId:MTKsourceTurnId,ReceiptLifecycle:MTKReceiptLifecycle'));
+  const turn=readRendererModule(o.turn),dynamic=readRendererModule(o.dynamic);assert.ok(conversation.includes('canOwnLatestTurnFollowContent: false, isResponseContent: false'));assert.ok(turn.includes('conversationId:I,turnId:A'));assert.ok(dynamic.includes('turnId:MTKsourceTurnId,ReceiptLifecycle:MTKReceiptLifecycle'));
   const turnTree=parse(turn,{ecmaVersion:'latest',sourceType:'module'});let hookCall;
   walk(turnTree,node=>{if(node.type==='VariableDeclarator'&&node.id.name==='MTKoutboundTimeline')hookCall=node.init});assert.ok(hookCall);
-  const items=[coldSend],provided=Function('MTKuseOutboundTimeline','y','b','v','x','A','return ('+turn.slice(hookCall.start,hookCall.end)+');')(p=>p,'source','turn','local','history',{items});
+  const items=[coldSend],provided=Function('MTKuseOutboundTimeline','I','A','x','b','M','return ('+turn.slice(hookCall.start,hookCall.end)+');')(p=>p,'source','turn','local','history',{items});
   assert.equal(provided.items,items,'the actual parent turn hook receives canonical items without mounting activity');
-  assert.ok(turn.includes('rc=MTKmergeOutboundTimelineRows(lY.slice(),MTKoutboundTimeline),ru=lY.length'));
-  console.log('outgoing receipts 36969 behavior and persistence probe passed');
+  assert.ok(turn.includes('rE=MTKmergeOutboundTimelineRows(rc.slice(),MTKoutboundTimeline),rO=rc.length'));
+  console.log('outgoing receipts 38863 behavior and persistence probe passed');
  }finally{fs.rmSync(scratch,{recursive:true,force:true})}
 }
 

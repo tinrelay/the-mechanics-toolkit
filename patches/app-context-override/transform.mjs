@@ -2,9 +2,9 @@ import {parse} from 'acorn';
 import {createHash} from 'node:crypto';
 import {instructionNoticeRuntime} from './notice-runtime.mjs';
 
-export const instructionAsset='.vite/build/early-bootstrap-404-177788d91b0141f3.js';
-const expressionBefore='${E}';
-const expressionAfter='${MTKappContextFromFile(E)}';
+export const instructionAsset='.vite/build/early-bootstrap-868-c80a8c56aa1c07c1.js';
+const expressionBefore='${_}';
+const expressionAfter='${MTKappContextFromFile(_)}';
 export const readyBefore='await th.app.whenReady(),';
 export const readyAfter='await th.app.whenReady(),tv.MTKcheckAppContextDefaults(th),';
 
@@ -13,12 +13,12 @@ export function instructionOwner(source){
   const expressions=tree.body.filter(n=>n.type==='ExpressionStatement').flatMap(n=>n.expression.type==='SequenceExpression'?n.expression.expressions:[n.expression]);
   const registries=expressions.filter(n=>n.type==='AssignmentExpression'&&n.left.type==='MemberExpression'&&n.left.object.name==='exports'&&n.left.property.name==='modules').map(n=>n.right);
   const properties=registries.flatMap(n=>n.type==='ObjectExpression'?n.properties:[]);
-  const owners=properties.filter(n=>n.key.value===842);
+  const owners=properties.filter(n=>n.key.value===57335);
   if(registries.length!==1||owners.length!==1||owners[0].value.type!=='FunctionExpression')throw Error('Upstream changed: native instruction owner is not unique');
   const owner=owners[0].value;
   if(owner.params.map(n=>n.name).join(',')!=='e,t,r')throw Error('Upstream changed: instruction owner parameters');
   const body=source.slice(owner.body.start+1,owner.body.end-1);
-  for(const marker of ['uO7:()=>oE','instructionOverrides:s','s?.desktopContextSection??','return rX(n,`<app-context>','hostedAutomationsEnabled:d=!1'])one(body,marker);
+  for(const marker of ['uO7:()=>oC','instructionOverrides:a','a?.desktopContextSection??','return rQ(r,`<app-context>','hostedAutomationsEnabled:c=!1'])one(body,marker);
   return{owner,body,properties};
 }
 
@@ -26,8 +26,8 @@ export function instructionOwner(source){
 export function instructionFingerprint(source){
   const {owner}=instructionOwner(source),nodes=owner.body.body;
   const vars=new Map(nodes.filter(n=>n.type==='VariableDeclaration').flatMap(n=>n.declarations).map(n=>[n.id.name,n.init]));
-  const selected=['rQ','rJ'].map(name=>{const node=vars.get(name);if(!node)throw Error('Upstream changed: missing instruction section '+name);return node});
-  const builder=nodes.find(n=>n.type==='FunctionDeclaration'&&n.id?.name==='rZ');
+  const selected=['rz'].map(name=>{const node=vars.get(name);if(!node)throw Error('Upstream changed: missing instruction section '+name);return node});
+  const builder=nodes.find(n=>n.type==='FunctionDeclaration'&&n.id?.name==='rq');
   if(!builder)throw Error('Upstream changed: missing instruction builder');
   selected.push(builder);
   const values=[];
@@ -89,7 +89,7 @@ function MTKoverrideMcpToolDescriptions(e,t){return e.map(e=>{
 // callbacks. Override here before forwarding; the unused native dynamic-tool catalog is untouched.
 export const mcpCatalogBindings=[
  ['listTools:t=>this.messageHandler.requestDynamicToolsForThreadStart(null,t,{hostId:e,featureOverrides:null,mode:"default",threadStartKind:t})','listTools:async t=>tv.MTKoverrideMcpToolDescriptions(await this.messageHandler.requestDynamicToolsForThreadStart(null,t,{hostId:e,featureOverrides:null,mode:"default",threadStartKind:t}),th)'],
- ['listTools:e=>e3.getWindowContext().getMessageHandler().requestDynamicToolsForThreadStart(null,e)','listTools:async e=>tv.MTKoverrideMcpToolDescriptions(await e3.getWindowContext().getMessageHandler().requestDynamicToolsForThreadStart(null,e),th)']
+ ['listTools:e=>e6.getWindowContext().getMessageHandler().requestDynamicToolsForThreadStart(null,e)','listTools:async e=>tv.MTKoverrideMcpToolDescriptions(await e6.getWindowContext().getMessageHandler().requestDynamicToolsForThreadStart(null,e),th)']
 ];
 export function transformMcpCatalogDelivery(source){
  const applied=mcpCatalogBindings.every(([,after])=>source.split(after).length===2);
