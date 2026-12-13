@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1209.41427` / `40556` | 18 default; 19 with Computer Use | Corrected stdio candidate adopted; native send/wait/direct ACK and earlier TinRelay acceptance passed. |
+| macOS ARM64 application | `26.1209.41427` / `40556` | 19 default, 20 with Computer Use | 0.2.43 adopted. Two named chats confirmed 475,000 usable tokens. Messaging and TinRelay passed on 0.2.42. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,8 +40,11 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.42 maintains exact `build40556` profiles, replacing the superseded macOS profile.
+TMTK 0.2.43 maintains exact `build40556` profiles, replacing the superseded macOS profile.
 The stock bundled CLI is `0.177.4`; the local compaction source repair remains inactive.
+The new named-context policy decorates only local cold resumes for exact roster agents, selecting
+a derived per-thread model catalog. Installed-CLI mock tests exercise effective window, model
+switch, resume and compaction behavior. Live qualification covers capacity after restart.
 The actual packaged sender retains its version-gated `retain: true` delegation contract. This is
 not evidence of general unmarked-output retention or handled-input replay correctness.
 

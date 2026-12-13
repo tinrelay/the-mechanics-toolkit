@@ -17,7 +17,8 @@
     "codex-observability",
     "renderer-patch-registry",
     "app-context-override",
-    "safe-start-readiness"
+    "safe-start-readiness",
+    "named-agent-context"
   ],
   "signingIdentity": "-",
   "tinrelay": {

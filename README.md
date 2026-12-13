@@ -21,14 +21,19 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.42` targets macOS Desktop `26.1209.41427` / build `40556`. It preserves the new
+TMTK `0.2.43` targets macOS Desktop `26.1209.41427` / build `40556`. It preserves the
 separate native and renderer archives and verifies both throughout staging and supervised
 replacement. The outgoing task and TinRelay source-turn fixes carry forward, alongside protected
 menus, wait colors, room styling and stable macOS permission identity. The bundled CLI is stock
 `0.177.4`; the local compaction repair remains inactive. Candidate proof and live
 acceptance remain separate.
-The direct Desktop MCP socket rejects locally signed ancestry in the initial adoption. The
-corrected candidate selects the stock bundled app-tools stdio server, preserving its native
+
+[Model context preferences for named agents](patches/named-agent-context/) apply per-model
+limits to exact roster IDs on cold resume. Two existing chats reported 475,000 usable tokens
+after supervised restart. Model selection, reasoning effort and anonymous defaults stay intact.
+
+The direct Desktop MCP socket rejected locally signed ancestry during initial adoption. TMTK
+selects the stock bundled app-tools stdio server, preserving its native
 messaging backend and authorization checks. Normal task messaging has no codex-bridge dependency.
 Outgoing task cards appear live and stay outside collapsed work when the turn settles. Native
 transcript order keeps a reply below the incoming request it follows; cached call IDs alone no
@@ -45,7 +50,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1209.41427`, build `40556` | Corrected stdio candidate adopted; native send/wait/direct ACK and the earlier TinRelay send/return acceptance passed. |
+| macOS ARM64 application | `26.1209.41427`, build `40556` | 0.2.43 adopted with live named-agent capacity verified. Native send/wait/direct ACK and TinRelay send/return passed on 0.2.42. |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |
@@ -75,7 +80,7 @@ consent; ordinary same-identity updates preserve those grants.
 Main-app Screen Recording consent is separate from helper consent. Verified replacement handles
 main-app signer transitions; [stable signing](docs/macos-local-signing.md) explains stale-grant
 repair and capture qualification.
-The default macOS example selects 18 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0242).
+The default macOS example selects 19 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0243).
 
 ## Ordinary use
 
@@ -129,6 +134,7 @@ evidence, configuration, and non-goals.
 | Patch | Effect |
 | --- | --- |
 | [Agent roster](patches/agent-roster/) | Supplies exact runtime task identity and per-agent settings from project-owned roster files. |
+| [Named-agent context](patches/named-agent-context/) | Applies optional per-model capacities to exact named local chats when they cold-resume. |
 | [Dot lifecycle protection](patches/dot-lifecycle-protection/) | Guards opted-in cloud dots against accidental deletion/reboot, without changing their native appearance. |
 | [Runtime JSON reload](patches/runtime-json-reload/) | Applies valid roster changes after save without restarting Codex. |
 | [Task visual palette](patches/task-visual-palette/) | Gives configured tasks stable colors, identity chips, selected-row accents, and optional sigils. |

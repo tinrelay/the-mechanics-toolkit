@@ -22,6 +22,11 @@ const definitions = [
     requires: ["agent-roster"]
   },
   {
+    name: "named-agent-context",
+    script: "patches/named-agent-context/patch.mjs",
+    probe: "test/named-agent-context-packaged.test.mjs"
+  },
+  {
     name: "task-visual-palette",
     script: "patches/task-visual-palette/patch.mjs",
     probe: "test/task-visual-palette.test.mjs",

@@ -1,10 +1,26 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.42` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.43` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.43
+
+Adds the optional-file [named-agent context policy](patches/named-agent-context/) on the current
+macOS Desktop target. Save exact model capacities and roster paths in
+`~/.codex/overrides/named-agent-context.override.json`. The local CLI transport selects a derived
+catalog only when an exact named-agent chat cold-resumes. It never changes model/effort selections,
+anonymous tasks, remote transports or the upstream cache. Missing policy preserves stock behavior.
+
+An isolated installed-CLI fixture verifies a 500,000-token raw / 475,000-token usable target,
+unchanged other-model capacity, model switches, cold resume and automatic compaction. The catalog
+is refreshed from the current cache on cold resume; a loaded chat retains its session snapshot.
+After a supervised restart, check the first new turn's token usage in a named chat. Two existing
+chats reported 475,000 usable tokens on Astra 6.3 High in [macOS qualification](qualification/macos.md).
+Windows and Linux retain their existing profiles and fleets. The macOS example now selects
+19 patches, or 20 with optional Computer Use. No Rust build is needed.
 
 ## 0.2.42
 

@@ -15,6 +15,36 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.43 — named-agent context adoption
+
+Desktop target and stock CLI remain `26.1209.41427` / `40556` and `0.177.4`.
+The new optional-file policy reads exact named identities from configured rosters, derives a
+catalog from the current upstream cache and changes only selected model context capacities.
+It runs on the actual local stdio write owner, preserving request order and recomputing byte
+accounting after decoration. Account-only RPC wrappers are not the chat submission path.
+
+An isolated exact-CLI fixture with a local mock endpoint reports 475,000 usable tokens for a
+500,000 raw window. Another model retains 258,400 usable tokens, switching back restores 475,000,
+and cold resume retains the applied capacity. Automatic compaction stays off at 300k reported
+usage on the expanded model and starts after 460k, beyond its normal 450k threshold. Anonymous
+forks use the default capacity after their own model metadata is resolved. No paid model request,
+live compaction, model pin, privacy setting or running app was changed by those probes.
+
+The signed 20-patch candidate passed composed and post-repack probes, syntax checks, identical
+second application, archive seals and signatures. CLI bytes remain vendor-identical and both
+main/helper signing requirements match the running application. Native/renderer ASAR SHA256:
+`274b239708d98b641002b200aebdc1cb9d8e9a86bf4eb61bd35b34359abc66b1` /
+`3e6d4a2d04412dfc19c103c3321a364f72b5096942419c194f1f490be13f4a4c`.
+Full `npm test`, `npm run check`, policy and real-transport fixture checks passed. Temporary
+vendor extraction and generated protocol schema were removed after staging.
+
+On December 13, 2026, the supervisor installed the candidate and confirmed renderer readiness.
+Both installed archive hashes matched the staged values above. Two existing local chats retained
+`gpt-6.3-astra` and High effort. Their fresh `token_count` events reported
+`info.model_context_window` rising from 258,400 before restart to 475,000 after restart.
+The upstream catalog still specified 272,000 raw tokens. The derived catalog specified 500,000
+with the same 95% usable fraction. Only the isolated fixture exercised automatic compaction.
+
 ## TMTK 0.2.42 — Desktop 40556 adoption
 
 Target: Codex Desktop `26.1209.41427` / build `40556`, with stock bundled CLI `0.177.4`.
