@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild38863} from "../runtime-json-reload/profiles/build38863.mjs";
-import {runBuild38863} from "./profiles/build38863.mjs";
+import {matchesBuild40556} from "../runtime-json-reload/profiles/build40556.mjs";
+import {runBuild40556} from "./profiles/build40556.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -12,8 +12,8 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: agent-roster/patch.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if (matchesBuild38863(root)) {
-  process.stdout.write(`${JSON.stringify(runBuild38863({root, command, rosterHelper}), null, 2)}\n`);
+if (matchesBuild40556(root)) {
+  process.stdout.write(`${JSON.stringify(runBuild40556({root, command, rosterHelper}), null, 2)}\n`);
   process.exit(0);
 }
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {parse} from "acorn";
 
-export function probeAttribution38863(source, helper) {
+export function probeAttribution40556(source, helper) {
   assert.ok(source.includes('MTKcrossTaskState=n("fo2r")') && source.includes('MTKthreadAtoms=n("Biv6")'), "state bindings refer to the actual stock modules");
   assert.ok(source.includes('MTKtitleAtom=MTKthreadAtoms.HX,MTKsourceThreadAtom=MTKthreadAtoms.ok'), "title and source metadata use their stock exports");
   const node = parse(source, {ecmaVersion: "latest"}).body.find(node => node.type === "FunctionDeclaration" && node.id.name === "ti");
@@ -38,5 +38,5 @@ export function probeAttribution38863(source, helper) {
   summary = null;
   result = render(props);
   assert.equal(result.props.label.props.children.at(-1).props.children, title, "missing source metadata does not borrow the receiver's project");
-  console.log("build-38863 cross-task attribution behavior probe passed");
+  console.log("build-40556 cross-task attribution behavior probe passed");
 }

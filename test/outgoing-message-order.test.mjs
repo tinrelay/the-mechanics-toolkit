@@ -36,10 +36,10 @@ for(const final of [{key:'earlier-answer',role:'final',MTKsource:{searchItemId:'
 console.log('outgoing timeline live/settled ordering probe passed');
 
 if (process.argv[2]) {
-  const {receiptOwners38863} = await import('../patches/outgoing-message-receipt/profiles/build38863.mjs');
+  const {receiptOwners40556} = await import('../patches/outgoing-message-receipt/profiles/build40556.mjs');
   const {readRendererModule} = await import('../src/renderer-module.mjs');
   const {parse} = await import('acorn');
-  const owners = receiptOwners38863(process.argv[2]);
+  const owners = receiptOwners40556(process.argv[2]);
   const source = readRendererModule(owners.conversation), turn = readRendererModule(owners.turn);
   const tree = parse(source, {ecmaVersion: 'latest'});
   const hook = tree.body.find(node => node.id?.name === 'MTKuseOutboundTimeline');

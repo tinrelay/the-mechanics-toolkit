@@ -14,8 +14,8 @@ const start = source.indexOf("function MTKnativeAppToolsPeerAuthorizer()");
 const current=source.includes('ey=new tv.kec;ey.add(ee),ey.add(eu)');
 let helperNode;const ast=parse(source,{ecmaVersion:"latest",sourceType:"module"});walk(ast,x=>{if(x.type==="FunctionDeclaration"&&x.id?.name==="MTKnativeAppToolsPeerAuthorizer")helperNode=x});
 const end = helperNode?.end??source.indexOf("async function ", start);
-const owner = current ? "38863" : source.slice(end).match(/^async function ([A-Za-z_$][\w$]*)\(/)?.[1];
-const profiles = {"38863": {authorizer:"rr",addon:"t",socketVar:"i",authParam:"h",devVar:"n"}};
+const owner = current ? "40556" : source.slice(end).match(/^async function ([A-Za-z_$][\w$]*)\(/)?.[1];
+const profiles = {"40556": {authorizer:"rr",addon:"t",socketVar:"i",authParam:"h",devVar:"n"}};
 const profile = Object.hasOwn(profiles, owner) ? profiles[owner] : null;
 assert.ok(profile, "known native app-tools owner");
 assert.ok(start >= 0 && end > start, "localized native app-tools peer helper");
@@ -53,6 +53,15 @@ assert.equal(
 );
 
 if(current){
+ let transportOwner;
+ walk(ast,node=>{if(node.type==='ObjectExpression'&&['pipePath','mcpBinding','verifyingIdentity','dispose'].every(key=>node.properties.some(p=>p.key?.name===key)))transportOwner=node});
+ assert.ok(transportOwner,'the native app-tools transport owner is present');
+ const transport=Function('w','g','return ('+source.slice(transportOwner.start,transportOwner.end)+')')(
+   {pipePath:'/private/native.sock'},{export(){return Buffer.from('identity')}});
+ assert.equal(transport.mcpBinding,null,'Core selects the bundled stdio app-tools transport');
+ assert.equal(transport.pipePath,'/private/native.sock');
+ assert.equal(transport.verifyingIdentity,Buffer.from('identity').toString('base64'));
+ assert.equal(typeof transport.dispose,'function');
  probeNativeBrowserBuilder(source,ast);
  for(const seam of ['async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:i,sessionPipeKey:n,socketPeerAuthorizer:s=MTKnativeAppToolsPeerAuthorizer()})','async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,tX.randomUUID)()}.sock`,socketPeerAuthorizer:r=MTKnativeAppToolsPeerAuthorizer()})','b=await c8({sessionPipeKey:n,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:MTKnativeAppToolsPeerAuthorizer()})'])assert.equal(count(source,seam),1);
  let initializer;walk(ast,node=>{if(node.type==='FunctionExpression'&&source.slice(node.start,node.start+65).startsWith('async function({source:e,codexHome:t})'))initializer=node});assert.ok(initializer);

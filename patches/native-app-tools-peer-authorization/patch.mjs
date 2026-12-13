@@ -41,13 +41,13 @@ function inspectState(value) {
   const redCount = count(value, ownerBefore);
   const greenCount = count(value, ownerAfter);
   verifyStockAuthorization(value);
-  const computerUse = computerUseReplacements(profile);
-  const computerUseRed = computerUse.every(([before, after]) => count(value, before) === 1 && count(value, after) === 0);
+  const replacements = runtimeReplacements(profile);
+  const runtimeRed = replacements.every(([before, after]) => count(value, before) === 1 && count(value, after) === 0);
   // A prefixed helper retains its original function anchor inside the replacement.
-  const computerUseGreen = computerUse.every(([before, after]) =>
+  const runtimeGreen = replacements.every(([before, after]) =>
     count(value, after) === 1 && count(value.replace(after, ""), before) === 0);
-  if (helperCount === 1 && greenCount === 1 && redCount === 0 && computerUseGreen) return "applied";
-  if (helperCount === 0 && greenCount === 0 && redCount === 1 && computerUseRed) return "needs-apply";
+  if (helperCount === 1 && greenCount === 1 && redCount === 0 && runtimeGreen) return "applied";
+  if (helperCount === 0 && greenCount === 0 && redCount === 1 && runtimeRed) return "needs-apply";
   throw new Error(
     `Upstream changed: native app-tools peer seams helper=${helperCount} red=${redCount} green=${greenCount}`
   );
@@ -83,7 +83,7 @@ function patchSource(value) {
     if(count(result,profile.helperAnchor)!==1)throw Error("Upstream changed: native authorizer helper anchor");
     result=result.replace(profile.helperAnchor,()=>helper+profile.helperAnchor);
   }
-  for (const [before, after] of computerUseReplacements(profile)) result = result.replace(before, after);
+  for (const [before, after] of runtimeReplacements(profile)) result = result.replace(before, after);
   return result;
 }
 
@@ -91,10 +91,11 @@ function patchedOwner(owner, authorizer) {
   return owner.replace(`${authorizer}()`, "MTKnativeAppToolsPeerAuthorizer()");
 }
 
-function computerUseReplacements(profile) {
+function runtimeReplacements(profile) {
   return [
     ...(profile.computerUseOwners ?? []).map(before => [before, patchedOwner(before, profile.authorizer)]),
-    ...(profile.computerUseSocket ?? [])
+    ...(profile.computerUseSocket ?? []),
+    ...(profile.mcpTransport ?? [])
   ];
 }
 
@@ -120,6 +121,12 @@ function ownershipProfile(value) {
         'async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:i,sessionPipeKey:n,socketPeerAuthorizer:s=rr()})',
         'async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,tX.randomUUID)()}.sock`,socketPeerAuthorizer:r=rr()})',
         'b=await c8({sessionPipeKey:n,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:rr()})'
+      ],
+      // The direct MCP binding rejects the locally signed Desktop ancestry. Without its
+      // advertisement, stock Core uses the bundled codex_app stdio server instead.
+      mcpTransport: [
+        ['pipePath:w.pipePath,mcpBinding:y?.binding??null,verifyingIdentity:g.export(',
+         'pipePath:w.pipePath,mcpBinding:null,verifyingIdentity:g.export(']
       ],
       computerUseSocket: [
         ['async function({source:e,codexHome:t}){"darwin"===process.platform&&',

@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import {parse} from "acorn";
 import path from "node:path";
 import {readRendererModule} from "../src/renderer-module.mjs";
-import {paletteOwners38863} from "../patches/task-visual-palette/profiles/build38863.mjs";
+import {paletteOwners40556} from "../patches/task-visual-palette/profiles/build40556.mjs";
 
-export function probePendingChatArchive38863(root) {
-  const owners=paletteOwners38863(root);
+export function probePendingChatArchive40556(root) {
+  const owners=paletteOwners40556(root);
   for(const fade of owners.fades)assert.equal(readRendererModule(fade).split('"data-mtk-palette-bottom-fade":!0').length,2,'every independently loadable native fade uses the room color');
   const room=readRendererModule(owners.room),roomNodes=[];
   walk(parse(room,{ecmaVersion:'latest',sourceType:'module'}),node=>{if(node.type==='ConditionalExpression'&&room.slice(node.test.start,node.test.end).includes('x[69]!==C'))roomNodes.push(node)});
@@ -26,7 +26,7 @@ export function probePendingChatArchive38863(root) {
   const marker=footerNodes[0].properties.find(p=>p.key?.value==='data-mtk-palette-bottom-fade');
   assert.ok(marker,'the active composer footer participates in room-color styling');
   assert.equal(Function('return '+footer.slice(marker.value.start,marker.value.end))(),true);
-  const group=readRendererModule(paletteOwners38863(root).group),groupNodes=[];
+  const group=readRendererModule(paletteOwners40556(root).group),groupNodes=[];
   walk(parse(group,{ecmaVersion:"latest",sourceType:"module"}),node=>groupNodes.push(node));
   const groupAction=groupNodes.find(node=>node.type==="FunctionExpression"&&node.params[0]?.type==="ObjectPattern"&&
     node.params[0].properties.some(property=>property.key.name==="selectedThreadKeys"));
@@ -60,7 +60,7 @@ export function probePendingChatArchive38863(root) {
   ],{returnFocusTo:undefined}],"unprotected selections retain native bulk deletion");
 
   let protectedTask=true;
-  const nativeMenu=readRendererModule(paletteOwners38863(root).menus[0]),nativeNodes=[];
+  const nativeMenu=readRendererModule(paletteOwners40556(root).menus[0]),nativeNodes=[];
   walk(parse(nativeMenu,{ecmaVersion:"latest",sourceType:"module"}),node=>nativeNodes.push(node));
   const deletion=nativeNodes.filter(node=>node.type==="FunctionExpression"&&nativeMenu.slice(node.start,node.end).startsWith('function(e,t,{titleMenu:n,historyActions:r})'));
   assert.equal(deletion.length,1,"one shared sidebar/title-menu owner offers permanent deletion");
@@ -85,7 +85,7 @@ export function probePendingChatArchive38863(root) {
     assert.deepEqual(entries,[],"native deletion eligibility is preserved");
     eligible=true;
   }
-  const source=readRendererModule(paletteOwners38863(root).localMenu);
+  const source=readRendererModule(paletteOwners40556(root).localMenu);
   const nodes=[];
   walk(parse(source,{ecmaVersion:"latest",sourceType:"module"}),node=>nodes.push(node));
   const menu=nodes.find(node=>node.type==="ArrayExpression"&&source.slice(node.start,node.end).includes('MTKsidebarArchiveProtected(J)'));
@@ -106,7 +106,7 @@ export function probePendingChatArchive38863(root) {
   const cache=Array(88).fill("cached");cache[87]=1;
   invalidate(cache,1);assert.equal(cache[0],"cached");
   invalidate(cache,2);assert.equal(cache[0],Symbol.for("react.memo_cache_sentinel"));assert.equal(cache[87],2);
-  const remote=readRendererModule(paletteOwners38863(root).remoteActions),remoteNodes=[];
+  const remote=readRendererModule(paletteOwners40556(root).remoteActions),remoteNodes=[];
   walk(parse(remote,{ecmaVersion:"latest",sourceType:"module"}),node=>remoteNodes.push(node));
   const archiveValues=remoteNodes.filter(node=>node.type==="Property"&&node.key.name==="archive"&&
     remote.slice(node.value.start,node.value.end).includes('MTKsidebarArchiveProtected(tA??ew)'));

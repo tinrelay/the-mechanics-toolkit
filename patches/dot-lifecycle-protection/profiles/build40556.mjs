@@ -1,9 +1,9 @@
-import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner38863}from '../../agent-roster/profiles/build38863.mjs';
+import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner40556}from '../../agent-roster/profiles/build40556.mjs';
 const owner=(root,file,id,parameters=['e','t','n'])=>({file:path.join(root,'webview/assets/async',file),id,parameters});
-export function dotOwners38863(root){return{policy:rosterOwner38863(root),deletion:owner(root,'448563.6989a96064.js','tLki'),menus:[owner(root,'832892.4a1e44060a.js','SeWp')],rebootMenus:[owner(root,'832892.4a1e44060a.js','j4fy')],reboot:owner(root,'775336.3c3da1fed2.js','PSog',['e','t','o'])}}
-export function dotHelper38863(helper){return helper.replace('e.query.getData(UC,t)?.id','e.query.getData(MTKdotMetadata,MTKdotNormalize(t))?.id')}
-export function runBuild38863({root,command,helper}){
- const o=dotOwners38863(root),h=dotHelper38863(helper),entries=[];
+export function dotOwners40556(root){return{policy:rosterOwner40556(root),deletion:owner(root,'448563.52dbe3f1e8.js','tLki'),menus:[owner(root,'832892.4a1e44060a.js','SeWp')],rebootMenus:[owner(root,'832892.4a1e44060a.js','j4fy')],reboot:owner(root,'775336.3c3da1fed2.js','PSog',['e','t','o'])}}
+export function dotHelper40556(helper){return helper.replace('e.query.getData(UC,t)?.id','e.query.getData(MTKdotMetadata,MTKdotNormalize(t))?.id')}
+export function runBuild40556({root,command,helper}){
+ const o=dotOwners40556(root),h=dotHelper40556(helper),entries=[];
  const policy=readRendererModule(o.policy),binding=';const MTKdotMetadata=n("TYK1").cloudAeonByThreadId$,MTKdotNormalize=n("meUz").JXB;';
  if(command==='apply'&&!policy.includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze('))throw Error('Dot protection requires roster');
  entries.push({owner:o.policy,source:policy,pairs:[[null,binding+h]]});

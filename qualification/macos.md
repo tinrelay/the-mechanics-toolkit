@@ -15,6 +15,65 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.42 — Desktop 40556 adoption
+
+Target: Codex Desktop `26.1209.41427` / build `40556`, with stock bundled CLI `0.177.4`.
+The production ARM64 appcast lists this newest build, published December 13 00:27:44 UTC.
+The official [vendor ZIP](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1209.41427.zip)
+has length 687848632 and SHA256
+`59bd34ec425dd37eec7e8f586c1c9bae3fc45bd97579d5da3043c1c6a77ba411`.
+Sparkle Ed25519, vendor deep signature, notarization staple and both vendor ASAR seals passed.
+Native ASAR SHA256 `5263f5ab0f2f08a8648e47b3b80adeada62d7718b75d894d4cca9b9044e5e86e`;
+renderer ASAR SHA256 `a2f3c118a012a47870f97351c6d2375cdceff0c477a45e439a3bca4814cb11e1`.
+
+The port traces the new native main module/logger, current chunk owners, roster RPC/projects
+imports and attention atom/host getter. The application root moved from the old minified name;
+a composed regression rejected attaching the bootstrap to that now-unrelated component. The
+profile now pins the actual root, matching scope/memo structure and rendered call site.
+A reasoning-owner parameter was renamed without changing its behavior. The Computer Use helper
+retains the same normalized image and repair; no new permission reset or transport change is made.
+The local compaction repair remains inactive, and no models or local override files are changed.
+
+The complete signed 19-patch candidate passed composed and post-repack behavior probes, changed
+module syntax, byte-identical second application, both ASAR integrity seals, native-package
+preservation and deep signature verification. Candidate native/renderer ASAR SHA256:
+`85f01217662bba37bf2201c23f371ea0371d5619499a493a21a46ac58d282969` /
+`0b0f34b613b4a9f73fa28c8e79f9e39719f7c1971579abe518f7fe2f728350eb`.
+The added-binding audit covers 44 files, 56 changed factories and 237 added imported-member
+uses, with no new unbound names, missing exports or duplicate patch bindings.
+
+Both CLI files remain vendor-identical; the executable reports `0.177.4`. Its nested executable
+SHA256 is `f991064ea7a2557d663c68eacc5767a18cf5022217b7e2e0f3d30babcef99b9a`.
+Main-app and helper designated signing requirements match the working installation. The helper
+normalized stock/repaired image hashes and authorization offsets are unchanged from 0.2.41.
+No new macOS permission exercise is claimed. `npm run check`, `npm test` and repository hygiene
+pass; Linux production DEB/RPM staging fixtures are explicitly skipped on macOS.
+
+Compact receipts are in `.work/frontier-26.1209.41427/`: `download-proof.json`, `vendor.json`,
+`stage.json`, `binding-audit.json` and `final-audit.json`, with the corresponding check/test logs.
+The workbench retains one pristine vendor ZIP and one current signed candidate; temporary vendor
+and probe trees are removed. The superseded campaign retains compact receipts only.
+The initial 40556 candidate was adopted under supervision and opened a real named chat. TinRelay
+send/return, settled ordering and operator visual acceptance passed. Native task messaging did
+not pass: the direct Desktop MCP socket logged `local_plugin_mcp_peer_rejected` with
+`untrusted-code-signing-identity`, leaving the bundled `codex_app` server failed with no tools.
+One bridge fallback submitted a colleague request, but is not native-tool qualification.
+
+An isolated stock CLI/plugin comparison reproduces the handshake failure with the Desktop
+binding and discovers all 60 app tools without it. A supported live MCP refresh did not overcome
+the signature gate. The corrected candidate omits only the direct-binding advertisement, so Core
+selects its stock bundled stdio server. The native signature checks and plugin files remain
+unchanged. The corrected signed fleet passes composed/post-repack probes, reapplication, archive
+seals and signatures; full tests and syntax checks pass. No model or authentication requests were
+used for the isolated comparison.
+
+The corrected candidate was adopted through a second explicitly requested supervised restart.
+Installed native and renderer hashes match the corrected candidate above. The bundled
+`mcp__codex_app` tools are exposed again: a native message was accepted, the named wait succeeded,
+and a direct colleague ACK arrived through task messaging. Both sender and recipient used the
+bundled MCP tools without codex-bridge. That qualifies the transport correction; no new Computer
+Use, Chrome, protected-menu or reasoning-fold exercise is claimed.
+
 ## TMTK 0.2.41 — Desktop 38863 adoption
 
 Target: Codex Desktop `26.1209.22210` / build `38863`, 18 default patches or 19 with optional

@@ -1,10 +1,35 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.41` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.42` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.42
+
+The macOS target advances to Codex Desktop `26.1209.41427` / build `40556`, with stock bundled
+CLI `0.177.4`. Windows and Linux retain their current qualified targets. The local compaction
+source repair stays inactive; no Rust build, model-pin change or local instruction replacement
+is part of this port. Reuse the persistent local signing identity and stage the complete fleet.
+
+This port follows the new native main/logger owner, renderer chunk names, app-root component,
+roster RPC/project imports, attention atom and notification host getter. A composed behavior probe
+caught the old root name being reused by an unrelated component; the current profile pins the
+actual root and its scope/memo contract. The Computer Use helper's normalized executable image
+is byte-identical to the preceding qualified build, so its repair and peer boundary are unchanged.
+
+Qualification found a separate native messaging startup failure: the direct Desktop MCP socket
+rejects locally signed ancestry. The corrected candidate selects the stock bundled `codex_app`
+stdio server by omitting the direct-binding advertisement. No signature rejection is relaxed and
+no codex-bridge dependency is added. The corrected candidate passed supervised adoption and
+native send/wait/direct ACK through the bundled MCP tools; the earlier TinRelay round trip passed.
+
+The signed 19-patch candidate passed composed/post-repack behavior probes, repeat-application,
+archive/signature checks, scope/export audit and the full test suite. Corrected supervised adoption,
+native send/wait/direct ACK and TinRelay send/return acceptance passed. On another installation,
+open a named chat after restart and qualify those paths through completion. Keep appearance,
+manual reasoning folds and protected-menu claims tied to the checks actually performed.
 
 ## 0.2.41
 

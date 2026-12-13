@@ -1,7 +1,7 @@
-import assert from 'node:assert/strict';import{parse}from'acorn';import{readRendererModule}from'../src/renderer-module.mjs';import{probeTranscript38863}from'./tinrelay-transcript-38863.mjs';import{tinrelayOwners38863}from'../patches/tinrelay-pointer-presentation/profiles/build38863.mjs';
-export function probeClassification38863(root,item,acceptance){
- probeTranscript38863(root);
- const o=tinrelayOwners38863(root),shape=(item,kind)=>({item,kind}),identity=e=>e,ordinary={LS:()=>false};
+import assert from 'node:assert/strict';import{parse}from'acorn';import{readRendererModule}from'../src/renderer-module.mjs';import{probeTranscript40556}from'./tinrelay-transcript-40556.mjs';import{tinrelayOwners40556}from'../patches/tinrelay-pointer-presentation/profiles/build40556.mjs';
+export function probeClassification40556(root,item,acceptance){
+ probeTranscript40556(root);
+ const o=tinrelayOwners40556(root),shape=(item,kind)=>({item,kind}),identity=e=>e,ordinary={LS:()=>false};
  const bindings=[{u:shape,d:identity,o:{QY:()=>false,Lp:()=>false}}];
  for(const[index,target]of o.classifiers.entries()){
   const source=readRendererModule(target),nodes=[];walk(parse(source,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(['FunctionDeclaration','FunctionExpression'].includes(n.type)&&source.slice(n.start,n.end).includes('case"exec":return'))nodes.push(n)});const node=nodes.at(-1);assert.ok(node);

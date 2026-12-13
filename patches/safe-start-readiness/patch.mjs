@@ -14,9 +14,9 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
 
 const mainTarget = mainProcessAsset(root);
 let mainSource = fs.readFileSync(mainTarget, "utf8");
-const current38863 = mainSource.includes('ey=new tv.kec;ey.add(ee),ey.add(eu)');
-const rendererTarget = current38863 ? path.join(root,"webview/assets/async/925098.bb78be93a0.js") : uniqueAsset(path.join(root, "webview/assets"), /^app-initial-.*\.js$/);
-const rendererSource = current38863 ? readRendererModule({file:rendererTarget,id:"IzrL",parameters:["e","t","n"]}) : fs.readFileSync(rendererTarget, "utf8");
+const current40556 = mainSource.includes('ey=new tv.kec;ey.add(ee),ey.add(eu)');
+const rendererTarget = current40556 ? path.join(root,"webview/assets/async/925098.04bcbc9e79.js") : uniqueAsset(path.join(root, "webview/assets"), /^app-initial-.*\.js$/);
+const rendererSource = current40556 ? readRendererModule({file:rendererTarget,id:"IzrL",parameters:["e","t","n"]}) : fs.readFileSync(rendererTarget, "utf8");
 let state = inspectState(mainSource, rendererSource);
 
 if (command === "apply" && state === "needs-apply") {
@@ -74,13 +74,13 @@ function patchMain(value, rendererValue) {
 }
 
 function safeStartProfile(value, rendererValue) {
-  if (current38863) {
-    const bootstrap=fs.readFileSync(path.join(root,".vite/build/early-bootstrap-868-c80a8c56aa1c07c1.js"),"utf8");
+  if (current40556) {
+    const bootstrap=fs.readFileSync(path.join(root,".vite/build/early-bootstrap-868-e980d0acd4017e78.js"),"utf8");
     for(const contract of ['33136(e,t,r){"use strict"','Ey:function({browserBackgroundNetworkingDisabled:e=process.argv.some(e=>e.split("=",1)[0]===`--${a.w4}`),markerPath:t=process.env.CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH?.trim(),writeMarker:r=', 'r.d(t,{},{$5:function(']) {
-      if(count(bootstrap,contract)!==1)throw Error("Upstream changed: build-38863 relaunch writer");
+      if(count(bootstrap,contract)!==1)throw Error("Upstream changed: build-40556 relaunch writer");
     }
     for(const contract of ['c=n("GaA7")','[startup][renderer] app routes mounted after','c.appServices.rendererLifecycle?.ready()']) {
-      if(count(rendererValue,contract)!==1)throw Error("Upstream changed: build-38863 primary renderer readiness");
+      if(count(rendererValue,contract)!==1)throw Error("Upstream changed: build-40556 primary renderer readiness");
     }
     const marker='"CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH"',writer='cP.Ey',action=readinessAction(marker,writer);
     return {marker,writer,webpackBootstrap:true,

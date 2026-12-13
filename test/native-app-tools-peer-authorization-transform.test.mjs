@@ -19,6 +19,7 @@ try {
   fs.writeFileSync(latestTarget, [
     'function rr(){let i=false,n=!i&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION;let t7="browser-use-peer-authorization.node",t=rt((0,tc.join)(s,"native",t7));return r=>{let i=1;return null==i?{reason:"missing-socket-file-descriptor"}:t.authorizeSocketPeer(i,n,"app-server"===e)}}',
     'const server=async function({callTool:e,listTools:t,readBrowserAccess:i,getBrowserSessionPipeKey:n,prepareTaskWorkspace:s,assignTaskProject:a,listTaskProjects:o,readTaskThread:l,pipePath:c,token:d,mcpPeerAuthorizer:u,socketPeerAuthorizer:h=rr()}){};',
+    'function appToolsTransport(w,y,g){return{pipePath:w.pipePath,mcpBinding:y?.binding??null,verifyingIdentity:g.export({type:"spki",format:"der"}).toString("base64")}}',
     'const browser=async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:i,sessionPipeKey:n,socketPeerAuthorizer:s=rr()}){};',
     'const services=async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,tX.randomUUID)()}.sock`,socketPeerAuthorizer:r=rr()}){};',
     'async function apps(){let b=await c8({sessionPipeKey:n,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:rr()});}',
@@ -34,6 +35,13 @@ try {
   assert.equal(runToolkit("apply", latestRoot).state, "applied");
   assert.deepEqual(fs.readFileSync(latestTarget), latestOnce);
   const patched = latestOnce.toString();
+  const transportNode = parse(patched,{ecmaVersion:"latest",sourceType:"module"}).body.find(node =>
+    node.type === "FunctionDeclaration" && node.id.name === "appToolsTransport");
+  const makeTransport = Function(patched.slice(transportNode.start,transportNode.end) + ";return appToolsTransport")();
+  const transport = makeTransport({pipePath:"/private/native.sock"},{binding:{id:"app-tools-v1"}},{export(){return Buffer.from("identity")}});
+  assert.equal(transport.mcpBinding,null,"native app tools use the bundled stdio server without advertising the incompatible direct binding");
+  assert.equal(transport.pipePath,"/private/native.sock");
+  assert.equal(transport.verifyingIdentity,Buffer.from("identity").toString("base64"));
   const helper = parse(patched,{ecmaVersion:"latest",sourceType:"module"}).body.find(node =>
     node.type === "FunctionDeclaration" && node.id.name === "MTKnativeAppToolsPeerAuthorizer");
   assert.ok(helper, "the retained native authorizer is executable");

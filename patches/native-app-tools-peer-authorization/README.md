@@ -27,6 +27,13 @@ and Computer Use host-service pipe owners. These use the same native authorizer 
 reject the vendor-signed runtime under a locally signed Codex parent. The native module, stock
 successes, app access policy, and explicit caller-supplied authorizers remain stock owners.
 
+The current Desktop also advertises a direct MCP socket for `codex_app`. Its separate App Server
+signature check rejects the locally signed Desktop ancestry before MCP discovery. This patch
+omits that direct-binding advertisement, so stock Core starts the bundled `codex_app` stdio
+server. The plugin, tool catalog, native task backend and socket authorization checks remain
+upstream-owned. Ordinary task messaging does not require codex-bridge. The unused vendor direct
+listener remains unchanged; it is not made permissive.
+
 The separately packaged macOS Computer Use service has its own signature gate. Its optional
 [service repair](../macos-computer-use-service/README.md) is independent of this JavaScript wrapper.
 

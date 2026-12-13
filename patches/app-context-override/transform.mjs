@@ -2,7 +2,7 @@ import {parse} from 'acorn';
 import {createHash} from 'node:crypto';
 import {instructionNoticeRuntime} from './notice-runtime.mjs';
 
-export const instructionAsset='.vite/build/early-bootstrap-868-c80a8c56aa1c07c1.js';
+export const instructionAsset='.vite/build/early-bootstrap-868-e980d0acd4017e78.js';
 const expressionBefore='${_}';
 const expressionAfter='${MTKappContextFromFile(_)}';
 export const readyBefore='await th.app.whenReady(),';

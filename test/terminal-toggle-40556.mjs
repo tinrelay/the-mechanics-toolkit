@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {parse} from 'acorn';
-import {readRendererModule} from '../src/renderer-module.mjs';import {terminalCommandOwner38863,terminal38863,terminalKeyboardOwners38863} from '../patches/terminal-toggle/profiles/build38863.mjs';
-export function probeTerminal38863(root){
- const catalogs=[readRendererModule(terminalCommandOwner38863(root)),...['early-bootstrap-868-c80a8c56aa1c07c1.js'].map(f=>fs.readFileSync(path.join(root,'.vite/build',f),'utf8'))];
- for(const s of catalogs){assert.equal(s.split(terminal38863.commandAfter).length,2);assert.ok(s.includes('defaultKeybindings:[{key:"Control+`"},{key:"CmdOrCtrl+J"}]'));}
- for(const owner of terminalKeyboardOwners38863(root)){
+import {readRendererModule} from '../src/renderer-module.mjs';import {terminalCommandOwner40556,terminal40556,terminalKeyboardOwners40556} from '../patches/terminal-toggle/profiles/build40556.mjs';
+export function probeTerminal40556(root){
+ const catalogs=[readRendererModule(terminalCommandOwner40556(root)),...['early-bootstrap-868-e980d0acd4017e78.js'].map(f=>fs.readFileSync(path.join(root,'.vite/build',f),'utf8'))];
+ for(const s of catalogs){assert.equal(s.split(terminal40556.commandAfter).length,2);assert.ok(s.includes('defaultKeybindings:[{key:"Control+`"},{key:"CmdOrCtrl+J"}]'));}
+ for(const owner of terminalKeyboardOwners40556(root)){
  const source=readRendererModule(owner);
  const node=parse(source,{ecmaVersion:'latest',sourceType:'module'}).body.find(x=>x.type==='FunctionDeclaration'&&x.id.name===owner.functionName);assert.ok(node);const text=source.slice(node.start,node.end);
  let options,dispatched=0;class Element{};
@@ -16,5 +16,5 @@ export function probeTerminal38863(root){
  assert.equal(dispatched,1);assert.equal(prevented,1);assert.equal(stopped,1);
  options.onKeyDown({target:new Element,defaultPrevented:false,isComposing:true,key:'Process',getModifierState:()=>false});assert.equal(dispatched,1,'IME composition does not toggle');
  }
- console.log('terminal toggle 38863 behavior probe passed');
+ console.log('terminal toggle 40556 behavior probe passed');
 }

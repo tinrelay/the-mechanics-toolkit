@@ -64,6 +64,10 @@ ship should create its own identity; never publish or exchange the private key. 
 app-tools peer-authorization repair remains necessary because a local identity still lacks the
 vendor Team ID.
 
+The current Desktop's direct MCP binding also checks App Server ancestry. TMTK leaves that gate
+intact and omits its binding advertisement, selecting the stock bundled app-tools stdio server.
+Native task messaging therefore does not require an external bridge or a permissive MCP socket.
+
 Anyone holding the private key could sign another `com.openai.codex` bundle that satisfies the same
 local designated requirement. Keep the key non-exportable when practical and protected by the
 login Keychain. To retire the identity, first remove the optional Computer Use service repair
