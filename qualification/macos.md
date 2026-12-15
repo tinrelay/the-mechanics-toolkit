@@ -15,6 +15,66 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.44 — Desktop 41890 adoption
+
+The December 15 production ARM64 feed advanced past the cached 41015 delta to
+[26.1212.32238 / 41890](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1212.32238.zip).
+The 718,810,635-byte ZIP passed Sparkle signature verification against the installed public key.
+The vendor signature, stapled notarization and both stock archive seals verified.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `54780ce75b1cd2ed86891b67bcb59ca0351122580beea4dc45ab193c3c5fd6c8` |
+| Vendor native archive | `2039e630e0478e900e0a8ae00306ef03118d775a2092292279ca840ebbe6f8ca` |
+| Vendor renderer archive | `235a93bc547bab5673e3a369c3ddf5c8d88f3e2315e4e980a76c7419edcd8eae` |
+| Both candidates’ native archive | `ce994f3f06f3a2743109337bbf080be11f98e7012d8f42dc3180d189448b7785` |
+| Both candidates’ renderer archive | `0df80555a1af0be3a4467d03488ea53c93f63b382882ac7454045a71fe69074f` |
+
+The standard 19-patch configuration and the 20-patch upgrade each passed the composed
+and post-repack probes. Reapplication produced identical bytes. The staged app passed strict signature and archive checks.
+The main signing requirement matched the installed app. Both bundled CLI executables
+matched the vendor. The binding audit covered 39 JavaScript files, 51 changed modules
+and 240 added imported-member references, with no new unresolved references, missing
+exports or duplicate injected bindings.
+
+An isolated `0.178.0-alpha.5` App Server with mock responses and the real local write
+path reported 258,400 usable tokens by default and 475,000 on named cold resume.
+The expanded model did not compact at 300k and compacted on the next turn after 460k.
+Switching away and back, anonymous forks and a second cold resume passed. No live
+model request or agent setting change was involved.
+
+**Computer Use upgrade.** The macOS client code in Sky 0.8.6 matches 0.8.5. With the
+new packaged Node client on isolated sockets, the stock 1002552 service closed before
+replying. The preserved 1002408 service answered the IPC-5 version ping. Staging copied
+the complete installed helper without changing its signature. The actual packaged refresh
+function in a temporary profile preserved all 173 files and skipped a second refresh.
+The staged app and helper each match their installed signing requirements.
+
+The 20-patch upgrade defers the vendor helper update. Fresh installs without the
+qualified signed helper cannot use this option. The 19-patch configuration has static
+qualification only.
+
+**Live upgrade on December 15, 2026.** The supervisor installed the 20-patch candidate
+and recorded renderer readiness. Both installed archive hashes matched the staged values.
+The app signature and archive seals verified. All 173 helper files matched across the
+staged, installed and refreshed user-local copies.
+
+- An existing named chat received a native task message and returned a direct ACK after
+  compaction without a resend. This covers one exchange through compaction.
+- A TinRelay self-ping was accepted, returned to the sending chat with the same transmission
+  ID and reached routed state. These checks establish delivery. Visual ordering after
+  activity collapse has separate packaged coverage.
+- Native Computer Use read Chrome’s macOS accessibility tree and captured a window image.
+  The dedicated Chrome extension independently opened a temporary tab and read its page.
+  Both interfaces confirmed the tab was gone after the extension closed it.
+- No new permission prompt appeared during these tests. The capture check covered a
+  single application window. Full-display recording was outside the test.
+
+`npm run check` and `npm test` passed on macOS. Linux production DEB/RPM fixtures
+skipped on this host. Receipts in `.work/frontier-26.1212.32238/` include
+`download-proof.json`, `vendor.json`, `default-stage.json`, `binding-audit.json`,
+`probe-result.json`, `stage.json`, `cua-paired.json`, `cua-refresh.json` and `paired-audit.json`.
+
 ## TMTK 0.2.43 — named-agent context adoption
 
 Desktop target and stock CLI remain `26.1209.41427` / `40556` and `0.177.4`.

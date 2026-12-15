@@ -1,10 +1,29 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.43` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.44` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.44
+
+The macOS port targets `26.1212.32238` / `41890` with the stock `0.178.0-alpha.5` CLI.
+The standard configuration has 19 patches. For an existing installation using the qualified
+Computer Use helper, keep `macos-computer-use-service` selected, reuse the same persistent
+signing identity and add `"preserveInstalledComputerUse": true` to the private macOS
+staging configuration. Leave the working app in `/Applications/ChatGPT.app` during staging.
+
+This upgrade keeps the installed helper and defers its vendor update. It cannot provision
+Computer Use on a fresh installation. If the installed helper or signing identity fails
+verification and Computer Use is required, leave the working app in place. After supervised
+adoption, verify native accessibility and window capture. Test the Chrome extension separately
+by opening, reading and closing a temporary tab. These checks passed on the
+[qualified upgrade](qualification/macos.md) without new permission prompts.
+
+No changes to local roster, model pins or override files are required. Test an existing chat,
+a named wait, task send and return, then check TinRelay card order after activity collapses.
+Review any new instruction notices before carrying local policy forward.
 
 ## 0.2.43
 

@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {mainProcessAsset, mainLoggerOwner} from "../src/main-process-asset.mjs";
 import path from "node:path";
-import {matchesBuild40556, runtimeOwner40556} from "../patches/runtime-json-reload/profiles/build40556.mjs";
+import {matchesBuild41890, runtimeOwner41890} from "../patches/runtime-json-reload/profiles/build41890.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: runtime-json-reload.test.mjs EXTRACTED_ASAR_ROOT");
 const assets = path.join(root, "webview/assets");
 const mainDirectory = path.join(root, ".vite/build");
-const moduleOwner = matchesBuild40556(root) ? runtimeOwner40556(root) : null;
+const moduleOwner = matchesBuild41890(root) ? runtimeOwner41890(root) : null;
 const renderer = moduleOwner?.file ?? rendererFile(assets);
 const main = mainProcessAsset(root);
 const rendererSource = moduleOwner == null ? fs.readFileSync(renderer, "utf8") : readRendererModule(moduleOwner);
@@ -99,7 +99,8 @@ assert.deepEqual(serialized, [{ initial: true }, { initial: false }],
 
 const mainStart = mainSource.indexOf('const MTKruntimeJsonFs=');
 const mainOwner = mainLoggerOwner(mainSource);
-const mainEnd = mainOwner.index;
+const nextHelper = mainSource.indexOf("const MTKoutboundReceiptContract=", mainStart);
+const mainEnd = nextHelper > mainStart ? Math.min(mainOwner.index, nextHelper) : mainOwner.index;
 assert.ok(mainStart >= 0 && mainEnd > mainStart, "main helper boundary");
 const mainHelper = mainSource.slice(mainStart, mainEnd);
 const watchCallbacks = new Map();
@@ -170,7 +171,7 @@ assert.equal(closeCount, 2);
 assert.ok(mainSource.includes('case`mtk-runtime-json-watch`:MTKstartRuntimeJsonWatch(e,this.windowManager,t.roots);break'));
 assert.ok(
   new RegExp(`${rendererTerminator.groups.bus}=[$A-Z_a-z][$\\w]*\\.getInstance\\(\\),MTKinstallRuntimeJsonReload\\(\\),`).test(rendererSource) ||
-  (moduleOwner != null && rendererSource.includes('s.initialize(),MTKinstallRuntimeJsonReload(),c.d(a,{},{JX:function(e,a,c){')) ||
+  (moduleOwner != null && rendererSource.includes('s.initialize(),MTKinstallRuntimeJsonReload(),c.d(a,{},{J:function(e,a,c){')) ||
   rendererSource.includes("MTKinstallRuntimeJsonReload();export{"),
   "runtime reload installs after the host bus is available"
 );

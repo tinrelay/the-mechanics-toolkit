@@ -24,13 +24,26 @@ separate owners. A changed local signing identity may require the operator to gr
 again. The transform does not grant or reset privacy permissions; supervised adoption handles
 the stale-grant transition described below.
 
+## Upgrade with an existing signed helper
+
+For the current [macOS upgrade](../../qualification/macos.md), enable
+`"preserveInstalledComputerUse": true` in the private staging configuration with this patch
+selected. Staging copies the entire previously qualified signed bundle from the installed
+ChatGPT app. It checks the client and helper images, signatures, file contents, modes and
+main-app signing requirement. The incoming vendor helper stays unchanged in the pristine
+package. This option defers that helper update and requires an existing qualified installation.
+
+The application still refreshes its user-local helper normally. Matching signing requirements
+allow the supervisor to leave existing grants alone. The retained service keeps its existing
+peer policy. No socket permissions or macOS settings change during staging.
+
 ## Staging
 
 Add `macos-computer-use-service` to an explicit macOS toolkit configuration alongside
 `native-app-tools-peer-authorization`, with a persistent certificate in `signingIdentity`.
 Ad-hoc (`-`) signing is refused because its build-specific requirement would repeatedly invalidate
 privacy grants. Reuse the same local certificate across updates. The supplied app must be a disposable staged application.
-The patch re-signs only its bundled helper with the configuration's `signingIdentity`; ordinary
+For the earlier native repair, the patch re-signs the helper with the configured identity. Ordinary
 macOS staging signs and verifies the containing application afterward. The default example does
 not opt into this security-policy relaxation.
 
@@ -62,6 +75,7 @@ socket: stock parent authorization rejects the vendor Node client under local an
 answers its version ping, while an unsigned Python client still cannot connect. A real Computer
 Use inventory has also succeeded with the repaired service. Browser acceptance and macOS privacy
 access remain distinct live checks.
-The current [macOS receipt](../../qualification/macos.md) records a same-certificate Desktop/helper
-upgrade followed by a native Chrome accessibility read without another consent flow. This does
-not qualify screenshots or the separate browser-provider path.
+The current [macOS receipt](../../qualification/macos.md) covers the upgrade with the
+preserved helper. Native accessibility, window capture and the separate Chrome extension
+tab test passed without new permission prompts. The newer vendor helper remains unqualified
+for the locally signed app.

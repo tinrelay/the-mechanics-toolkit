@@ -21,18 +21,24 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.43` targets macOS Desktop `26.1209.41427` / build `40556`. It preserves the
-separate native and renderer archives and verifies both throughout staging and supervised
+TMTK `0.2.44` targets macOS Desktop `26.1212.32238` / build `41890`. Both the
+19-patch example and the 20-patch upgrade with [Computer Use](patches/macos-computer-use-service/)
+passed signed staging. The latter keeps the previously qualified helper from the installed
+app and requires the same local signing identity. The 20-patch upgrade passed supervised
+adoption and live messaging, Computer Use and Chrome checks.
+
+This port verifies the separate native and renderer archives throughout staging and supervised
 replacement. The outgoing task and TinRelay source-turn fixes carry forward, alongside protected
 menus, wait colors, room styling and stable macOS permission identity. The bundled CLI is stock
-`0.177.4`; the local compaction repair remains inactive. Candidate proof and live
+`0.178.0-alpha.5`. The local compaction repair remains inactive. Candidate proof and live
 acceptance remain separate.
 
 [Model context preferences for named agents](patches/named-agent-context/) apply per-model
 limits to exact roster IDs on cold resume. Two existing chats reported 475,000 usable tokens
-after supervised restart. Model selection, reasoning effort and anonymous defaults stay intact.
+after supervised restart on 40556. Build 41890 passed the isolated CLI capacity check.
+Model selection, reasoning effort and anonymous defaults stay intact.
 
-The direct Desktop MCP socket rejected locally signed ancestry during initial adoption. TMTK
+On 40556 the direct Desktop MCP socket rejected locally signed ancestry during initial adoption. TMTK
 selects the stock bundled app-tools stdio server, preserving its native
 messaging backend and authorization checks. Normal task messaging has no codex-bridge dependency.
 Outgoing task cards appear live and stay outside collapsed work when the turn settles. Native
@@ -50,7 +56,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1209.41427`, build `40556` | 0.2.43 adopted with live named-agent capacity verified. Native send/wait/direct ACK and TinRelay send/return passed on 0.2.42. |
+| macOS ARM64 application | `26.1212.32238`, build `41890` | Both stages verified. The 20-patch upgrade passed [live checks](qualification/macos.md). |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |
@@ -70,17 +76,14 @@ An `active` patch is maintained on the current branch. That does not mean it is 
 or compatible with an unnamed build. See [platform compatibility](docs/platform-compatibility.md)
 before porting or adopting a candidate.
 
-The optional macOS Computer Use repair preserves the existing helper permission identity. Its
-current private-socket probe accepts vendor Node and rejects unsigned clients; native accessibility
-and dedicated Chrome create/read/close retain evidence from the preceding accepted build; neither
-has a new live result for this release. Protected-menu behavior has packaged probes; manual
-menu checks remain pending.
-The optional native repair requires a persistent local signing certificate and first-transition macOS
-consent; ordinary same-identity updates preserve those grants.
+The new Computer Use client completed a private version handshake with the preserved
+helper. The vendor helper closed the same connection before replying. After the upgrade,
+native accessibility and window capture worked without new permission prompts. The Chrome
+extension separately opened, read and closed a temporary tab.
 Main-app Screen Recording consent is separate from helper consent. Verified replacement handles
 main-app signer transitions; [stable signing](docs/macos-local-signing.md) explains stale-grant
 repair and capture qualification.
-The default macOS example selects 19 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0243).
+The default macOS example selects 19 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0244).
 
 ## Ordinary use
 

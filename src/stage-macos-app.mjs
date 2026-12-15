@@ -34,9 +34,14 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
   const repository = path.resolve(repositoryRoot);
   const asar = path.join(repository, "node_modules/.bin/asar");
   requireFile(asar, "repository-local asar CLI; run npm install");
-  const config = readToolkitConfig(configFile);
+  const config = readToolkitConfig(configFile, {platformKeys: ["preserveInstalledComputerUse"]});
   const signingIdentity = configuredSigningIdentity(config);
   const selected = selectedPatches(config.enabledPatches);
+  const computerUse = selected.some(definition => definition.name === "macos-computer-use-service");
+  if (config.preserveInstalledComputerUse !== undefined &&
+      (config.preserveInstalledComputerUse !== true || !computerUse)) {
+    throw new Error("preserveInstalledComputerUse requires true and the macos-computer-use-service patch");
+  }
   const hasAsarPatches = selected.some(definition => definition.scope === "asar");
   validatePaths(source, destination);
 
@@ -135,8 +140,12 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
       }
     }
     run("/usr/bin/codesign", ["--force", "--sign", signingIdentity, destination]);
-    if (selected.some(definition => definition.name === "macos-computer-use-service")) {
+    if (computerUse) {
       validateMainAppSigningRequirement(signingRequirement(destination));
+      if (config.preserveInstalledComputerUse &&
+          signingRequirement(destination) !== signingRequirement("/Applications/ChatGPT.app")) {
+        throw new Error("Preserving Computer Use requires the installed application's signing identity");
+      }
     }
 
     const finalInspection = inspectAppBundle(destination);
@@ -182,6 +191,7 @@ export function stageMacosApp({sourceApp, destinationApp, configPath, repository
       candidate: {app: destination, asarSha256: finalInspection.archive.sha256,
         ...(finalInspection.rendererArchive == null ? {} : {rendererAsarSha256:finalInspection.rendererArchive.sha256})},
       patches: finalChecks.map(result => result.name),
+      ...(config.preserveInstalledComputerUse ? {computerUse: "preserved-installed-helper"} : {}),
       changedTargets: targets,
       invalidatedCodeCaches,
       secondApplyByteIdentical: true,

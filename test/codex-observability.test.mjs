@@ -24,12 +24,12 @@ try {
       "production main process contains one observability bridge");
     assert.equal(suppliedSource.split(".add(await MTKobserveStart(").length - 1, 1,
       "production main process starts one observability bridge at app readiness");
-    if(suppliedSource.includes('ey=new tv.kec;ey.add(ee),ey.add(eu)')){
-      const startup=suppliedSource.match(/eg\("main app\.whenReady resolved",eb\),[A-Za-z_$][\w$]*\.add\(await MTKobserveStart\(th\.webContents\)\)/)?.[0];
+    if(suppliedSource.includes('ey=new tT.k;ey.add(ee),ey.add(eu)')){
+      const startup=suppliedSource.match(/em\("main app\.whenReady resolved",eb\),[A-Za-z_$][\w$]*\.add\(await MTKobserveStart\(tk\.webContents\)\)/)?.[0];
       assert.ok(startup,"the observer follows the stock ready log");
       const events=[],disposer={add:value=>events.push(value)},webContents={};
       const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
-      await AsyncFunction('eg','eb','ey','th','MTKobserveStart',startup)(()=>{},0,disposer,{webContents},async actual=>{assert.equal(actual,webContents);return 'observer'});
+      await AsyncFunction('em','eb','ey','tk','MTKobserveStart',startup)(()=>{},0,disposer,{webContents},async actual=>{assert.equal(actual,webContents);return 'observer'});
       assert.deepEqual(events,['observer'],"the actual startup expression uses the lifecycle disposer, not another bound local");
     }
   }

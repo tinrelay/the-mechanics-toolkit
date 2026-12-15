@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1209.41427` / `40556` | 19 default, 20 with Computer Use | 0.2.43 adopted. Two named chats confirmed 475,000 usable tokens. Messaging and TinRelay passed on 0.2.42. |
+| macOS ARM64 application | `26.1212.32238` / `41890` | 19 default, 20 with preserved Computer Use | Both signed stages passed. The 20-patch upgrade passed supervised adoption, messaging, native window capture and Chrome control. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,39 +40,27 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.43 maintains exact `build40556` profiles, replacing the superseded macOS profile.
-The stock bundled CLI is `0.177.4`; the local compaction source repair remains inactive.
-The new named-context policy decorates only local cold resumes for exact roster agents, selecting
-a derived per-thread model catalog. Installed-CLI mock tests exercise effective window, model
-switch, resume and compaction behavior. Live qualification covers capacity after restart.
-The actual packaged sender retains its version-gated `retain: true` delegation contract. This is
-not evidence of general unmarked-output retention or handled-input replay correctness.
+TMTK 0.2.44 targets build `41890` with the stock `0.178.0-alpha.5` CLI. The signed
+standard macOS stage passed all 19 selected checks, including repacked probes, byte-identical
+reapplication, archive integrity and native dependency checks. The 20-patch upgrade also passed with
+the previously qualified Computer Use helper. The new client completed its version handshake
+with that helper. The new vendor helper remains unqualified under local signing.
+Only the upgrade retaining the existing helper was exercised live.
 
-Native main/startup, shared instruction utilities, renderer application root, chat rooms, message
-projection, menus and disclosure owners moved. Exact profiles follow those owners. New native MCP
-token/peer checks remain intact. Local app-context and tool-description overrides keep their
-whole-block/literal replacement, snapshot and individual-OK semantics; the new bundled app text
-has a changed fingerprint. Upstream section slots do not replace the local whole-block contract.
+The desktop instruction builder and catalog callbacks now share the main startup module.
+The hot roster, room palette, protected menus, named waits and manual reasoning folds follow
+the new renderer owners. A turn subscribes to native item details for task sends and TinRelay
+commands independently of whether a collapsed activity child mounts. Native transcript order
+still determines task-card placement. The stdio route for local task messaging remains in place.
 
-The direct Desktop MCP binding rejects locally signed ancestry. The corrected native peer patch
-omits its advertisement and selects the stock bundled stdio server; it neither relaxes that
-signature gate nor adds a codex-bridge dependency. Isolated CLI discovery reproduces failure with
-the binding and all 60 app tools without it. Corrected adoption and native send/wait/direct ACK
-subsequently passed through the bundled app-tools MCP server, without codex-bridge.
+The isolated CLI fixture verified named context capacity, model switches, cold resume and
+automatic compaction. The packaged sender retains its version-gated `retain: true` delegation
+contract. General unmarked-output retention and handled-input replay remain separate questions.
+The local compaction repair remains inactive.
 
-Packaged behavior probes exercise native client hydration, sender identity, live and settled receipts in native
-transcript order, named waits outside collapse, TinRelay canonical transcript/stdout hydration and ordering,
-resolved room identity, protected deletion/archive, instruction notices and reasoning manual folds.
-The corrected incoming radio hook targets native delegation rather than scheduled messages; an
-actual-component regression covers full deliveries, null-author routes and legacy pointers.
-Reasoning's disclosure memo also follows live default-policy changes. The optional native helper
-retains the preceding qualified executable image and authorization offsets; signer identity is stable.
-
-The [macOS runbook](../qualification/macos.md) owns the exact current package, signed-stage proof,
-completed adoption and bounded live qualification. Earlier-build acceptance is historical evidence, not
-build40556 proof. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md)
-retain their existing exact targets and receipts. The current macOS receipt records composed/post-repack probes, reapplication, archive seals,
-signatures, native preservation and the scope/export audit. Staging, adoption and live qualification remain separate. No application replacement, privacy reset or history mutation belongs to static porting.
+The [macOS runbook](../qualification/macos.md) records the signed stages and live upgrade
+separately. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md)
+retain their existing exact targets and receipts.
 
 ## Extraction rule
 

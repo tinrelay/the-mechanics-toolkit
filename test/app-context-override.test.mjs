@@ -19,31 +19,35 @@ walk(bootstrapTree,n=>{if(n.type==='Property'&&[78335,89477,86697].includes(n.ke
 assert.equal(externals.get(78335),require('node:crypto'));
 assert.equal(externals.get(89477),fs);
 assert.equal(externals.get(86697),path);
-assert.ok(startup.includes('tv=r(57335)')&&startup.includes('th=r(4482)'),'startup uses the packaged native utility and Electron bindings');
-const ready='await th.app.whenReady(),tv.MTKcheckAppContextDefaults(th),';
+assert.ok(startup.includes('tT=r(4217)')&&startup.includes('tk=r(4482)'),'startup uses the packaged native utility and Electron bindings');
+const ready='await tk.app.whenReady(),MTKcheckAppContextDefaults(tk),';
 assert.equal(startup.split(ready).length,2,'one app-ready notice call');
 const order=[],dialogToken={};
-const start=Function('return Object.getPrototypeOf(async function(){}).constructor')()('th','tv','return ('+ready+'"continued")');
+const start=Function('return Object.getPrototypeOf(async function(){}).constructor')()('tk','MTKcheckAppContextDefaults','return ('+ready+'"continued")');
 const electronToken={app:{async whenReady(){order.push('ready')}},BrowserWindow:dialogToken};
-assert.equal(await start(electronToken,{MTKcheckAppContextDefaults(native){assert.equal(native,electronToken);order.push('notice');return new Promise(()=>{})}}),'continued','an open notice does not block startup');
+assert.equal(await start(electronToken,function(native){assert.equal(native,electronToken);order.push('notice');return new Promise(()=>{})}),'continued','an open notice does not block startup');
 assert.deepEqual(order,['ready','notice']);
 
 let factory;
-walk(tree,n=>{if(n.type==='Property'&&n.key?.value===57335)factory=n.value});
+walk(tree,n=>{if(n.type==='Property'&&n.key?.value===63102)factory=n.value});
 assert.ok(factory,'actual packaged instruction owner');
 const declarations=factory.body.body,functions=new Map(declarations.filter(n=>n.type==='FunctionDeclaration').map(n=>[n.id.name,n]));
 assert.ok(functions.has('MTKappContextFromFile'),'the packaged builder must read the local override');
 await probeInstructionNotice(functions,n=>source.slice(n.start,n.end));
 const variables=new Map(declarations.filter(n=>n.type==='VariableDeclaration').flatMap(n=>n.declarations).map(n=>[n.id.name,n.init]));
 const text=n=>source.slice(n.start,n.end),literal=n=>Function('return ('+text(n)+')')();
-const values=Object.fromEntries(['rz'].map(k=>[k,literal(variables.get(k))]));
-values.rQ=literal(functions.get('rQ'));
+const values=Object.fromEntries(['iH'].map(k=>[k,literal(variables.get(k))]));
+let channel;
+walk(bootstrapTree,n=>{if(n.type==='Property'&&n.key?.value===18747)channel=n.value});
+assert.ok(channel,'packaged instruction joiner');
+values.i$={};
+Function('e','t','n','(function'+bootstrap.slice(channel.start,channel.end)+')(e,t,n)')({},values.i$,{d:(t,_,values)=>Object.assign(t,values)});
 const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'tmtk-app-context-'));
 try{
-  values.MTKoverrideCrypto=externals.get(78335);values.MTKoverrideFs=externals.get(89477);values.MTKoverridePath=externals.get(86697);values.MTKoverrideHome={D:()=>scratch};values.console={warn(){}};values.MTKtoolDescriptionNotices=new Set;values.MTKshowInstructionNotice=(native,notice)=>native.showMessageBox(notice);
+  values.MTKoverrideCrypto=externals.get(78335);values.MTKoverrideFs=externals.get(89477);values.MTKoverridePath=externals.get(86697);values.MTKoverrideHome={wl:()=>scratch};values.console={warn(){}};values.MTKtoolDescriptionNotices=new Set;values.MTKshowInstructionNotice=(native,notice)=>native.showMessageBox(notice);
   const helper=['MTKappContextWrite','MTKappContextFromFile','MTKcheckAppContextDefaults','MTKtoolDescriptionHash','MTKtoolDescriptionFromFile','MTKtoolDescriptionNotice','MTKoverrideMcpToolDescriptions'].map(k=>text(functions.get(k))).join('\n');
-  const api=Function(...Object.keys(values),helper+'\n'+text(functions.get('rq'))+';return {build:rq,notice:MTKcheckAppContextDefaults,catalog:MTKoverrideMcpToolDescriptions};')(...Object.values(values));
-  const nativeText=text(functions.get('rq')).replace('${MTKappContextFromFile(_)}','${_}');
+  const api=Function(...Object.keys(values),helper+'\n'+text(functions.get('iz'))+';return {build:iz,notice:MTKcheckAppContextDefaults,catalog:MTKoverrideMcpToolDescriptions};')(...Object.values(values));
+  const nativeText=text(functions.get('iz')).replace('${MTKappContextFromFile(t)}','${t}');
   const native=Function(...Object.keys(values),'return ('+nativeText+')')(...Object.values(values));
   const custom=path.join(scratch,'overrides','app-context.override.md'),snapshot=path.join(scratch,'overrides','app-context.default.md');
   fs.writeFileSync(path.join(scratch,'app-context.md'),'Obsolete root file; the only supported directory is overrides.');
@@ -113,7 +117,7 @@ try{
   const providers=[];const handler={async requestDynamicToolsForThreadStart(...args){providers.push(args);return catalog}};
   for(const[before,after]of mcpCatalogBindings){assert.equal(startup.split(after).length,2,'real packaged delivery callback is patched');assert.equal(startup.includes(before),false);
     const receiver={messageHandler:handler},e0={getWindowContext:()=>({getMessageHandler:()=>handler})};
-    const deliver=Function('tv','th','e6','e','return ({'+after+'}).listTools').call(receiver,{MTKoverrideMcpToolDescriptions:api.catalog},toolDialog,e0,'host');
+    const deliver=Function('MTKoverrideMcpToolDescriptions','tk','e8','e','return ({'+after+'}).listTools').call(receiver,api.catalog,toolDialog,e0,'host');
     const result=await deliver('all');assert.equal(result[0].tools[0].description,literalOverride,'actual local and forwarded MCP catalogs deliver the replacement');
   }
   assert.deepEqual(providers,[[null,'all',{hostId:'host',featureOverrides:null,mode:'default',threadStartKind:'all'}],[null,'all']]);

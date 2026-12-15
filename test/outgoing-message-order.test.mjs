@@ -36,10 +36,10 @@ for(const final of [{key:'earlier-answer',role:'final',MTKsource:{searchItemId:'
 console.log('outgoing timeline live/settled ordering probe passed');
 
 if (process.argv[2]) {
-  const {receiptOwners40556} = await import('../patches/outgoing-message-receipt/profiles/build40556.mjs');
+  const {receiptOwners41890} = await import('../patches/outgoing-message-receipt/profiles/build41890.mjs');
   const {readRendererModule} = await import('../src/renderer-module.mjs');
   const {parse} = await import('acorn');
-  const owners = receiptOwners40556(process.argv[2]);
+  const owners = receiptOwners41890(process.argv[2]);
   const source = readRendererModule(owners.conversation), turn = readRendererModule(owners.turn);
   const tree = parse(source, {ecmaVersion: 'latest'});
   const hook = tree.body.find(node => node.id?.name === 'MTKuseOutboundTimeline');
@@ -52,7 +52,7 @@ if (process.argv[2]) {
   assert.deepEqual(actualMerge([{key:'answer',role:'final',MTKsource:{searchItemId:'answer'}},lateRequest],{items:[send('late-send')],order:['answer','late-request','late-send']},item=>item).map(row=>row.key),['answer','late-request','mtk-outgoing-late-send'],'the injected helper keeps a later reply after its request, even after an earlier final answer');
 
   assert.ok(turn.includes('MTKoutboundTimeline=MTKuseOutboundTimeline('));
-  assert.ok(turn.includes('rE=MTKmergeOutboundTimelineRows(rc.slice(),MTKoutboundTimeline),rO=rc.length'));
-  assert.ok(turn.includes('...l,MTKsource:n,node:t'), 'native incoming rows retain transcript identity for ordering');
+  assert.ok(turn.includes('rz=MTKmergeOutboundTimelineRows(rx.slice(),MTKoutboundTimeline),r$=rx.length'));
+  assert.ok(turn.includes('...s,MTKsource:n,node:t'), 'native incoming rows retain transcript identity for ordering');
   console.log('packaged outgoing timeline ownership probe passed');
 }

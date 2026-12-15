@@ -114,25 +114,25 @@ function ownerFor(profile, defaultAuthorizer) {
 function ownershipProfile(value) {
   const profiles = [
     {
-      owner: "", authorizer: "rr", helperAnchor: "function rr(){",
+      owner: "", authorizer: "rR", helperAnchor: "function rR(){",
       ownerPrefix: "callTool:e,listTools:t,readBrowserAccess:i,getBrowserSessionPipeKey:n,prepareTaskWorkspace:s,assignTaskProject:a,listTaskProjects:o,readTaskThread:l,pipePath:c,token:d,mcpPeerAuthorizer:u,socketPeerAuthorizer:h=",
-      contracts: ['n=!i&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION', 't=rt((0,tc.join)(s,"native",t7))', 't7="browser-use-peer-authorization.node"', 't.authorizeSocketPeer(i,n,"app-server"===e)', 'dynamic_app_tools_peer_rejected', 'reason:"missing-socket-file-descriptor"}:t.authorizeSocketPeer', 'u={enabled:l,command:s?.command??process.execPath,args:s?.args??[]', '...a?{args:[...s.args,"--require-browser-access"]}:{},env:function'],
+      contracts: ['n=!i&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION', 't=rT((0,tb.join)(s,"native",rE))', 'rE="browser-use-peer-authorization.node"', 't.authorizeSocketPeer(i,n,"app-server"===e)', 'dynamic_app_tools_peer_rejected', 'reason:"missing-socket-file-descriptor"}:t.authorizeSocketPeer', 'u={enabled:l,command:s?.command??process.execPath,args:s?.args??[]', '...a?{args:[...s.args,"--require-browser-access"]}:{},env:function'],
       computerUseOwners: [
-        'async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:i,sessionPipeKey:n,socketPeerAuthorizer:s=rr()})',
-        'async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,tX.randomUUID)()}.sock`,socketPeerAuthorizer:r=rr()})',
-        'b=await c8({sessionPipeKey:n,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:rr()})'
+        'async function({apiImpl:e,nativePipeDirectory:t,maxOutgoingFrameBytes:r=0x4000000,pipePath:i,sessionPipeKey:n,socketPeerAuthorizer:s=rR()})',
+        'async function({services:e,pipePath:t=`/tmp/codex-host-services-${(0,rb.randomUUID)()}.sock`,socketPeerAuthorizer:r=rR()})',
+        'b=await dX({sessionPipeKey:n,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:rR()})'
       ],
       // The direct MCP binding rejects the locally signed Desktop ancestry. Without its
       // advertisement, stock Core uses the bundled codex_app stdio server instead.
       mcpTransport: [
-        ['pipePath:w.pipePath,mcpBinding:y?.binding??null,verifyingIdentity:g.export(',
-         'pipePath:w.pipePath,mcpBinding:null,verifyingIdentity:g.export(']
+        ['pipePath:w.pipePath,mcpBinding:y?.binding??null,verifyingIdentity:m.export(',
+         'pipePath:w.pipePath,mcpBinding:null,verifyingIdentity:m.export(']
       ],
       computerUseSocket: [
         ['async function({source:e,codexHome:t}){"darwin"===process.platform&&',
-         'async function({source:e,codexHome:t}){if("darwin"===process.platform&&!process.env[s7]?.trim()){let r=td().join(t,"computer-use","tmtk-ipc");await tP().mkdir(r,{recursive:!0,mode:448}),await tP().chmod(r,448),process.env[s7]=td().join(r,"computeruse.sock")}"darwin"===process.platform&&'],
-        ['serviceNativePipePath:"darwin"===g.platform&&p?rB().env[s7]:null',
-         'serviceNativePipePath:"darwin"===g.platform?(rB().env[s7]?.trim()||td().join(r,"computer-use","tmtk-ipc","computeruse.sock")):null']
+         'async function({source:e,codexHome:t}){if("darwin"===process.platform&&!process.env[aq]?.trim()){let r=tv().join(t,"computer-use","tmtk-ipc");await t2().mkdir(r,{recursive:!0,mode:448}),await t2().chmod(r,448),process.env[aq]=tv().join(r,"computeruse.sock")}"darwin"===process.platform&&'],
+        ['serviceNativePipePath:"darwin"===m.platform&&p?is().env[aq]:null',
+         'serviceNativePipePath:"darwin"===m.platform?(is().env[aq]?.trim()||tv().join(r,"computer-use","tmtk-ipc","computeruse.sock")):null']
       ]
     }
   ];

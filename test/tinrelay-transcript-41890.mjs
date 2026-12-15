@@ -1,18 +1,19 @@
 import assert from 'node:assert/strict';
 import {parse} from 'acorn';
 import {readRendererModule} from '../src/renderer-module.mjs';
-import {tinrelayOwners40556} from '../patches/tinrelay-pointer-presentation/profiles/build40556.mjs';
+import {tinrelayOwners41890} from '../patches/tinrelay-pointer-presentation/profiles/build41890.mjs';
 
-export function probeTranscript40556(root){
- const source=readRendererModule(tinrelayOwners40556(root).renderer),ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+export function probeTranscript41890(root){
+ const source=readRendererModule(tinrelayOwners41890(root).renderer),ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
  const names=['MTKtinrelayTranscriptCommand','MTKtinrelayCaptureSourceTurn','MTKtinrelayCaptureTurn','MTKtinrelayOutgoingAcceptance'];
  const functions=names.map(name=>{const node=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===name);assert.ok(node,'native transcript capture exists: '+name);return source.slice(node.start,node.end)}).join('');
  const accepted={state:'accepted',sender_ship:'source-ship',recipient_ship:'target-ship',transmission_id:'12345678-1234-4234-8234-123456789abc'};
  const command={type:'commandExecution',id:'radio-command',status:'completed',command:'/bin/zsh -lc "tinrelay --ship source-ship send vera@target-ship"',exitCode:0};
  let detailOpen=false;const releases=[],lookups=[],seen={current:new Set},effects=[];
- const transcript={bn(_scope,key){assert.deepEqual(key,{hostId:'local',threadId:'source',entityKey:'turn:actual-history-key',itemId:'radio-command'});detailOpen=true;return()=>releases.push(key.itemId)}};
- const hooks={gh:()=>scope,_U:(_atom,key)=>{assert.deepEqual(key,{hostId:'local',threadId:'source',entityKey:'turn:actual-history-key'});return[null,api.map({...command,...detailOpen?{aggregatedOutput:JSON.stringify(accepted)+'\n'}:{}}),null]}};
- const scope={},atom={},react={useRef:()=>seen,useEffect:(f,deps)=>{f.deps=deps;effects.push(f)}},bus={dispatchMessage:(type,payload)=>lookups.push({type,payload})};
+ const transcript={Q:Symbol("detail reader")};
+ const scope={watch(fn){let key;fn({get(atom,value){assert.equal(atom,transcript.Q);key=value}});assert.deepEqual(key,{hostId:'local',threadId:'source',entityKey:'turn:actual-history-key',itemId:'radio-command'});detailOpen=true;return()=>releases.push(key.itemId)}};
+ const hooks={g:()=>scope,_:(_atom,key)=>{assert.deepEqual(key,{hostId:'local',threadId:'source',entityKey:'turn:actual-history-key'});return[null,api.map({...command,...detailOpen?{aggregatedOutput:JSON.stringify(accepted)+'\n'}:{}}),null]}};
+ const atom={},react={useRef:()=>seen,useEffect:(f,deps)=>{f.deps=deps;effects.push(f)}},bus={dispatchMessage:(type,payload)=>lookups.push({type,payload})};
  const api=Function('MTKtinrelayTranscript','MTKtinrelayTranscriptHooks','MTKtinrelayTranscriptScope','MTKtinrelayTranscriptCommands','MTKtinrelayReact','MTKtinrelayBus','MTKtinrelayOutgoingAnchorState','crypto',functions+';return{map:MTKtinrelayTranscriptCommand,capture:MTKtinrelayCaptureSourceTurn};')(transcript,hooks,scope,atom,react,bus,()=>({records:new Map}),{randomUUID:()=> 'request'});
  const props={conversationId:'source',turnId:'source-turn',hostId:'local',historyEntityKey:'turn:actual-history-key'};
  assert.notEqual(api.map(command),null,'the actual shell-quoted native command can request deferred stdout');

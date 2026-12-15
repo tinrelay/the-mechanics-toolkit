@@ -20,12 +20,12 @@ export function MTKoutboundTranscriptSend(item) {
 
 export function MTKuseOutboundTimeline({conversationId, turnId, hostId = 'local', historyEntityKey, items}) {
   const react = MTKOutboundReceiptReact;
-  const scope = MTKoutboundTranscriptHooks.gh(MTKoutboundTranscriptScope);
+  const scope = MTKoutboundTranscriptHooks.g(MTKoutboundTranscriptScope);
   const key = react.useMemo(() => historyEntityKey == null ? null :
     {hostId, threadId: conversationId, entityKey: historyEntityKey},
     [hostId, conversationId, historyEntityKey]);
-  const projected = MTKoutboundTranscriptHooks._U(MTKoutboundTranscriptSends, key);
-  const order = MTKoutboundTranscriptHooks._U(MTKoutboundTranscript.hm, key);
+  const projected = MTKoutboundTranscriptHooks._(MTKoutboundTranscriptSends, key);
+  const order = MTKoutboundTranscriptHooks._(MTKoutboundTranscript.h, key);
   const calls = new Map;
   for (const item of [...items ?? [], ...projected ?? []]) {
     if (MTKisOutboundTaskCall(item)) calls.set(item.callId, item);
@@ -33,8 +33,11 @@ export function MTKuseOutboundTimeline({conversationId, turnId, hostId = 'local'
   const retainedIds = JSON.stringify([...calls.keys()]);
   react.useEffect(() => {
     if (key == null) return;
-    const releases = JSON.parse(retainedIds).map(itemId => MTKoutboundTranscript.bn(scope, {...key, itemId}));
-    return () => { for (const release of releases) release(); };
+    const ids = JSON.parse(retainedIds);
+    if (ids.length === 0) return;
+    return scope.watch(({get}) => {
+      for (const itemId of ids) get(MTKoutboundTranscript.Q, {...key, itemId});
+    });
   }, [scope, key, retainedIds]);
   const state = MTKoutboundReceiptState(conversationId);
   const [saved, setSaved] = react.useState(() => MTKoutboundReceiptValues(state));
@@ -100,5 +103,5 @@ export function timelineHelpers() {
   return ';const MTKoutboundTranscript=n("RzUI"),MTKoutboundTranscriptHooks=n("fo2r"),MTKoutboundTranscriptScope=n("OWtl").u;' +
     [MTKisOutboundTaskCall, MTKoutboundTranscriptSend, MTKoutboundItemId,
       MTKuseOutboundTimeline, MTKmergeOutboundTimelineRows].map(fn => fn.toString()).join(';') +
-    ';const MTKoutboundTranscriptSends=MTKoutboundTranscript.ez(e=>e==="dynamicToolCall"||e==="mcpToolCall",MTKoutboundTranscriptSend);';
+    ';const MTKoutboundTranscriptSends=MTKoutboundTranscript.e(e=>e==="dynamicToolCall"||e==="mcpToolCall",MTKoutboundTranscriptSend);';
 }

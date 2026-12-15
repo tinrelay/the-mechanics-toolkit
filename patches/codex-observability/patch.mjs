@@ -60,11 +60,11 @@ function patchMain(value) {
 }
 
 function mainProfile(value) {
-  if (value.includes('ey=new tv.kec;ey.add(ee),ey.add(eu)')) {
-    for(const contract of ['ey=new tv.kec;ey.add(ee),ey.add(eu)', 'await th.app.whenReady(),', 'eg("main app.whenReady resolved",eb)']) {
-      if(count(value,contract)!==1)throw Error("Upstream changed: build-40556 app-ready owner");
+  if (value.includes('ey=new tT.k;ey.add(ee),ey.add(eu)')) {
+    for(const contract of ['ey=new tT.k;ey.add(ee),ey.add(eu)', 'await tk.app.whenReady(),', 'em("main app.whenReady resolved",eb)']) {
+      if(count(value,contract)!==1)throw Error("Upstream changed: build-41890 app-ready owner");
     }
-    return {helperOwner:mainLoggerOwner(value)[0],startup:'eg("main app.whenReady resolved",eb)',electron:"th",disposers:"ey"};
+    return {helperOwner:mainLoggerOwner(value)[0],startup:'em("main app.whenReady resolved",eb)',electron:"tk",disposers:"ey"};
   }
 
   const id = "[$A-Z_a-z][$\\w]*";
