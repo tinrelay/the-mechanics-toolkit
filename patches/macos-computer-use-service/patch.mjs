@@ -74,7 +74,7 @@ process.stdout.write(JSON.stringify({state, targets: preserve ? Object.keys(tree
 function preserveState(image) {
   const build = run("/usr/bin/plutil", ["-extract", "CFBundleVersion", "raw", "-o", "-", path.join(root, "Contents/Info.plist")]).trim();
   const client = path.join(path.dirname(helper), "dist/project/cua/sky_js/src/targets/mac");
-  if (build !== "41890" ||
+  if (build !== "42895" ||
       sha256File(path.join(client, "client.js")) !== "25acfeedfd8379c0392d38e97128045f1091f731cb0c3f66fe91b4503eb783bb" ||
       sha256File(path.join(client, "native-pipe.js")) !== "f81a86fec0d6de57660464dc2858c12a239d98eb8ace3801f0d460d731cf45e2") {
     throw new Error("Unqualified Computer Use client for installed-helper preservation");

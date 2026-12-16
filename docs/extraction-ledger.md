@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1212.32238` / `41890` | 19 default, 20 with preserved Computer Use | Both signed stages passed. The 20-patch upgrade passed supervised adoption, messaging, native window capture and Chrome control. |
+| macOS ARM64 application | `26.1212.42035` / `42895` | 19 default, 20 with preserved Computer Use | 20-patch upgrade adopted. Messaging, named context, native capture and Chrome control passed. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,12 +40,12 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.44 targets build `41890` with the stock `0.178.0-alpha.5` CLI. The signed
-standard macOS stage passed all 19 selected checks, including repacked probes, byte-identical
-reapplication, archive integrity and native dependency checks. The 20-patch upgrade also passed with
-the previously qualified Computer Use helper. The new client completed its version handshake
-with that helper. The new vendor helper remains unqualified under local signing.
-Only the upgrade retaining the existing helper was exercised live.
+TMTK 0.2.45 targets build `42895` with the stock `0.178.0-alpha.5` CLI. The 20-patch
+macOS upgrade passed composed probes, byte-identical reapplication, signed repack and
+post-repack verification. The preserved helper answered the new Node client’s version
+ping. The vendor helper closed the connection. The supervised upgrade retained the
+qualified helper and passed native accessibility, window capture and separate Chrome
+extension checks. The 19-patch example was not separately staged for this release.
 
 The desktop instruction builder and catalog callbacks now share the main startup module.
 The hot roster, room palette, protected menus, named waits and manual reasoning folds follow
@@ -53,12 +53,12 @@ the new renderer owners. A turn subscribes to native item details for task sends
 commands independently of whether a collapsed activity child mounts. Native transcript order
 still determines task-card placement. The stdio route for local task messaging remains in place.
 
-The isolated CLI fixture verified named context capacity, model switches, cold resume and
-automatic compaction. The packaged sender retains its version-gated `retain: true` delegation
+A resumed named chat reported 475,000 usable tokens after adoption. The isolated CLI
+fixture verified model switches, cold resume and automatic compaction. The packaged sender retains its version-gated `retain: true` delegation
 contract. General unmarked-output retention and handled-input replay remain separate questions.
 The local compaction repair remains inactive.
 
-The [macOS runbook](../qualification/macos.md) records the signed stages and live upgrade
+The [macOS runbook](../qualification/macos.md) records the signed stage and live upgrade
 separately. [Windows](../qualification/windows.md) and [Linux](../qualification/linux.md)
 retain their existing exact targets and receipts.
 

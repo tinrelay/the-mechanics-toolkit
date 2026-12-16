@@ -4,12 +4,12 @@ import fs from "node:fs";
 import {mainProcessAsset} from "../src/main-process-asset.mjs";
 import path from "node:path";
 
-import {matchesBuild41890} from "../patches/runtime-json-reload/profiles/build41890.mjs";
-import {probeRegistry41890} from "./renderer-patch-registry-41890.mjs";
+import {matchesBuild42895} from "../patches/runtime-json-reload/profiles/build42895.mjs";
+import {probeRegistry42895} from "./renderer-patch-registry-42895.mjs";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: renderer-patch-registry.test.mjs EXTRACTED_ASAR_ROOT");
 
-if(matchesBuild41890(root)){probeRegistry41890(root);process.exit(0);}
+if(matchesBuild42895(root)){probeRegistry42895(root);process.exit(0);}
 const assets = path.join(root, "webview/assets");
 const files = fs.readdirSync(assets).filter(name => name.endsWith(".js")).map(name => path.join(assets, name));
 const appInitial = unique(files.filter(file => /^app-initial-.*\.js$/.test(path.basename(file))), "app-initial asset");

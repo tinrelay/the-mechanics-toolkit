@@ -1,20 +1,20 @@
 #!/usr/bin/env node
-import {probeDelegationRetention41890} from './delegation-retention-41890.mjs';
+import {probeDelegationRetention42895} from './delegation-retention-42895.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {linuxBuild10954} from "../patches/cross-task-attribution/profiles/linux.mjs";
-import {matchesBuild41890} from "../patches/runtime-json-reload/profiles/build41890.mjs";
-import {attributionOwner41890} from "../patches/cross-task-attribution/profiles/build41890.mjs";
+import {matchesBuild42895} from "../patches/runtime-json-reload/profiles/build42895.mjs";
+import {attributionOwner42895} from "../patches/cross-task-attribution/profiles/build42895.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
-import {probeAttribution41890} from "./cross-task-attribution-41890.mjs";
+import {probeAttribution42895} from "./cross-task-attribution-42895.mjs";
 
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: cross-task-attribution.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const moduleOwner = matchesBuild41890(root) ? attributionOwner41890(root) : null;
-if(moduleOwner)probeDelegationRetention41890(root);
+const moduleOwner = matchesBuild42895(root) ? attributionOwner42895(root) : null;
+if(moduleOwner)probeDelegationRetention42895(root);
 const owners = moduleOwner != null ? [path.relative(assets, moduleOwner.file)] : fs.readdirSync(assets).filter(name => {
   if (!name.endsWith(".js")) return false;
   const source = fs.readFileSync(path.join(assets, name), "utf8");
@@ -75,7 +75,7 @@ assert.ok(api.MTKdelegatedBubbleStyle.backgroundColor.includes("interactive-bg-a
   "unmapped delegation keeps the existing semantic accent fallback");
 
 if (moduleOwner != null) {
-  probeAttribution41890(source, helper);
+  probeAttribution42895(source, helper);
   process.exit(0);
 }
 

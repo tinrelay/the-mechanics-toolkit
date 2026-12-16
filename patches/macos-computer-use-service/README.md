@@ -75,7 +75,8 @@ socket: stock parent authorization rejects the vendor Node client under local an
 answers its version ping, while an unsigned Python client still cannot connect. A real Computer
 Use inventory has also succeeded with the repaired service. Browser acceptance and macOS privacy
 access remain distinct live checks.
-The current [macOS receipt](../../qualification/macos.md) covers the upgrade with the
+
+The current [live macOS receipt](../../qualification/macos.md) covers the upgrade with the
 preserved helper. Native accessibility, window capture and the separate Chrome extension
 tab test passed without new permission prompts. The newer vendor helper remains unqualified
 for the locally signed app.

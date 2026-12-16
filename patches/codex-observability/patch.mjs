@@ -62,7 +62,7 @@ function patchMain(value) {
 function mainProfile(value) {
   if (value.includes('ey=new tT.k;ey.add(ee),ey.add(eu)')) {
     for(const contract of ['ey=new tT.k;ey.add(ee),ey.add(eu)', 'await tk.app.whenReady(),', 'em("main app.whenReady resolved",eb)']) {
-      if(count(value,contract)!==1)throw Error("Upstream changed: build-41890 app-ready owner");
+      if(count(value,contract)!==1)throw Error("Upstream changed: build-42895 app-ready owner");
     }
     return {helperOwner:mainLoggerOwner(value)[0],startup:'em("main app.whenReady resolved",eb)',electron:"tk",disposers:"ey"};
   }

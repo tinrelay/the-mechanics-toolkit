@@ -3,7 +3,7 @@ import {parse} from "acorn";
 import path from "node:path";
 import {readRendererModule} from "../src/renderer-module.mjs";
 
-export function probeUnifiedReasoning41890(root) {
+export function probeUnifiedReasoning42895(root) {
   const read=(file,id)=>readRendererModule({file:path.join(root,"webview/assets/async",file),id,parameters:["e","t","n"]});
   const source=read("984686.ea0aec3ee4.js","bF3z"),nodes=[];
   walk(parse(source,{ecmaVersion:"latest"}),node=>nodes.push(node));

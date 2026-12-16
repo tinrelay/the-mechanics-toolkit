@@ -4,15 +4,15 @@ import fs from "node:fs";
 import {mainProcessAsset} from "../src/main-process-asset.mjs";
 import path from "node:path";
 
-import {matchesBuild41890} from "../patches/runtime-json-reload/profiles/build41890.mjs";
-import {tinrelayOwners41890} from "../patches/tinrelay-pointer-presentation/profiles/build41890.mjs";
+import {matchesBuild42895} from "../patches/runtime-json-reload/profiles/build42895.mjs";
+import {tinrelayOwners42895} from "../patches/tinrelay-pointer-presentation/profiles/build42895.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 import {parse} from "acorn";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: tinrelay-pointer-presentation.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const current=matchesBuild41890(root), moduleOwners=current?tinrelayOwners41890(root):null;
+const current=matchesBuild42895(root), moduleOwners=current?tinrelayOwners42895(root):null;
 const renderer = current?moduleOwners.renderer.file:unique(fs.readdirSync(assets).filter(name =>
   /^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/.test(name)
 ).map(name => path.join(assets, name)), "delegated message renderer");

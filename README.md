@@ -21,11 +21,11 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.44` targets macOS Desktop `26.1212.32238` / build `41890`. Both the
-19-patch example and the 20-patch upgrade with [Computer Use](patches/macos-computer-use-service/)
-passed signed staging. The latter keeps the previously qualified helper from the installed
-app and requires the same local signing identity. The 20-patch upgrade passed supervised
-adoption and live messaging, Computer Use and Chrome checks.
+TMTK `0.2.45` targets macOS Desktop `26.1212.42035` / build `42895`.
+The 20-patch upgrade keeps the [Computer Use helper](patches/macos-computer-use-service/)
+from an existing qualified installation and requires the same local signing identity.
+The signed upgrade passed supervised adoption, native task messaging, TinRelay,
+Computer Use and Chrome extension checks.
 
 This port verifies the separate native and renderer archives throughout staging and supervised
 replacement. The outgoing task and TinRelay source-turn fixes carry forward, alongside protected
@@ -34,8 +34,9 @@ menus, wait colors, room styling and stable macOS permission identity. The bundl
 acceptance remain separate.
 
 [Model context preferences for named agents](patches/named-agent-context/) apply per-model
-limits to exact roster IDs on cold resume. Two existing chats reported 475,000 usable tokens
-after supervised restart on 40556. Build 41890 passed the isolated CLI capacity check.
+limits to exact roster IDs on cold resume. After the upgrade to 42895, an existing named
+chat on Astra 6.3 High reported 475,000 usable tokens. The isolated fixture also verified
+automatic compaction with the expanded window.
 Model selection, reasoning effort and anonymous defaults stay intact.
 
 On 40556 the direct Desktop MCP socket rejected locally signed ancestry during initial adoption. TMTK
@@ -56,7 +57,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1212.32238`, build `41890` | Both stages verified. The 20-patch upgrade passed [live checks](qualification/macos.md). |
+| macOS ARM64 application | `26.1212.42035`, build `42895` | [20-patch upgrade verified live](qualification/macos.md). |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |
@@ -76,14 +77,14 @@ An `active` patch is maintained on the current branch. That does not mean it is 
 or compatible with an unnamed build. See [platform compatibility](docs/platform-compatibility.md)
 before porting or adopting a candidate.
 
-The new Computer Use client completed a private version handshake with the preserved
-helper. The vendor helper closed the same connection before replying. After the upgrade,
-native accessibility and window capture worked without new permission prompts. The Chrome
-extension separately opened, read and closed a temporary tab.
+The new build’s Node client completed the private Computer Use handshake with the
+preserved helper. The vendor helper closed the connection before replying. After
+adoption, native accessibility, window capture and Chrome extension tab control worked
+without new permission prompts.
 Main-app Screen Recording consent is separate from helper consent. Verified replacement handles
 main-app signer transitions; [stable signing](docs/macos-local-signing.md) explains stale-grant
 repair and capture qualification.
-The default macOS example selects 19 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0244).
+The default macOS example selects 19 patches and keeps the stock CLI. See [upgrading](UPGRADING.md#0245).
 
 ## Ordinary use
 

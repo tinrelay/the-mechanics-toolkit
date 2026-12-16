@@ -1,11 +1,11 @@
 import path from 'node:path';
 import {readRendererModule,writeRendererModule} from '../../../src/renderer-module.mjs';
-export const waitOwners41890=root=>[{file:path.join(root,'webview/assets/async/990214.450152bf79.js'),id:'sw5F',parameters:['e','t','n']}];
-export const waitProfiles41890=[{loader:'n',namespace:'o.P',genericRender:'z',icon:'N',jsx:'r',container:'u.F',classNames:'(0,i.A)',spinner:'m.N',iconFunction:'N',summaryWrapper:'b.o',normalize:'(0,I.uL)',hostBridge:'C.O',routeFlag:'(()=>false)',newRoute:'(0,I.cb)',oldRoute:'(0,I.cb)',sendTool:'w.v'}];
-export function runBuild41890({root,command,buildHelper}){
- const owners=waitOwners41890(root),targets=[];let states=[];
+export const waitOwners42895=root=>[{file:path.join(root,'webview/assets/async/990214.450152bf79.js'),id:'sw5F',parameters:['e','t','n']}];
+export const waitProfiles42895=[{loader:'n',namespace:'o.P',genericRender:'z',icon:'N',jsx:'r',container:'u.F',classNames:'(0,i.A)',spinner:'m.N',iconFunction:'N',summaryWrapper:'b.o',normalize:'(0,I.uL)',hostBridge:'C.O',routeFlag:'(()=>false)',newRoute:'(0,I.cb)',oldRoute:'(0,I.cb)',sendTool:'w.v'}];
+export function runBuild42895({root,command,buildHelper}){
+ const owners=waitOwners42895(root),targets=[];let states=[];
  for(let index=0;index<owners.length;index++){
-  const owner=owners[index],p=waitProfiles41890[index];let source=readRendererModule(owner);
+  const owner=owners[index],p=waitProfiles42895[index];let source=readRendererModule(owner);
   const entry=`{namespace:${p.namespace},render:${p.genericRender},renderAgentActivityIcon:${p.icon},tool:${p.sendTool}}`;
   const receiptEntry=`{namespace:${p.namespace},persistentInCollapsedConversation:!0,render:MTKrenderOutboundMessage,renderAgentActivityIcon:${p.icon},standaloneInConversation:!0,tool:${p.sendTool}}`;
   const sendEntry=source.includes(entry)?entry:receiptEntry;

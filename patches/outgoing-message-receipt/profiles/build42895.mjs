@@ -1,9 +1,9 @@
 import {parse} from 'acorn';
 import {timelineHelpers} from '../timeline.mjs';
-import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners41890,waitProfiles41890}from '../../wait-thread-roster/profiles/build41890.mjs';import{attributionOwner41890}from '../../cross-task-attribution/profiles/build41890.mjs';import{reasoningOwners41890}from '../../reasoning-retention/profiles/build41890.mjs';
-export function receiptOwners41890(root){return{send:waitOwners41890(root),conversation:attributionOwner41890(root),dynamic:{file:path.join(root,'webview/assets/async/984686.ea0aec3ee4.js'),id:'FeeC',parameters:['e','t','n']},turn:reasoningOwners41890(root).turn,projection:{file:path.join(root,'webview/assets/async/785732.dc176e03e0.js'),id:'FkWE',parameters:['e','t','n']}}}
-export function runBuild41890({root,command,buildHelper,conversationHelpers,mainHelpers,currentMainHandlers}){
- const o=receiptOwners41890(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
+import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners42895,waitProfiles42895}from '../../wait-thread-roster/profiles/build42895.mjs';import{attributionOwner42895}from '../../cross-task-attribution/profiles/build42895.mjs';import{reasoningOwners42895}from '../../reasoning-retention/profiles/build42895.mjs';
+export function receiptOwners42895(root){return{send:waitOwners42895(root),conversation:attributionOwner42895(root),dynamic:{file:path.join(root,'webview/assets/async/984686.ea0aec3ee4.js'),id:'FeeC',parameters:['e','t','n']},turn:reasoningOwners42895(root).turn,projection:{file:path.join(root,'webview/assets/async/785732.d12e4064ba.js'),id:'FkWE',parameters:['e','t','n']}}}
+export function runBuild42895({root,command,buildHelper,conversationHelpers,mainHelpers,currentMainHandlers}){
+ const o=receiptOwners42895(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
  const nativeActions=readRendererModule({file:o.conversation.file,id:'BvPt',parameters:['e','t','n']});
  one(readRendererModule(o.conversation),'eT=n("BvPt")');one(nativeActions,'m:()=>nF');
  for(const prop of ['copyText:L,getCopyText:E','onFork:q,sentAtMs:B,threadId:K','trailingActions:et,renderUsedSkillsDetails:en,actionRowRef:ea'])one(nativeActions,prop);
@@ -11,7 +11,7 @@ export function runBuild41890({root,command,buildHelper,conversationHelpers,main
  for(const contract of ['n.d(t,{m:()=>C})','C.Root=S','C.Content=b','C.Trigger=P','disableHoverableContent:!n'])one(hover,contract);
  const projection=readRendererModule(o.projection);for(const s of['type:"dynamic-tool-call",callId:t.id,namespace:t.namespace,tool:t.tool,arguments:t.arguments,success:"failed"!==t.status&&t.success',"u.contentItems="])one(projection,s);
  for(const[index,target]of o.send.entries()){
-  const p=waitProfiles41890[index],send={jsx:'MTKoutboundJsx',genericRender:'MTKoutboundGeneric',normalize:'MTKoutboundNormalize',hostBridge:'MTKoutboundBus',routeFlag:'MTKoutboundRouteFlag',newRoute:'MTKoutboundNewRoute',oldRoute:'MTKoutboundOldRoute'};
+  const p=waitProfiles42895[index],send={jsx:'MTKoutboundJsx',genericRender:'MTKoutboundGeneric',normalize:'MTKoutboundNormalize',hostBridge:'MTKoutboundBus',routeFlag:'MTKoutboundRouteFlag',newRoute:'MTKoutboundNewRoute',oldRoute:'MTKoutboundOldRoute'};
   let helper=buildHelper(send,true,false,undefined,true);
   const before='let r=n.hostId==null||n.hostId==="local"?MTKoutboundLocalThreadKey(n.threadId):MTKoutboundRemoteThreadKey(n.threadId),i=t.get(MTKoutboundTaskAtom,r),';
   one(helper,before);helper=helper.replace(before,()=> 'let r=MTKoutboundUseTitle(MTKoutboundThreadAtom,{hostId:n.hostId??"local",threadId:n.threadId}),i=r==null?null:{kind:"local",summary:r.summary},');

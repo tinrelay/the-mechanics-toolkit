@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild41890} from "../runtime-json-reload/profiles/build41890.mjs";
-import {runBuild41890} from "./profiles/build41890.mjs";
+import {matchesBuild42895} from "../runtime-json-reload/profiles/build42895.mjs";
+import {runBuild42895} from "./profiles/build42895.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -34,8 +34,8 @@ const build9647Component = {
   ]
 };
 
-if (matchesBuild41890(root)) {
-  process.stdout.write(`${JSON.stringify(runBuild41890({root, command, currentHelper, attributionLabel}), null, 2)}\n`);
+if (matchesBuild42895(root)) {
+  process.stdout.write(`${JSON.stringify(runBuild42895({root, command, currentHelper, attributionLabel}), null, 2)}\n`);
   process.exit(0);
 }
 

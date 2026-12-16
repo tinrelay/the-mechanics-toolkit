@@ -1,9 +1,9 @@
-import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner41890}from '../../agent-roster/profiles/build41890.mjs';
-export const attentionRow41890=root=>({file:path.join(root,'webview/assets/async/471129.661820120b.js'),id:'GnPs',parameters:['e','t','n']});
-export const attention41890={
-  "suffix": "41890",
+import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner42895}from '../../agent-roster/profiles/build42895.mjs';
+export const attentionRow42895=root=>({file:path.join(root,'webview/assets/async/471129.661820120b.js'),id:'GnPs',parameters:['e','t','n']});
+export const attention42895={
+  "suffix": "42895",
   "appRootBefore": "function bH(){MTKuseAgentRoster();",
-  "appRootAfter": "function bH(){MTKuseAttentionBootstrap41890();MTKuseAgentRoster();",
+  "appRootAfter": "function bH(){MTKuseAttentionBootstrap42895();MTKuseAgentRoster();",
   "scopeAfter": "R.g(U.u)",
   "react": "p",
   "decoder": "MTKattentionDecode",
@@ -13,11 +13,11 @@ export const attention41890={
   "atomAfter": "me=tn.l(U.u,(e,{get:t})=>e.derived$(null,()=>{t(MTKattentionPolicyAtom);let",
   "dockBefore": "l=\"work\"===t(dm.l)?lE.F({cloudThreadsAllowed:t(f8),localThreadsAllowed:lE.s(t(ts.K)),threadKeys:i}):i;return n.unreadRunCount+",
   "notificationBefore": "event:\"turn-completed\",includeReadyResult:!0,listener:n}),function(t,a,r){var i;",
-  "notificationAfter": "event:\"turn-completed\",includeReadyResult:!0,listener:n}),function(t,a,r){if(MTKattentionIgnored41890(mT.W(a),t.conversationId))return;var i;",
+  "notificationAfter": "event:\"turn-completed\",includeReadyResult:!0,listener:n}),function(t,a,r){if(MTKattentionIgnored42895(mT.W(a),t.conversationId))return;var i;",
   "primaryOwner": "function eK(e){",
   "primaryReact": "u",
   "titleBefore": "nD=nj?\"loading\":nK,nG=",
-  "titleAfter": "MTKattentionIgnoredForTask=MTKuseTaskAttention41890(ez,eZ),nD=nj?\"loading\":nK,nG=",
+  "titleAfter": "MTKattentionIgnoredForTask=MTKuseTaskAttention42895(ez,eZ),nD=nj?\"loading\":nK,nG=",
   "pristinePrimary": [
     "nG=!nV&&(tL??!0===nb)",
     "hasUnreadTurn:!nV&&!0===nb"
@@ -27,10 +27,10 @@ export const attention41890={
     "hasUnreadTurn:!MTKattentionIgnoredForTask&&!nV&&!0===nb"
   ]
 };
-attention41890.dockAfter=attention41890.dockBefore.replace(";return n.unreadRunCount+", ";l=l.filter(e=>!MTKattentionIgnoredThread41890(t,e));return n.unreadRunCount+");
-export function runBuild41890({root,command,patchProfile}){
+attention42895.dockAfter=attention42895.dockBefore.replace(";return n.unreadRunCount+", ";l=l.filter(e=>!MTKattentionIgnoredThread42895(t,e));return n.unreadRunCount+");
+export function runBuild42895({root,command,patchProfile}){
  const decoder=readRendererModule({file:path.join(root,'webview/assets/async/829970.1c7f37542e.js'),id:'d6Ff',parameters:['e','t','n']});one(decoder,"W:s,g:l,z:a");one(decoder,"return{kind:\"local\",key:a(n),threadId:n}");
- const app=rosterOwner41890(root),row=attentionRow41890(root);let source=readRendererModule(app),primary=readRendererModule(row);const p=attention41890;
+ const app=rosterOwner42895(root),row=attentionRow42895(root);let source=readRendererModule(app),primary=readRendererModule(row);const p=attention42895;
  if(command==='check'&&!source.includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze(')){
   for(const fragment of ['function bH(){let ',p.atomBefore,p.dockBefore,p.notificationBefore,"let h=mT.W(a),p=x(t.conversationId,a)"])one(source,fragment);
   for(const fragment of[p.primaryOwner,p.titleBefore,...p.pristinePrimary])one(primary,fragment);

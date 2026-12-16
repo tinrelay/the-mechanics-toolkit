@@ -15,6 +15,64 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.45 — Desktop 42895 adoption
+
+The December 16 production ARM64 feed advanced past the cached 42668 delta to
+[26.1212.42035 / 42895](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1212.42035.zip).
+The 719,001,886-byte ZIP passed Sparkle signature verification with the installed public
+key. The vendor app passed strict signature, stapled notarization and both archive checks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `aa2f69b873cb77fb5923325e4d74a68b2c59fac11f445a6e9a2705bb90670052` |
+| Vendor native archive | `b34a0c6e552833415cd901146c1ebc071048aa08bbedcc8d33e262be3b936761` |
+| Vendor renderer archive | `ed8e7132aa47a860e43e399caabc6ecdd2b9ea936f2966f8eb0658079e280dca` |
+| 20-patch candidate native archive | `5199760508d163be159c3aa08df5bcf399cb84a8a859202ecb58f3d30283c895` |
+| 20-patch candidate renderer archive | `320bf1cc10d403587d559c959dcc599c931480924d83270e261e41f6e83521ac` |
+
+Compared with the preceding vendor package, all 289 native-archive JavaScript files
+matched. The renderer changed four directly patched asset names and one additional test
+dependency. The update preserves the existing patch behavior. The binding audit covered
+39 JavaScript files, 51 changed modules and 240 added import references. It found no new
+unbound names, missing exports or duplicate injected bindings.
+
+The CLI wrapper and nested executable match the preceding stock `0.178.0-alpha.5`.
+The isolated local App Server fixture verified 258,400 usable tokens by default and
+475,000 for a named Astra chat on cold resume. Model switching and anonymous forks
+preserved the expected capacities. Automatic compaction stayed off at 300k and ran
+on the next turn after 460k reported usage.
+
+The bundled Node executable changed. On isolated sockets its version ping returned
+IPC-5 with the preserved 1002408 helper. The vendor 1002552 helper closed before
+replying. All 173 helper files matched the installed and user-local copies. Both
+signing requirements matched the running installation. This path requires an
+existing qualified helper and defers the vendor helper update.
+
+The selected 20-patch upgrade passed signed staging, post-repack probes and
+byte-identical reapplication. The staged CLI and Node executables matched the vendor.
+`npm run check` and `npm test` passed on macOS. Linux production DEB and RPM staging
+fixtures skipped on this host. The 19-patch example was not separately staged.
+
+**Live upgrade on December 16, 2026.** The supervisor installed the 20-patch candidate
+over build 41890 and recorded renderer readiness 18.4 seconds after launch. The
+installed signature and archive seals verified. Both archive hashes matched the
+candidate above. All 173 helper files matched across the staged, installed and
+user-local copies.
+
+- A resumed named chat retained `gpt-6.3-astra` at High effort and reported 475,000
+  usable tokens in a fresh usage event. Only the isolated fixture exercised compaction.
+- A native task message reached an existing colleague. The wait observed that turn
+  in progress, and a direct task-message ACK arrived without a resend.
+- A TinRelay self-ping returned to the sending chat with the same transmission ID
+  and reached routed state. The packaged probes cover card order. Live appearance
+  and ordering after collapse were not independently confirmed.
+- Native Computer Use read the macOS accessibility tree and captured a Chrome window.
+  The Chrome extension opened, read and closed a temporary tab. Both interfaces
+  confirmed cleanup. No new permission prompt appeared during these checks.
+
+Local staging receipts in `.work/frontier-26.1212.42035/` include `stage.json`,
+`binding-audit.json`, `probe-result.json`, `cua-paired.json` and `final-audit.json`.
+
 ## TMTK 0.2.44 — Desktop 41890 adoption
 
 The December 15 production ARM64 feed advanced past the cached 41015 delta to
