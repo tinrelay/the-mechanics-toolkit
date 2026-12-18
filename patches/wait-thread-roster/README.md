@@ -2,15 +2,17 @@
 
 - **State:** Active
 - **Fleet qualification:** See the [extraction ledger](../../docs/extraction-ledger.md).
-- **Owned seam:** The renderer entry for the `codex_app.wait_threads` activity item
+- **Owned seam:** The `codex_app.wait_threads` activity entry and the turn renderer’s visibility decision
 
 ## What it changes
 
 Codex normally renders a wait as the opaque tool label `Wait threads`. This patch renders the
 actual bounded target roster instead: `Waiting for Elias, The Mechanic, and Rowan…` while active,
 then `Waited for …` when complete.
-On the current macOS target, the wait is a standalone persistent activity item: collapsing
-other work keeps the named wait visible instead of replacing it with a generic `Waiting` group.
+On the current macOS target, the activity classifier makes the wait a standalone
+item. A later pass still decides whether to hide it inside collapsed work. The turn
+renderer reads the registered persistence flag at that point and keeps the named
+wait visible. Unrelated tools keep their native grouping.
 
 When a target task is present in Codex's renderer store, its title becomes a link to that task. A
 title such as `The Mechanic — Engine Rooms and Escape Hatches` is shortened to `The Mechanic`.

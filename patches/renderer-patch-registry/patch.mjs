@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild42895} from "../runtime-json-reload/profiles/build42895.mjs";
-import {runBuild42895} from "./profiles/build42895.mjs";
+import {matchesBuild43690} from "../runtime-json-reload/profiles/build43690.mjs";
+import {runBuild43690} from "./profiles/build43690.mjs";
 import fs from "node:fs";
 import {mainProcessAsset} from "../../src/main-process-asset.mjs";
 import path from "node:path";
@@ -15,7 +15,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: renderer-patch-registry/patch.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if(matchesBuild42895(root)){console.log(JSON.stringify(runBuild42895({root,command,bootstrap})));process.exit(0);}
+if(matchesBuild43690(root)){console.log(JSON.stringify(runBuild43690({root,command,bootstrap})));process.exit(0);}
 
 const assets = path.join(root, "webview/assets");
 const build = path.join(root, ".vite/build");

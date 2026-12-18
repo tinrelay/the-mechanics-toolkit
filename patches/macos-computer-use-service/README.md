@@ -37,6 +37,11 @@ The application still refreshes its user-local helper normally. Matching signing
 allow the supervisor to leave existing grants alone. The retained service keeps its existing
 peer policy. No socket permissions or macOS settings change during staging.
 
+The current client and native pipe code changed. The new Node executable
+and the preserved helper agreed on IPC-5 in isolation. That exchange checks the
+protocol version only. Check native capture and end-of-turn cleanup after supervised
+adoption, then exercise a browser tab through the Chrome extension separately.
+
 ## Staging
 
 Add `macos-computer-use-service` to an explicit macOS toolkit configuration alongside
@@ -78,5 +83,5 @@ access remain distinct live checks.
 
 The current [live macOS receipt](../../qualification/macos.md) covers the upgrade with the
 preserved helper. Native accessibility, window capture and the separate Chrome extension
-tab test passed without new permission prompts. The newer vendor helper remains unqualified
+tab test passed with the retained service. The newer vendor helper remains unqualified
 for the locally signed app.

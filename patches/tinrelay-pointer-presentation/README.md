@@ -179,6 +179,9 @@ The current macOS profile wraps the original history item before native command-
 deferral. The downstream command renderer receives empty output and no direct turn ID, so it
 cannot own acceptance lookup. The wrapper uses the native conversation-plus-turn activity key
 for source ownership and leaves native output deferral, command props and disclosure intact.
+The classifier separates accepted sends from ordinary commands. The turn renderer
+checks the acceptance again when assigning the visibility role so that a standalone
+send stays outside collapsed work. Ordinary commands keep their native role.
 A completed outgoing card registers before native command activity and the final reply, so a
 return delivered into that activity follows its send. It must keep that order when activity
 collapses, while remaining inside its source turn.

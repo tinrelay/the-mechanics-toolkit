@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import {parse} from "acorn";
 import path from "node:path";
 import {readRendererModule} from "../src/renderer-module.mjs";
-import {paletteOwners42895} from "../patches/task-visual-palette/profiles/build42895.mjs";
+import {paletteOwners43690} from "../patches/task-visual-palette/profiles/build43690.mjs";
 
-export function probePendingChatArchive42895(root) {
-  const owners=paletteOwners42895(root);
+export function probePendingChatArchive43690(root) {
+  const owners=paletteOwners43690(root);
   for(const fade of owners.fades)assert.equal(readRendererModule(fade).split('"data-mtk-palette-bottom-fade":!0').length,2,'every independently loadable native fade uses the room color');
   const room=readRendererModule(owners.room),roomNodes=[];
   walk(parse(room,{ecmaVersion:'latest',sourceType:'module'}),node=>{if(node.type==='ConditionalExpression'&&room.slice(node.test.start,node.test.end).includes('y[44]!==j'))roomNodes.push(node)});
@@ -15,20 +15,20 @@ export function probePendingChatArchive42895(root) {
   roomCache[45]=null;
   const changed=Function('y',...names,'return '+memo),values=Object.fromEntries([...names].map(name=>[name,name]));
   assert.equal(changed(roomCache,...Object.values(values)),false);
-  assert.equal(changed(roomCache,...[...names].map(name=>name==='b'?'new-conversation':name)),true,'conversation hydration invalidates the room memo');
+  assert.equal(changed(roomCache,...[...names].map(name=>name==='C'?'new-conversation':name)),true,'conversation hydration invalidates the room memo');
   assert.equal(changed(roomCache,...[...names].map(name=>name==='j'?'new-client':name)),true,'a pending client change invalidates the room memo');
   let identity;walk(parse(room,{ecmaVersion:'latest'}),n=>{if(n.type==='Property'&&n.key?.value==='data-mtk-palette-thread-id')identity=n.value});assert.ok(identity);
-  const roomIdentity=Function('j','b','return '+room.slice(identity.start,identity.end));
+  const roomIdentity=Function('j','C','return '+room.slice(identity.start,identity.end));
   assert.equal(roomIdentity('pending-task',null),'pending-task');assert.equal(roomIdentity(null,'existing-task'),'existing-task');assert.equal(roomIdentity('client-new-thread:pending','resolved-task'),'resolved-task');
-  const footer=readRendererModule({file:path.join(root,'webview/assets/async/841092.457e822f90.js'),id:'e7Wi',parameters:['e','t','r']}),footerNodes=[];
+  const footer=readRendererModule({file:path.join(root,'webview/assets/async/351160.58be23a06c.js'),id:'qUVP',parameters:['e','t','r']}),footerNodes=[];
   walk(parse(footer,{ecmaVersion:'latest',sourceType:'module'}),node=>{if(node.type==='ObjectExpression'&&node.properties.some(p=>p.key?.name==='className'&&footer.slice(p.value.start,p.value.end).includes('footer-A8ZvKV')))footerNodes.push(node)});
   assert.equal(footerNodes.length,1,'one native composer footer owns the pseudo-element backdrop');
   const marker=footerNodes[0].properties.find(p=>p.key?.value==='data-mtk-palette-bottom-fade');
   assert.ok(marker,'the active composer footer participates in room-color styling');
   assert.equal(Function('return '+footer.slice(marker.value.start,marker.value.end))(),true);
-  const group=readRendererModule(paletteOwners42895(root).group),groupNodes=[];
+  const group=readRendererModule(paletteOwners43690(root).group),groupNodes=[];
   walk(parse(group,{ecmaVersion:"latest",sourceType:"module"}),node=>groupNodes.push(node));
-  const groupAction=groupNodes.find(node=>node.type==="FunctionExpression"&&node.params[0]?.type==="ObjectPattern"&&
+  const groupAction=groupNodes.find(node=>node.type==="FunctionDeclaration"&&node.params[0]?.type==="ObjectPattern"&&
     node.params[0].properties.some(property=>property.key.name==="selectedThreadKeys"));
   assert.ok(groupAction);
   let guard=true;
@@ -42,7 +42,7 @@ export function probePendingChatArchive42895(root) {
   assert.equal(menuAction(selection),items,"ordinary single selections keep native menu items");
   const bulkCalls=[];
   let bulkProtected=true;
-  const mixedMenu=Function("globalThis","v","c","o","a","i","return ("+group.slice(groupAction.start,groupAction.end)+")")({
+  const mixedMenu=Function("globalThis","f","u","i","a","l","return ("+group.slice(groupAction.start,groupAction.end)+")")({
     __MTKsidebarArchiveProtected:id=>bulkProtected&&id==="protected-task"
   },new Set(["pin-thread"]),{
     K:(_get,keys)=>keys.map(id=>({kind:"local",conversationId:id,hostId:"local",workspaceKind:"projectless"}))
@@ -60,11 +60,11 @@ export function probePendingChatArchive42895(root) {
   ],{returnFocusTo:undefined}],"unprotected selections retain native bulk deletion");
 
   let protectedTask=true;
-  const nativeMenu=readRendererModule(paletteOwners42895(root).menus[0]),nativeNodes=[];
+  const nativeMenu=readRendererModule(paletteOwners43690(root).menus[0]),nativeNodes=[];
   walk(parse(nativeMenu,{ecmaVersion:"latest",sourceType:"module"}),node=>nativeNodes.push(node));
-  const deletion=nativeNodes.filter(node=>node.type==="FunctionExpression"&&nativeMenu.slice(node.start,node.end).startsWith('function(e,t,{titleMenu:n,historyActions:r})'));
+  const deletion=nativeNodes.filter(node=>node.type==="FunctionExpression"&&nativeMenu.slice(node.start,node.end).startsWith('function(e,t,n){let{scope:r,target:i,surface:o,returnFocusTo:a}=t;'));
   assert.equal(deletion.length,1,"one shared sidebar/title-menu owner offers permanent deletion");
-  const offerDelete=(realm,surface,titleMenu,scope,native,hostId,threadId,items,focus,document)=>Function("globalThis","L","document","return ("+nativeMenu.slice(deletion[0].start,deletion[0].end)+")")(realm,native,document)(items,{scope,target:{conversationId:threadId,hostId},surface,returnFocusTo:focus},{titleMenu:titleMenu?{}:null,historyActions:"enabled"});
+  const offerDelete=(realm,surface,titleMenu,scope,native,hostId,threadId,items,focus,document)=>Function("globalThis","E","document","u","return ("+nativeMenu.slice(deletion[0].start,deletion[0].end)+")")(realm,native,document,{C:()=>false})(items,{scope,target:{conversationId:threadId,hostId},surface,returnFocusTo:focus},{titleMenu:titleMenu?{}:null,historyActions:"enabled"});
   const scope={},calls=[],focus={},key=Symbol("deletion-eligibility");
   const native={x:key,C:(...args)=>calls.push(args)};
   let eligible=true;
@@ -85,14 +85,14 @@ export function probePendingChatArchive42895(root) {
     assert.deepEqual(entries,[],"native deletion eligibility is preserved");
     eligible=true;
   }
-  const source=readRendererModule(paletteOwners42895(root).localMenu);
+  const source=readRendererModule(paletteOwners43690(root).localMenu);
   const nodes=[];
   walk(parse(source,{ecmaVersion:"latest",sourceType:"module"}),node=>nodes.push(node));
-  const menu=nodes.find(node=>node.type==="ArrayExpression"&&source.slice(node.start,node.end).includes('MTKsidebarArchiveProtected(ee)'));
+  const menu=nodes.find(node=>node.type==="ArrayExpression"&&source.slice(node.start,node.end).includes('MTKsidebarArchiveProtected(V)'));
   assert.ok(menu,"pending-chat menu tests the native clientThreadId");
   protectedTask=true;
   const action=()=>{};
-  const render=Function("MTKsidebarArchiveProtected","ee","$","I","n","el","m","k","Y","ei","er","en","return ()=> ("+source.slice(menu.start,menu.end)+")")(
+  const render=Function("MTKsidebarArchiveProtected","V","F","O","n","en","L","ee","q","et","J","Q","return ()=> ("+source.slice(menu.start,menu.end)+")")(
     id=>{assert.equal(id,"native-task-id");return protectedTask},"native-task-id",true,
     {$:()=>({id:"pin-thread"})},false,action,{t:{renameThread:"Rename"}},{U:{renameThread:"Rename"},d:(_scope,item)=>item},{},action,action,false
   );
@@ -102,17 +102,17 @@ export function probePendingChatArchive42895(root) {
   assert.equal(render().at(-1).onSelect,action,"unprotected chats retain their native archive action");
   const invalidation=nodes.find(node=>node.type==="VariableDeclarator"&&node.id.name==="MTKarchiveCache");
   assert.ok(invalidation);
-  const invalidate=Function("Z","MTKarchiveEpoch","return ("+source.slice(invalidation.init.start,invalidation.init.end)+")");
-  const cache=Array(90).fill("cached");cache[89]=1;
+  const invalidate=Function("W","MTKarchiveEpoch","return ("+source.slice(invalidation.init.start,invalidation.init.end)+")");
+  const cache=Array(91).fill("cached");cache[90]=1;
   invalidate(cache,1);assert.equal(cache[0],"cached");
-  invalidate(cache,2);assert.equal(cache[0],Symbol.for("react.memo_cache_sentinel"));assert.equal(cache[89],2);
-  const remote=readRendererModule(paletteOwners42895(root).remoteActions),remoteNodes=[];
+  invalidate(cache,2);assert.equal(cache[0],Symbol.for("react.memo_cache_sentinel"));assert.equal(cache[90],2);
+  const remote=readRendererModule(paletteOwners43690(root).remoteActions),remoteNodes=[];
   walk(parse(remote,{ecmaVersion:"latest",sourceType:"module"}),node=>remoteNodes.push(node));
   const archiveValues=remoteNodes.filter(node=>node.type==="Property"&&node.key.name==="archive"&&
-    remote.slice(node.value.start,node.value.end).includes('MTKsidebarArchiveProtected(tI??eI)'));
+    remote.slice(node.value.start,node.value.end).includes('MTKsidebarArchiveProtected(ty??ey)'));
   assert.equal(archiveValues.length,1,"unified entry action guards its native conversation or entry key");
   for(const node of archiveValues){
-    const value=Function("tI","eI","MTKsidebarArchiveProtected","t",
+    const value=Function("ty","ey","MTKsidebarArchiveProtected","t",
       "return ("+remote.slice(node.value.start,node.value.end)+")");
     for(const id of ["native-task-id",null]){
       const protectedTask=key=>{assert.equal(key,id??"native-entry-key");return true};

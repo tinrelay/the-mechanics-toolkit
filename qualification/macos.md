@@ -15,6 +15,63 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.46 — Desktop 43690 adoption
+
+The December 17 production ARM64 offer is
+[26.1215.22330 / 43690](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1215.22330.zip).
+The 746,315,347-byte ZIP passed Sparkle Ed25519 verification against the installed public
+key. The vendor app passed strict signature, stapled notarization and both archive checks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `70ccd16fa213e0b089a6546fe4ac1e9d9d54856fcb70a239fb747f057b31b1fc` |
+| Vendor native archive | `1c0092302c5907186ef9abdda4348e312c0e936819f6d3efc76707a4cc207ec3` |
+| Vendor renderer archive | `f63ba856411bb1eaafebb466c889badb954b3e1a05edc8d1449a7b11013a0d5b` |
+| 20-patch candidate native archive | `6ab16fc0e76eb1ff9d8aa5cc02d206e45ca1408f3d7de6c134b6c62bf5d93665` |
+| 20-patch candidate renderer archive | `34c27f2f1e6f9b47ee69ac32ca9fa3af4148d681ec1381301b42a58d007406e4` |
+
+The signed upgrade from 42895 passed both archive integrity checks, byte-identical
+reapplication and the complete selected probes after repack. A separate binding audit
+covered 17 JavaScript files, 29 changed modules and 241 added import references. It found
+no added unbound names, missing exports or duplicate injected bindings. The new turn
+renderer assigns visibility after grouping. The probes exercise that decision for waits
+and accepted TinRelay commands, and check native task replies against transcript order.
+
+The stock `0.179.0-alpha.5.1` App Server passed the isolated cold-resume and compaction
+fixture with a loopback provider. A named Astra chat retained 475,000 usable tokens.
+Anonymous chats and the control model used 258,400. The expanded chat stayed below
+the automatic compaction threshold at 300k and compacted on the next turn after 460k.
+The packaged delegation sender still sets `retain: true` for this CLI version.
+
+Both the Computer Use client and vendor helper changed. The new Node runtime received
+an IPC-5 reply from the qualified 1002408 helper on a private test socket. The vendor
+1002597 helper closed before replying. The 20-patch upgrade retains the previously
+signed helper. All 173 helper files and the app and helper signing requirements matched
+the existing installation. The actual new JavaScript client, using a mock transport,
+ignored an unrelated turn and sent one cleanup request for a matching turn without
+launching a helper. That test does not establish native cleanup during a live session.
+
+On December 18 the supervisor installed the 20-patch candidate over 42895 and
+reached renderer readiness on the first launch without rescue. The installed
+archives, helper tree, signing requirements, Node and CLI matched the stage.
+The canonical helper matched too. The supervisor removed the rollback bundle
+and released its restart lock.
+
+An existing named chat resumed with 475,000 usable tokens. The live registry
+reported 17 capabilities. The renderer mounted roster colors, room and sigil
+markers and reported archive protection for the test chat. A native task send
+received a direct ACK. The mounted transcript contained the outgoing card,
+named wait and reply in order. A separate TinRelay self-send was accepted,
+marked routed and received in the same chat, with the outgoing card before
+the return. The chat was in the background during inspection, so this verifies
+the mounted order only. Final on-screen placement after collapse, manual folds
+and the destructive menu entries were covered by probes only.
+
+Native Computer Use returned a macOS accessibility tree and window capture.
+The Chrome extension independently opened, read and closed a temporary tab.
+Live end-of-turn cleanup remains unobserved. This receipt covers an upgrade
+with the preserved helper. It does not cover fresh installs or the default fleet.
+
 ## TMTK 0.2.45 — Desktop 42895 adoption
 
 The December 16 production ARM64 feed advanced past the cached 42668 delta to

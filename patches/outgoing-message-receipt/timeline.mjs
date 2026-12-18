@@ -89,12 +89,12 @@ export function MTKmergeOutboundTimelineRows(rows, timeline, render = item =>
         const sourcePosition = positions.get(MTKoutboundItemId(row.MTKsource));
         if (sourcePosition != null && sourcePosition <= position) preceding = index;
       });
-      const final = result.findIndex(row => row.role === 'final');
+      const final = result.findIndex(row => row.kind === 'final' || row.role === 'final');
       before = final > preceding ? final : preceding >= 0 ? preceding + 1 : result.length;
     }
-    result.splice(before, 0, {key: 'mtk-outgoing-' + item.callId, role: 'bubble',
+    result.splice(before, 0, {key: 'mtk-outgoing-' + item.callId, kind: 'bubble', role: 'bubble',
       userBubble: false, MTKsource: item, node: render(item),
-      canOwnLatestTurnFollowContent: false, isResponseContent: false});
+      canFollow: false, canOwnLatestTurnFollowContent: false, isResponseContent: false});
   }
   return result;
 }

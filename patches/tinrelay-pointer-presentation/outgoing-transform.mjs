@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild42895} from "../runtime-json-reload/profiles/build42895.mjs";
-import {runOutgoing42895} from "./profiles/build42895.mjs";
+import {matchesBuild43690} from "../runtime-json-reload/profiles/build43690.mjs";
+import {runOutgoing43690} from "./profiles/build43690.mjs";
 import fs from "node:fs";
 import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner, isWebpackMain} from "../../src/main-process-asset.mjs";
 import path from "node:path";
@@ -16,7 +16,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: tinrelay-pointer-presentation/outgoing-transform.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if(matchesBuild42895(root)){console.log(JSON.stringify(runOutgoing42895({root,command,rendererHelpers,acceptanceParser,patchMain})));process.exit(0);}
+if(matchesBuild43690(root)){console.log(JSON.stringify(runOutgoing43690({root,command,rendererHelpers,acceptanceParser,patchMain})));process.exit(0);}
 
 const assets = path.join(root, "webview/assets");
 const renderer = uniqueFile(/^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/);
@@ -756,10 +756,10 @@ function jsxDialect(value, jsx) {
 }
 
 function mainStartup(source) {
-  if(source.includes('ey=new tT.k;ey.add(ee),ey.add(eu)')) {
-    if(count(source,'ey=new tT.k;ey.add(ee),ey.add(eu)')!==1)throw Error("Upstream changed: build-42895 outgoing disposer");
-    const match=uniqueMatch(source,/(?<prefix>await (?<electron>tk)\.app\.whenReady\(\),(?:MTKcheckAppContextDefaults\(tk\),)?)(?:(?<observer>(?<observerDisposers>ey)\.add\(await MTKtinrelayStartOutgoingObserver\((?<observerElectron>tk)\.app\.getPath\("userData"\)\)\),))?(?<log>em\("main app\.whenReady resolved",eb\))/g,"build-42895 outgoing app-ready owner");
-    match.groups.disposers="ey";return match;
+  if(source.includes('ev=new au;ev.add(er),ev.add(ep)')) {
+    if(count(source,'ev=new au;ev.add(er),ev.add(ep)')!==1)throw Error("Upstream changed: build-43690 outgoing disposer");
+    const match=uniqueMatch(source,/(?<prefix>await (?<electron>tR)\.app\.whenReady\(\),(?:MTKcheckAppContextDefaults\(tR\),)?)(?:(?<observer>(?<observerDisposers>ev)\.add\(await MTKtinrelayStartOutgoingObserver\((?<observerElectron>tR)\.app\.getPath\("userData"\)\)\),))?(?<log>eg\("main app\.whenReady resolved",eS\))/g,"build-43690 outgoing app-ready owner");
+    match.groups.disposers="ev";return match;
   }
   if (isWebpackMain(source)) {
     if (count(source, 'ex=new em.kec;ex.add(G),ex.add(eu),ex.add(eh)') !== 1) {

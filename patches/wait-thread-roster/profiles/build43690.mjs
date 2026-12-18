@@ -1,11 +1,11 @@
 import path from 'node:path';
 import {readRendererModule,writeRendererModule} from '../../../src/renderer-module.mjs';
-export const waitOwners42895=root=>[{file:path.join(root,'webview/assets/async/990214.450152bf79.js'),id:'sw5F',parameters:['e','t','n']}];
-export const waitProfiles42895=[{loader:'n',namespace:'o.P',genericRender:'z',icon:'N',jsx:'r',container:'u.F',classNames:'(0,i.A)',spinner:'m.N',iconFunction:'N',summaryWrapper:'b.o',normalize:'(0,I.uL)',hostBridge:'C.O',routeFlag:'(()=>false)',newRoute:'(0,I.cb)',oldRoute:'(0,I.cb)',sendTool:'w.v'}];
-export function runBuild42895({root,command,buildHelper}){
- const owners=waitOwners42895(root),targets=[];let states=[];
+export const waitOwners43690=root=>[{file:path.join(root,'webview/assets/async/990214.960c89d45a.js'),id:'GGXQ',parameters:['e','t','n']}];
+export const waitProfiles43690=[{loader:'n',namespace:'i.P',genericRender:'P',icon:'z',jsx:'a',container:'c.F',classNames:'(0,r.A)',spinner:'p.N',iconFunction:'z',summaryWrapper:'C.o',normalize:'(0,y.uL)',hostBridge:'b.O',routeFlag:'(()=>false)',newRoute:'(0,y.cb)',oldRoute:'(0,y.cb)',sendTool:'I.v'}];
+export function runBuild43690({root,command,buildHelper}){
+ const owners=waitOwners43690(root),targets=[];let states=[];
  for(let index=0;index<owners.length;index++){
-  const owner=owners[index],p=waitProfiles42895[index];let source=readRendererModule(owner);
+  const owner=owners[index],p=waitProfiles43690[index];let source=readRendererModule(owner);
   const entry=`{namespace:${p.namespace},render:${p.genericRender},renderAgentActivityIcon:${p.icon},tool:${p.sendTool}}`;
   const receiptEntry=`{namespace:${p.namespace},persistentInCollapsedConversation:!0,render:MTKrenderOutboundMessage,renderAgentActivityIcon:${p.icon},standaloneInConversation:!0,tool:${p.sendTool}}`;
   const sendEntry=source.includes(entry)?entry:receiptEntry;
@@ -20,12 +20,23 @@ export function runBuild42895({root,command,buildHelper}){
   const colorAfter='let MTKwaitColor=t.color==null?null:"light-dark("+MTKwaitLabelColor(t.color,!1)+","+MTKwaitLabelColor(t.color,!0)+")",n=MTKwaitColor==null?void 0:{color:MTKwaitColor,WebkitTextFillColor:MTKwaitColor},r=';
   requireOne(helper,colorBefore);helper=helper.replace(colorBefore,colorAfter);
   const bindings=`const MTKwaitStoreHook=${p.loader}("fo2r").g,MTKwaitStoreScope=${p.loader}("OWtl").u,MTKwaitTitleAtom=${p.loader}("Biv6").QR,MTKwaitThreadAtom=${p.loader}("Biv6").hO,MTKwaitJsx=${p.jsx},MTKwaitContainer=${p.container},MTKwaitClasses=${p.classNames},MTKwaitSpinner=${p.spinner},MTKwaitIcon=${p.iconFunction},MTKwaitSummary=${p.summaryWrapper},MTKwaitNormalize=${p.normalize},MTKwaitBus=${p.hostBridge},MTKwaitRouteFlag=${p.routeFlag},MTKwaitNewRoute=${p.newRoute},MTKwaitOldRoute=${p.oldRoute};`;
-  const persistence='function ec(e){return a.a(e.namespace,e.tool)}';
-  const keep='function ec(e){return eo(e)?.persistentInCollapsedConversation===!0||a.a(e.namespace,e.tool)}';
+  const persistence='function et(e){return ee(e)?.summaryOnlyInConversationGroup===!0}';
+  const keep=persistence+';n.d(t,{MTKpersistentTool:()=>MTKpersistentTool});function MTKpersistentTool(e){return e?.kind==="standalone"&&e.item.item.type==="dynamic-tool-call"&&ee(e.item.item)?.persistentInCollapsedConversation===!0}';
   const applied=source.includes(keep)&&source.includes(helper)&&source.includes(bindings)&&source.includes(added) && (source.includes(entry) || source.includes(`{namespace:${p.namespace},persistentInCollapsedConversation:!0,render:MTKrenderOutboundMessage,renderAgentActivityIcon:${p.icon},standaloneInConversation:!0,tool:${p.sendTool}}`));
-  if(!applied){if(source.includes('MTKrenderWaitThreads'))throw Error('Partial wait module patch');requireOne(source,sendEntry);requireOne(source,persistence);if(command==='apply'){source=source.replace(persistence,keep).replace(sendEntry,()=>added+','+sendEntry)+bindings+helper;writeRendererModule(owner,source);}}
+  if(!applied){if(source.includes('MTKrenderWaitThreads'))throw Error('Partial wait module patch');requireOne(source,sendEntry);requireOne(source,persistence);if(command==='apply'){source=source.replace(persistence,()=>keep).replace(sendEntry,()=>added+','+sendEntry)+bindings+helper;writeRendererModule(owner,source);}}
   states.push(applied);targets.push(path.relative(root,owner.file));
  }
+ // The native turn now assigns a work/keep role after standalone classification.
+ const turn={file:path.join(root,'webview/assets/async/142029.cf69fbecf6.js'),id:'VegF',parameters:['e','t','n']};
+ let rows=readRendererModule(turn);
+ const before='eL&&oI(s.key),lo&&er.C(s)',after='eL&&oI(s.key),MTKpersistentTool(s)||lo&&er.C(s)',binding=';const MTKpersistentTool=n("GGXQ").MTKpersistentTool;';
+ const ready=rows.includes(after)&&rows.includes(binding);
+ if(!ready){
+  requireOne(rows,before);
+  if(rows.includes('MTKpersistentTool'))throw Error('Partial wait role binding');
+  if(command==='apply')writeRendererModule(turn,rows.replace(before,after)+binding);
+ }
+ targets.push(path.relative(root,turn.file));states.push(ready);
  if(states.some(Boolean)&&!states.every(Boolean))throw Error('Partial wait module variants');
  return{state:states.every(Boolean)||command==='apply'?'applied':'needs-apply',targets};
 }

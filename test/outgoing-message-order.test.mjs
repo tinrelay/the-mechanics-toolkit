@@ -14,9 +14,14 @@ for (const completed of [false, true]) {
   const result = merge(rows, {items: [send('send-two', completed)], order}, item => item);
   const row = result.find(row => row.key === 'mtk-outgoing-send-two');
   assert.equal(row.role, 'bubble', 'pending and completed sends stay outside work');
+  assert.equal(row.kind, 'bubble', 'the native turn keeps the card outside collapsed work');
+  assert.equal(row.canFollow, false, 'the card cannot become the current scroll target');
   assert.equal(row.node.completed, completed);
   assert.ok(result.indexOf(row) > result.indexOf(rows[2]), 'the reply follows the request');
 }
+const nativeRows = [{key:'work',kind:'work'}, {key:'answer',kind:'final'}];
+assert.deepEqual(merge(nativeRows,{items:[send('saved')],order:[]},item=>item).map(row=>row.key),
+  ['work','mtk-outgoing-saved','answer'],'a receipt without a transcript position precedes the final native row');
 const raw = {type: 'mcpToolCall', id: 'send-one', server: 'codex_app', tool: 'send_message_to_thread',
   arguments: {threadId: 'recipient', prompt: 'reply'}, status: 'inProgress'};
 assert.equal(project(raw).completed, false);
@@ -36,10 +41,10 @@ for(const final of [{key:'earlier-answer',role:'final',MTKsource:{searchItemId:'
 console.log('outgoing timeline live/settled ordering probe passed');
 
 if (process.argv[2]) {
-  const {receiptOwners42895} = await import('../patches/outgoing-message-receipt/profiles/build42895.mjs');
+  const {receiptOwners43690} = await import('../patches/outgoing-message-receipt/profiles/build43690.mjs');
   const {readRendererModule} = await import('../src/renderer-module.mjs');
   const {parse} = await import('acorn');
-  const owners = receiptOwners42895(process.argv[2]);
+  const owners = receiptOwners43690(process.argv[2]);
   const source = readRendererModule(owners.conversation), turn = readRendererModule(owners.turn);
   const tree = parse(source, {ecmaVersion: 'latest'});
   const hook = tree.body.find(node => node.id?.name === 'MTKuseOutboundTimeline');
@@ -52,7 +57,7 @@ if (process.argv[2]) {
   assert.deepEqual(actualMerge([{key:'answer',role:'final',MTKsource:{searchItemId:'answer'}},lateRequest],{items:[send('late-send')],order:['answer','late-request','late-send']},item=>item).map(row=>row.key),['answer','late-request','mtk-outgoing-late-send'],'the injected helper keeps a later reply after its request, even after an earlier final answer');
 
   assert.ok(turn.includes('MTKoutboundTimeline=MTKuseOutboundTimeline('));
-  assert.ok(turn.includes('rz=MTKmergeOutboundTimelineRows(rx.slice(),MTKoutboundTimeline),r$=rx.length'));
-  assert.ok(turn.includes('...s,MTKsource:n,node:t'), 'native incoming rows retain transcript identity for ordering');
+  assert.ok(turn.includes('MTKbodyLength=om.length,oF=MTKmergeOutboundTimelineRows(om.slice(),MTKoutboundTimeline)'));
+  assert.ok(turn.includes('...l,MTKsource:s,node:t'), 'native incoming rows retain transcript identity for ordering');
   console.log('packaged outgoing timeline ownership probe passed');
 }

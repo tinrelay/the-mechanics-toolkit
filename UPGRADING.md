@@ -1,10 +1,27 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.45` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.46` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.46
+
+The macOS ARM64 target is `26.1215.22330` / `43690` with stock CLI `0.179.0-alpha.5.1`.
+Use the full production ZIP. Keep the existing roster, context preferences and instruction
+overrides. Review any notices about changed defaults after relaunch.
+
+For the 20-patch upgrade from 0.2.45, leave the working signed installation in place.
+Keep `macos-computer-use-service`, `"preserveInstalledComputerUse": true` and the same
+local signing certificate. This path defers the new helper and requires a qualified copy.
+The default 19-patch example does not provide Computer Use on a fresh installation.
+
+The supervised upgrade from 42895 passed with the retained helper. The new renderer
+assigns a visibility role after grouping tools. Check a named wait while it runs and
+after completion, then verify that incoming and outgoing cards stay in order after
+collapse. See the [macOS runbook](qualification/macos.md) for the tested upgrade path
+and the limits of the live checks.
 
 ## 0.2.45
 

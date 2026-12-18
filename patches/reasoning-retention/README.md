@@ -36,24 +36,21 @@ Valid roster saves update the exact-ID decision without restarting Codex.
 
 ## Owned seam
 
-The palette loader validates and publishes the exact-ID decision through a tiny renderer-local
-subscription. The local turn renderer subscribes and adds that decision to the stock
-`preventAutoCollapse` prop on the agent-activity component. On older supported platforms, the conversation thread also suppresses a separate next-turn
-auto-collapse write. The current macOS renderer has removed that effect, so its profile carries
-the turn-level policy. The unified timeline bypasses the legacy activity component, so its group
-disclosure independently subscribes to the same exact-task policy. It opens opted-in groups by
-default and records explicit manual folds beside the native expanded-group keys in the existing
-turn scope. That distinction is needed because the native default otherwise represents both an
-untouched group and a manual fold as unexpanded. The current native writer uses keyed boolean
-atoms; older retained platforms use their own stock representation. No separate store or history
-is added. The final disclosure memo also depends on the policy default, so a live roster change
-refreshes its props even without a persisted collapse state. Unscoped disclosures retain the native local toggle. Manual fold/reopen still wins.
+The current macOS turn renderer subscribes to the roster's exact-task policy.
+For an opted-in chat, it changes the native history policy from `automatic` to
+`prefer-open`. Codex still owns `force-open`, the persisted collapse value and the
+manual toggle. Older supported platforms use the native `preventAutoCollapse`
+prop and suppress a separate automatic fold on the next turn.
 
-The transform also verifies the upstream collapse contract: `preventAutoCollapse` affects the
-default completed state, while an explicit persisted collapse still wins. It patches the automatic
-write at its source rather than overriding all persisted state, so a human choice remains distinct
-from Codex advancing to the next turn. If the task renderer, thread transition, palette bridge, or
-collapse semantics move, application refuses.
+The unified timeline also has a disclosure for each group. In the native state,
+an untouched group and a manually folded group can both appear closed. The patch
+records explicit folds beside the native expanded-group key in the same turn scope.
+That lets a roster refresh open untouched groups while respecting manual folds.
+Unscoped disclosures retain the native local toggle.
+
+The packaged probes exercise the native history decision, disclosure and state
+writer. They cover policy changes, manual fold and reopen, and remounting a scoped
+group. The patch affects only the display of content the app received.
 
 ## Check and apply
 

@@ -6,16 +6,16 @@ import path from "node:path";
 
 import {linuxBuild9647, linuxBuild10954} from "../patches/reasoning-retention/profiles/linux.mjs";
 
-import {matchesBuild42895} from "../patches/runtime-json-reload/profiles/build42895.mjs";
-import {reasoningOwners42895,build42895} from "../patches/reasoning-retention/profiles/build42895.mjs";
+import {matchesBuild43690} from "../patches/runtime-json-reload/profiles/build43690.mjs";
+import {reasoningOwners43690,build43690} from "../patches/reasoning-retention/profiles/build43690.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
-import {probeUnifiedReasoning42895} from "./reasoning-retention-42895.mjs";
+import {probeUnifiedReasoning43690} from "./reasoning-retention-43690.mjs";
 
 const extracted = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: reasoning-retention.test.mjs EXTRACTED_ASAR_ROOT");
 const assets = path.join(extracted, "webview/assets");
 
-const current=matchesBuild42895(extracted), owners=current?reasoningOwners42895(extracted):null;
+const current=matchesBuild43690(extracted), owners=current?reasoningOwners43690(extracted):null;
 const turn = current?{source:readRendererModule(owners.turn)}:uniqueSource(source=>source.includes("function MTKuseReasoningRetention("),"reasoning turn owner");
 const thread = current?null:uniqueSource(source=>source.includes("function MTKuseReasoningThreadRetention("),"reasoning thread owner");
 const activity = current?{source:readRendererModule(owners.activity)}:uniqueSource(source=>source.includes("isCollapsed:!r&&(a??!i)")||source.includes("isCollapsed:!i&&(o??!a)"),"stock collapse owner");
@@ -83,21 +83,31 @@ for (const key of ["appliedCollapse", "appliedDependencies"]) {
 }
 
 }
-const collapseMarker = current?build42895.collapseMarker:activity.source.includes("isCollapsed:!i&&(o??!a)") ? "isCollapsed:!i&&(o??!a)" : "isCollapsed:!r&&(a??!i)";
-const collapseText = current ? (()=>{const node=parse(activity.source,{ecmaVersion:"latest"}).body[0].expression.arguments[2].properties.find(p=>p.key.name==="P").value;return activity.source.slice(node.start,node.end)})() : functionAt(activity.source, containingFunctionStart(activity.source, activity.source.indexOf(collapseMarker)));
-const collapse = current ? Function(`return (${collapseText})`)() : Function(`${collapseText};return ${functionName(collapseText)}`)();
+if(current){
+ const stock={};const load=()=>({});load.d=(t,exports)=>Object.assign(stock,exports);
+ Function('n','t',activity.source)(load,{});
+ const policy=Function('lo','MTKreasoningRetained','ll','return '+build43690.turn.appliedOwner.slice(7).split(',')[0]);
+ const state=(retain,manual)=>stock.b()('finished',true,manual,policy(false,retain,'automatic')).state;
+ assert.equal(state(true),'expanded');assert.equal(state(false),'collapsed');
+ assert.equal(state(true,true),'collapsed');assert.equal(state(true,false),'expanded');
+ assert.equal(policy(true,true,'automatic'),'force-open');
+}else{
+const collapseMarker = activity.source.includes("isCollapsed:!i&&(o??!a)") ? "isCollapsed:!i&&(o??!a)" : "isCollapsed:!r&&(a??!i)";
+const collapseText = functionAt(activity.source, containingFunctionStart(activity.source, activity.source.indexOf(collapseMarker)));
+const collapse = Function(`${collapseText};return ${functionName(collapseText)}`)();
 const base = {hasFinalAssistantStarted: true, isTurnCancelled: false, hasRenderableAgentItems: true};
 assert.deepEqual(collapse({...base, preventAutoCollapse: true}), {shouldAllowCollapse: true, isCollapsed: false});
 assert.deepEqual(collapse({...base, preventAutoCollapse: false}), {shouldAllowCollapse: true, isCollapsed: true});
 assert.deepEqual(collapse({...base, preventAutoCollapse: true, persistedCollapsed: true}), {shouldAllowCollapse: true, isCollapsed: true}, "manual collapse still wins");
 assert.deepEqual(collapse({...base, preventAutoCollapse: true, persistedCollapsed: false}), {shouldAllowCollapse: true, isCollapsed: false}, "manual reopen still wins");
+}
 assert.equal(
-    [linuxBuild9647, linuxBuild10954].some(profile => turn.source.includes(profile.turn.appliedOwner)) || current && turn.source.includes(build42895.turn.appliedOwner),
+    [linuxBuild9647, linuxBuild10954].some(profile => turn.source.includes(profile.turn.appliedOwner)) || current && turn.source.includes(build43690.turn.appliedOwner),
   true,
   "selected policy reaches the stock collapse decision"
 );
 
-if(current)probeUnifiedReasoning42895(extracted);
+if(current)probeUnifiedReasoning43690(extracted);
 process.stdout.write("reasoning retention behavioral probe passed\n");
 
 function uniqueSource(predicate, label) {

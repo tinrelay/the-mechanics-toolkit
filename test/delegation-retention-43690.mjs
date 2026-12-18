@@ -3,16 +3,16 @@ import path from 'node:path';
 import {readRendererModule} from '../src/renderer-module.mjs';
 
 // Exercise the packaged sender and its real capability/version comparator. No model call.
-export function probeDelegationRetention42895(root) {
+export function probeDelegationRetention43690(root) {
   const factories = new Map();
-  const file = path.join(root, 'webview/assets/async/785732.d12e4064ba.js');
-  for (const id of ['KBsB', 'Ehlj', 'ldD6']) factories.set(id, readRendererModule({file:id==='KBsB'?file:path.join(root,'webview/assets/async/317556.61fa65e54a.js'), id, parameters:id==='KBsB'?['e','t','n']:['e','t','r']}));
-  const cache = new Map([['N2rm', {iw:'remote'}], ['Y0tG', {}]]);
+  const file = path.join(root, 'webview/assets/async/749749.7467f067ef.js');
+  for (const id of ['KBsB', 'Ehlj', 'ldD6']) factories.set(id, readRendererModule({file:id==='KBsB'?file:path.join(root,'webview/assets/25888.2a17f609e4.js'), id, parameters:id==='KBsB'?['e','t','n']:['e','t','n']}));
+  const cache = new Map([['N2rm', {iw:'remote'}], ['wS3P', {}]]);
   const load = id => {
     if (cache.has(id)) return cache.get(id);
     assert.ok(factories.has(id), 'known dependency of the packaged sender: '+id);
     const exports = {}; cache.set(id, exports);
-    Function('e','t',id==='KBsB'?'n':'r', factories.get(id))({exports}, exports, load);
+    Function('e','t','n', factories.get(id))({exports}, exports, load);
     return exports;
   };
   load.j = '348410';
@@ -22,7 +22,7 @@ export function probeDelegationRetention42895(root) {
   };
   const sender = load('KBsB');
   for (const toolName of ['send_message_to_thread','create_thread']) {
-    const request=sender.o({appServerVersion:'0.178.0-alpha.5',sourceThreadId:'source',input:'current <task>',toolName});
+    const request=sender.o({appServerVersion:'0.179.0-alpha.5.1',sourceThreadId:'source',input:'current <task>',toolName});
     assert.deepEqual(request.input,[]);
     assert.equal(request.toolOutput.retain,true);
     assert.equal(request.toolOutput.name,toolName);

@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-import {matchesBuild42895} from "../patches/runtime-json-reload/profiles/build42895.mjs";
-import {probeWait42895} from "./wait-thread-roster-42895.mjs";
+import {matchesBuild43690} from "../patches/runtime-json-reload/profiles/build43690.mjs";
+import {probeWait43690} from "./wait-thread-roster-43690.mjs";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: wait-thread-roster.test.mjs EXTRACTED_ASAR_ROOT");
 
-if(matchesBuild42895(root)){probeWait42895(root);process.exit(0);}
+if(matchesBuild43690(root)){probeWait43690(root);process.exit(0);}
 const assets = path.join(root, "webview/assets");
 const owners = fs.readdirSync(assets).filter(name => {
   if (!name.endsWith(".js")) return false;

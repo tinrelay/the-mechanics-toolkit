@@ -8,12 +8,12 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import {linuxBuild9647, linuxBuild10954} from "../patches/outgoing-message-receipt/profiles/linux.mjs";
 
-import {matchesBuild42895} from "../patches/runtime-json-reload/profiles/build42895.mjs";
-import {probeReceipts42895} from "./outgoing-message-receipt-42895.mjs";
+import {matchesBuild43690} from "../patches/runtime-json-reload/profiles/build43690.mjs";
+import {probeReceipts43690} from "./outgoing-message-receipt-43690.mjs";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: outgoing-message-receipt.test.mjs EXTRACTED_ASAR_ROOT");
 
-if(matchesBuild42895(root)){await probeReceipts42895(root);await import('./outgoing-message-order.test.mjs');process.exit(0);}
+if(matchesBuild43690(root)){await probeReceipts43690(root);await import('./outgoing-message-order.test.mjs');process.exit(0);}
 const assets = path.join(root, "webview/assets");
 const require = createRequire(import.meta.url);
 const owners = fs.readdirSync(assets).filter(name => {
