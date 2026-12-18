@@ -15,6 +15,58 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.47 — Desktop 44273 adoption
+
+The December 18 production ARM64 offer is
+[26.1215.40051 / 44273](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1215.40051.zip).
+The 746,215,550-byte ZIP passed Sparkle Ed25519 verification with the installed
+public key. The inner application passed strict signature, stapled notarization
+and both archive integrity checks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `86d18f3dc2035b8f48ea17ede0910a28cfc353ad0bbc42e63eaf6509eaf115e1` |
+| Vendor native archive | `0a3404124bb6202728d1d508b2042aea05cb0a9d7eca6c60627b1526ff243ced` |
+| Vendor renderer archive | `80c043c21c74dd954442a23e6904cdfd12b011bf4b3fa2e8641100b63fb097d2` |
+| 20-patch candidate native archive | `dc85533bcc4c90003593e9d88e8700366ace189009c6d98f37e7fa4fa11e854a` |
+| 20-patch candidate renderer archive | `34eb89a6889d52e093fed06718c93a235f720867366ed457e7c0ed1639307d61` |
+
+The startup module moved from 52325 to 61550. The renderer entry and the
+shared conversation chunk changed filenames. The app-context text fingerprint
+matched 43690. The signed stage passed composed and post-repack probes,
+byte-identical reapplication and both integrity checks. A binding audit of 17
+files and 29 changed modules verified 241 added import references and found
+no new unbound names, missing exports or duplicate injected bindings.
+
+The bundled CLI remains byte-identical to 43690 at `0.179.0-alpha.5.1`.
+The packaged delegation sender retained task messages. The loopback fixture
+verified 475,000 usable tokens after named Astra cold resume, 258,400 on the
+anonymous and other-model controls, and automatic compaction after 460k.
+
+Vendor helper 1002610 closed the isolated connection before replying. The
+qualified 1002408 helper answered the new Node runtime with IPC-5. All 173
+helper files and the app and helper signing requirements matched the working
+installation. The packaged JavaScript client passed the turn cleanup fixture
+with a mock transport. The 19-patch default was not separately staged.
+
+On December 18 the supervisor upgraded 43690 to 44273 on macOS ARM64.
+Renderer readiness took 19 seconds on the first launch. No rescue ran.
+The installed archives, CLI, Node, signing requirements and all 173 helper
+files matched the stage. The canonical helper matched as well. The supervisor
+reported preserved screen capture permission and removed the rollback bundle
+and restart lock.
+
+A named Astra High chat resumed with 475,000 usable tokens. A native task
+send received a direct reply just after the bounded wait timed out. The
+recipient’s settled chat showed the incoming request, outgoing reply and
+final response in order. The TinRelay self-send was accepted, routed and
+received with the same transmission ID. The sender’s live wait color and
+final TinRelay card order after collapse were not observed in this run.
+
+Native Computer Use read the installed app’s accessibility tree and captured
+its window. The dedicated Chrome extension opened, read and closed a temporary
+tab. These results cover the upgrade with the retained helper.
+
 ## TMTK 0.2.46 — Desktop 43690 adoption
 
 The December 17 production ARM64 offer is

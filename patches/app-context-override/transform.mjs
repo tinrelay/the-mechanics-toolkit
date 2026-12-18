@@ -2,7 +2,7 @@ import {parse} from 'acorn';
 import {createHash} from 'node:crypto';
 import {instructionNoticeRuntime} from './notice-runtime.mjs';
 
-export const instructionAsset='.vite/build/early-bootstrap-134-240d1bfc12bd2703.js';
+export const instructionAsset='.vite/build/early-bootstrap-134-76439ed34385c179.js';
 const expressionBefore='`<app-context>\n${t}\n</app-context>`';
 const expressionAfter='`<app-context>\n${MTKappContextFromFile(t)}\n</app-context>`';
 export const readyBefore='await tR.app.whenReady(),';
@@ -13,12 +13,12 @@ export function instructionOwner(source){
   const expressions=tree.body.filter(n=>n.type==='ExpressionStatement').flatMap(n=>n.expression.type==='SequenceExpression'?n.expression.expressions:[n.expression]);
   const registries=expressions.filter(n=>n.type==='AssignmentExpression'&&n.left.type==='MemberExpression'&&n.left.object.name==='exports'&&n.left.property.name==='modules').map(n=>n.right);
   const properties=registries.flatMap(n=>n.type==='ObjectExpression'?n.properties:[]);
-  const owners=properties.filter(n=>n.key.value===52325);
+  const owners=properties.filter(n=>n.key.value===61550);
   if(registries.length!==1||owners.length!==1||owners[0].value.type!=='FunctionExpression')throw Error('Upstream changed: native instruction owner is not unique');
   const owner=owners[0].value;
   if(owner.params.map(n=>n.name).join(',')!=='e,t,r')throw Error('Upstream changed: instruction owner parameters');
   const body=source.slice(owner.body.start+1,owner.body.end-1);
-  for(const marker of ['runMainAppStartup:()=>eZe','instructionOverrides:n','n?.desktopContextSection??','desktop:`<app-context>','hostedAutomationsEnabled:l=!1'])one(body,marker);
+  for(const marker of ['runMainAppStartup:()=>eZr','instructionOverrides:n','n?.desktopContextSection??','desktop:`<app-context>','hostedAutomationsEnabled:l=!1'])one(body,marker);
   return{owner,body,properties};
 }
 

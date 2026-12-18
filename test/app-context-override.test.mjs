@@ -29,7 +29,7 @@ assert.equal(await start(electronToken,function(native){assert.equal(native,elec
 assert.deepEqual(order,['ready','notice']);
 
 let factory;
-walk(tree,n=>{if(n.type==='Property'&&n.key?.value===52325)factory=n.value});
+walk(tree,n=>{if(n.type==='Property'&&n.key?.value===61550)factory=n.value});
 assert.ok(factory,'actual packaged instruction owner');
 const declarations=factory.body.body,functions=new Map(declarations.filter(n=>n.type==='FunctionDeclaration').map(n=>[n.id.name,n]));
 assert.ok(functions.has('MTKappContextFromFile'),'the packaged builder must read the local override');

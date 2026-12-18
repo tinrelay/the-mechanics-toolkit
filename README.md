@@ -21,12 +21,12 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.46` targets macOS Desktop `26.1215.22330` / build `43690`.
+TMTK `0.2.47` targets macOS Desktop `26.1215.40051` / build `44273`.
 The 20-patch upgrade keeps the [Computer Use helper](patches/macos-computer-use-service/)
 from an existing qualified installation and requires the same local signing identity.
-The supervised upgrade from 42895 passed native task messaging, TinRelay delivery,
+The supervised upgrade from 43690 passed native task messaging, TinRelay delivery,
 macOS window capture and dedicated Chrome extension control. The
-[macOS runbook](qualification/macos.md) records the live results and remaining visual checks.
+[macOS runbook](qualification/macos.md) records the live checks and their limits.
 
 This port verifies the separate native and renderer archives throughout staging and supervised
 replacement. The outgoing task and TinRelay source-turn fixes carry forward, alongside protected
@@ -35,7 +35,7 @@ menus, wait colors, room styling and stable macOS permission identity. The bundl
 acceptance remain separate.
 
 [Model context preferences for named agents](patches/named-agent-context/) apply per-model
-limits to exact roster IDs on cold resume. After the upgrade to 43690, an existing named
+limits to exact roster IDs on cold resume. After the upgrade to 44273, an existing named
 chat on Astra 6.3 High reported 475,000 usable tokens. The isolated fixture also verified
 automatic compaction with the expanded window.
 Model selection, reasoning effort and anonymous defaults stay intact.
@@ -58,7 +58,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1215.22330`, build `43690` | [20-patch upgrade verified live](qualification/macos.md). |
+| macOS ARM64 application | `26.1215.40051`, build `44273` | [20-patch upgrade verified live](qualification/macos.md). |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |

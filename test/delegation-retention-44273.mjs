@@ -3,9 +3,9 @@ import path from 'node:path';
 import {readRendererModule} from '../src/renderer-module.mjs';
 
 // Exercise the packaged sender and its real capability/version comparator. No model call.
-export function probeDelegationRetention43690(root) {
+export function probeDelegationRetention44273(root) {
   const factories = new Map();
-  const file = path.join(root, 'webview/assets/async/749749.7467f067ef.js');
+  const file = path.join(root, 'webview/assets/async/749749.e60e3ca6cf.js');
   for (const id of ['KBsB', 'Ehlj', 'ldD6']) factories.set(id, readRendererModule({file:id==='KBsB'?file:path.join(root,'webview/assets/25888.2a17f609e4.js'), id, parameters:id==='KBsB'?['e','t','n']:['e','t','n']}));
   const cache = new Map([['N2rm', {iw:'remote'}], ['wS3P', {}]]);
   const load = id => {
