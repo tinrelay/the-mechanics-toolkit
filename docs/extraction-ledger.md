@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1215.40051` / `44273` | 19 default, 20 with preserved Computer Use | Supervised upgrade passed messaging, TinRelay, named context, window capture and Chrome control. |
+| macOS ARM64 application | `26.1215.41732` / `45005` | 19 default, 20 with preserved Computer Use | Supervised 20-patch upgrade adopted. The terminal shortcut opens the pane but fails to hide it. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,12 +40,18 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.47 targets build `44273` with stock CLI `0.179.0-alpha.5.1`, byte-identical
-to 43690. The ARM64 upgrade preserves the qualified 1002408 Computer Use helper.
+TMTK 0.2.48 targets build `45005` with stock CLI `0.179.0-alpha.5.1`, byte-identical
+to 44273. The ARM64 upgrade preserves the qualified 1002408 Computer Use helper.
 The vendor 1002610 helper closed the isolated version probe before replying.
-The preserved copy answered the new bundled Node runtime with IPC-5. After the upgrade from
-43690, native window capture and dedicated Chrome tab control both passed.
-The default 19-patch example was not separately staged.
+The retained helper answered the new Node runtime with IPC-5. Native window capture
+and Chrome extension control passed live on 45005. The default 19-patch example
+was not separately staged.
+
+The live native send, named wait and direct reply rendered in order. The routed
+TinRelay self-send appeared above its return during the turn. Final order after
+collapse remains unverified. The [terminal shortcut](../patches/terminal-toggle/)
+passed the dispatch probe but failed the live hide check. The stock action
+selects and focuses the terminal tab even when it is already active.
 
 The desktop instruction builder and both MCP catalog callbacks remain in the main startup
 module. The renderer classifies activity before assigning a visibility role. The port
@@ -56,7 +62,7 @@ the current renderer owners. A turn subscribes to native item details for task s
 commands independently of whether a collapsed activity child mounts. Native transcript order
 still determines task-card placement. The stdio route for local task messaging remains in place.
 
-The resumed named Astra chat reported 475,000 usable tokens. The isolated CLI fixture
+A named Astra chat on 45005 reported 475,000 usable tokens. The 45005 CLI fixture
 also verified 258,400 for an anonymous chat, model switches and automatic compaction.
 The packaged sender retains its version-gated `retain: true` delegation
 contract. General unmarked-output retention and handled-input replay remain separate questions.

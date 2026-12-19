@@ -1,10 +1,31 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.47` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.48` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.48
+
+The macOS ARM64 target is `26.1215.41732` / `45005`. Use the full production ZIP.
+The bundled CLI is unchanged from 44273. Keep existing roster entries, named context
+preferences, instruction overrides and the local signing identity.
+
+To upgrade a 20-patch installation from 0.2.47, leave the working app in place.
+Keep `macos-computer-use-service` and `"preserveInstalledComputerUse": true` in
+the private staging configuration. The default 19-patch configuration does not
+provision Computer Use on a fresh install.
+
+The supervised upgrade from 44273 reached renderer readiness on the first launch.
+After relaunch, check a named chat’s styling, model, effort and context size. Check
+notification preferences, task replies and TinRelay card order after collapse.
+Verify native window capture and dedicated Chrome control separately.
+
+**Known terminal limitation.** Control–backtick opens the terminal in the right pane.
+With the terminal focused, neither Control–backtick nor Command–J hid it in the live
+check. Closing the terminal tab ends its session. See the
+[macOS runbook](qualification/macos.md).
 
 ## 0.2.47
 

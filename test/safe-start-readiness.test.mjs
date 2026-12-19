@@ -10,8 +10,8 @@ if (!process.argv[2]) throw new Error("usage: safe-start-readiness.test.mjs EXTR
 const assets = path.join(root, "webview/assets");
 const build = path.join(root, ".vite/build");
 const main = fs.readFileSync(mainProcessAsset(root), "utf8");
-const current44273=main.includes('ev=new au;ev.add(er),ev.add(ep)');
-const renderer = current44273 ? readRendererModule({file:path.join(assets,"async/574892.1784e1a4c5.js"),id:"n0Tf",parameters:["e","t","n"]}) : fs.readFileSync(uniqueAsset(assets, /^app-initial-.*\.js$/), "utf8");
+const current45005=main.includes('ev=new au;ev.add(er),ev.add(ep)');
+const renderer = current45005 ? readRendererModule({file:path.join(assets,"async/792831.00c5117c3c.js"),id:"n0Tf",parameters:["e","t","n"]}) : fs.readFileSync(uniqueAsset(assets, /^app-initial-.*\.js$/), "utf8");
 
 assert.ok(main.includes("--tmtk-safe-start-marker="),
   "the trusted stock ready message invokes Codex's existing relaunch-marker writer");
@@ -19,7 +19,7 @@ assert.ok(main.includes("e.startsWith(`--tmtk-safe-start-marker=`)"),
   "Windows activation can carry its launch-only marker without an inherited environment");
 assert.ok(main.includes("i.startsWith(r)&&n.length===2&&/^[0-9a-z-]+$/.test(n[0])"),
   "the Windows marker is bounded to one of this user's TMTK rescue incidents");
-const markerOwner = current44273 ? fs.readFileSync(path.join(build,"early-bootstrap-928-ecf9ab24033fcbc6.js"),"utf8") : main;
+const markerOwner = current45005 ? fs.readFileSync(path.join(build,"early-bootstrap-928-658cc41b92052989.js"),"utf8") : main;
 assert.ok(/[$A-Z_a-z][$\w]*=`CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH`/.test(markerOwner) ||
   markerOwner.includes("markerPath:t=process.env.CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH?.trim()"),
   "readiness uses the existing per-launch marker path environment boundary");

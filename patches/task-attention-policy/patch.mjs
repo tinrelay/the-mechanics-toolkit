@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild44273} from "../runtime-json-reload/profiles/build44273.mjs";
-import {runBuild44273} from "./profiles/build44273.mjs";
+import {matchesBuild45005} from "../runtime-json-reload/profiles/build45005.mjs";
+import {runBuild45005} from "./profiles/build45005.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -13,7 +13,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: task-attention-policy.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if(matchesBuild44273(root)){console.log(JSON.stringify(runBuild44273({root,command,patchProfile})));process.exit(0);}
+if(matchesBuild45005(root)){console.log(JSON.stringify(runBuild45005({root,command,patchProfile})));process.exit(0);}
 
 const profiles = [linuxBuild10954, linuxBuild9647];
 const assets = path.join(root, "webview/assets");

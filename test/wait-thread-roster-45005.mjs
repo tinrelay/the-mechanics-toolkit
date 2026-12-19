@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {parse} from 'acorn';
 import {readRendererModule} from '../src/renderer-module.mjs';
-import {waitOwners44273,waitProfiles44273} from '../patches/wait-thread-roster/profiles/build44273.mjs';
-export function probeWait44273(root){
- for(const[index,owner]of waitOwners44273(root).entries()){
-  const source=readRendererModule(owner),p=waitProfiles44273[index],ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+import {waitOwners45005,waitProfiles45005} from '../patches/wait-thread-roster/profiles/build45005.mjs';
+export function probeWait45005(root){
+ for(const[index,owner]of waitOwners45005(root).entries()){
+  const source=readRendererModule(owner),p=waitProfiles45005[index],ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
   let registryEntry;walk(ast,n=>{if(n.type==='ObjectExpression'&&n.properties.some(p=>p.key?.name==='tool'&&p.value?.value==='wait_threads'))registryEntry=n});assert.ok(registryEntry);
   const flags=Object.fromEntries(registryEntry.properties.filter(p=>['persistentInCollapsedConversation','standaloneInConversation'].includes(p.key?.name)).map(p=>[p.key.name,Function('return '+source.slice(p.value.start,p.value.end))()]));
   assert.equal(flags.standaloneInConversation,true,'named wait is a standalone activity unit');
@@ -63,6 +63,6 @@ export function probeWait44273(root){
   realm.__MTK_PATCH_REGISTRY__.packages.taskVisualPalette.resolveTaskColor=()=>null;
   assert.equal(collect(render()).find(n=>n.type==='button').props.style,undefined,'removing the palette clears both text color properties');
  }
- console.log('wait-thread roster 44273 behavior probe passed');
+ console.log('wait-thread roster 45005 behavior probe passed');
 }
 function walk(n,f){if(!n||typeof n!=='object')return;if(n.type)f(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(x=>walk(x,f));else if(v&&typeof v==='object')walk(v,f)}

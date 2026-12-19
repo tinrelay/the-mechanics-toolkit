@@ -1,7 +1,7 @@
-import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners44273}from '../../wait-thread-roster/profiles/build44273.mjs';import{mainMessageBinding}from '../main-message-binding.mjs';import{attributionOwner44273}from '../../cross-task-attribution/profiles/build44273.mjs';import{reasoningOwners44273}from '../../reasoning-retention/profiles/build44273.mjs';
-export function tinrelayOwners44273(root){return{renderer:attributionOwner44273(root),history:{file:attributionOwner44273(root).file,id:"fw8Z",parameters:["e","t","n"]},turn:reasoningOwners44273(root).turn,classifiers:waitOwners44273(root).map(o=>({...o,id:'NQNw'}))}}
-export function runIncoming44273({root,command,rendererHelpers,patchMain,getConfig}){
- const target=attributionOwner44273(root),main=mainProcessAsset(root),source=readRendererModule(target),native=fs.readFileSync(main,'utf8');
+import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners45005}from '../../wait-thread-roster/profiles/build45005.mjs';import{mainMessageBinding}from '../main-message-binding.mjs';import{attributionOwner45005}from '../../cross-task-attribution/profiles/build45005.mjs';import{reasoningOwners45005}from '../../reasoning-retention/profiles/build45005.mjs';
+export function tinrelayOwners45005(root){return{renderer:attributionOwner45005(root),history:{file:attributionOwner45005(root).file,id:"fw8Z",parameters:["e","t","n"]},turn:reasoningOwners45005(root).turn,classifiers:waitOwners45005(root).map(o=>({...o,id:'NQNw'}))}}
+export function runIncoming45005({root,command,rendererHelpers,patchMain,getConfig}){
+ const target=attributionOwner45005(root),main=mainProcessAsset(root),source=readRendererModule(target),native=fs.readFileSync(main,'utf8');
  for(const contract of ['E=n("M2br")',"(0,a.jsx)(E.R,{isFromDot:y,message:f,"])one(source,contract);
  const helper=';const MTKtinrelayReact=n("PsLZ"),MTKtinrelayJsx=n("Kkz8"),MTKtinrelayBus=n("TL6G").O,MTKtinrelayMessageComponent=E.R;'+rendererHelpers('MTKtinrelayBus',{helperJsx:'MTKtinrelayJsx',messageComponent:'MTKtinrelayMessageComponent'});
  const pairs=[
@@ -23,17 +23,17 @@ export function runIncoming44273({root,command,rendererHelpers,patchMain,getConf
  if(!applied){if(source.includes('MTKtinrelayPointerNode')||native.includes('function MTKtinrelayInspect('))throw Error('Partial Tinrelay incoming module patch');for(const[b]of pairs)one(source,b);if(command==='apply'){let patched=source;for(const[b,a]of pairs)patched=patched.replace(b,()=>a);const patchedNative=patchMain(native,getConfig());writeRendererModule(target,patched+helper);fs.writeFileSync(main,patchedNative);}}
  return{state:applied||command==='apply'?'applied':'needs-apply',client:null,localShip:null,shipResolution:'runtime-message-and-observer-config',targets:[target.file,main].map(f=>path.relative(root,f))};
 }
-export function runOutgoing44273({root,command,rendererHelpers,acceptanceParser,patchMain}){
- const o=tinrelayOwners44273(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
+export function runOutgoing45005({root,command,rendererHelpers,acceptanceParser,patchMain}){
+ const o=tinrelayOwners45005(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
  if(command==='check'&&!readRendererModule(o.renderer).includes('function MTKtinrelayPointerNode(')){
   const source=readRendererModule(o.renderer),turn=readRendererModule(o.turn);
   for(const fragment of ['(0,a.jsx)(tw.a,{part:t,onCommandToggle:eO,inCommandRun:eD,nestedInActivityGroup:tj,runningExplorationLabel:tl,conversationId:ea,isReadOnly:er,item:G,','activityDisclosureScope:e4,toolActivityTurnKey:e3}'])one(source,fragment);
   const history=readRendererModule(o.history);for(const contract of ['n.d(t,{S:()=>N,w:()=>T})','M=n("htbW")','function N(e){var t;let n,i,s,o,d,c,m,p,f,h=(0,l.c)(38);','outputKey:x,output:t','aggregatedOutput:"",exitCode:y.exitCode'])one(history,contract);
   one(turn,"turnId:tO,clientUserMessageId:tD");one(turn,'lo&&er.C(s)){oO(s,"keep",t);continue}');
-  for(const[index,target]of o.classifiers.entries())one(readRendererModule(target),classifier44273(index));
+  for(const[index,target]of o.classifiers.entries())one(readRendererModule(target),classifier45005(index));
   return{state:'needs-apply',localShip:null,shipResolution:null,targets:[o.renderer.file,o.turn.file,...o.classifiers.map(x=>x.file),mainProcessAsset(root)].map(f=>path.relative(root,f))};
  }
- const transcript=readRendererModule({file:path.join(root,'webview/assets/async/749749.e60e3ca6cf.js'),id:'RzUI',parameters:['e','t','n']});
+ const transcript=readRendererModule({file:path.join(root,'webview/assets/async/749749.26d6a92a2e.js'),id:'RzUI',parameters:['e','t','n']});
  for(const fragment of ['Q:()=>eL','e:()=>eA','h:()=>ey','let eL=r.A(I.u,','i.current?.setItemDetailsOpen?.(r,!0)','function eA(e,t,n){let i=eO(e,t,n);return r.Q(I.u,'])one(transcript,fragment);
  let helpers=rendererHelpers('MTKtinrelayBus','MTKtinrelayJsx');
  const capture='function MTKtinrelayCaptureTurn(e,t,n,r){for(const i of n??[]){if(i?.type!=="exec")continue;const a=MTKtinrelayOutgoingAcceptance(i);if(a==null)continue;const s=e+"\\0"+t+"\\0"+a.transmission_id;if(r.has(s)||MTKtinrelayOutgoingAnchorState(e).records.has(a.transmission_id))continue;r.add(s);MTKtinrelayBus.dispatchMessage("mtk-tinrelay-outgoing-lookup",{requestId:crypto.randomUUID(),transmissionId:a.transmission_id,senderShip:a.sender_ship,recipientShip:a.recipient_ship,sourceThreadId:e,sourceTurnId:t})}}';
@@ -42,13 +42,13 @@ export function runOutgoing44273({root,command,rendererHelpers,acceptanceParser,
   ['if(r==null)return;let n=e=>a(e.filter(e=>e.sourceTurnId===t));','if(r==null)return;MTKtinrelayCaptureTurn(e,t,MTKitems,MTKseen.current);let n=e=>a(e.filter(e=>e.sourceTurnId===t));'],
   ['},[e,t,r]),MTKtinrelayReact.useEffect','},[e,t,r,MTKitems]),MTKtinrelayReact.useEffect']
  ]){one(helpers,before);helpers=helpers.replace(before,()=>after)}
- const helper=';'+transcriptHelpers44273()+helpers+'n.d(t,{MTKtinrelayCaptureSourceTurn:()=>MTKtinrelayCaptureSourceTurn,MTKtinrelayOutgoingTurnPresentations:()=>MTKtinrelayOutgoingTurnPresentations,MTKtinrelayOutgoingExec:()=>MTKtinrelayOutgoingExec});';
+ const helper=';'+transcriptHelpers45005()+helpers+'n.d(t,{MTKtinrelayCaptureSourceTurn:()=>MTKtinrelayCaptureSourceTurn,MTKtinrelayOutgoingTurnPresentations:()=>MTKtinrelayOutgoingTurnPresentations,MTKtinrelayOutgoingExec:()=>MTKtinrelayOutgoingExec});';
  add(o.renderer,[[null,helper]]);
  const historyOwner='function N(e){var t;let n,i,s,o,d,c,m,p,f,h=(0,l.c)(38);';
  const historyWrapper='function N(e){return "exec"===e.item.type?(0,a.jsx)(M.MTKtinrelayOutgoingExec,{...e,Component:MTKtinrelayNativeHistoryItem,sourceThreadId:e.conversationId,sourceTurnId:typeof e.toolActivityTurnKey==="string"&&e.toolActivityTurnKey.startsWith(e.conversationId+"\\0")?e.toolActivityTurnKey.slice(e.conversationId.length+1):void 0}):(0,a.jsx)(MTKtinrelayNativeHistoryItem,e)}';
  add(o.history,[[historyOwner,historyOwner.replace('function N(', 'function MTKtinrelayNativeHistoryItem(')],[null,historyWrapper]]);
  for(const[index,target]of o.classifiers.entries()){
-  const before=classifier44273(index),call=before.slice('case"exec":case"patch":return '.length),
+  const before=classifier45005(index),call=before.slice('case"exec":case"patch":return '.length),
     after='case"exec":return '+call.replace('"groupable"', 'MTKtinrelayOutgoingAcceptance(e)!=null?"standalone":"groupable"')+'case"patch":return '+call;
   add(target,[[before,after],[null,';'+acceptanceParser()]]);
  }
@@ -64,9 +64,9 @@ export function runOutgoing44273({root,command,rendererHelpers,acceptanceParser,
 }
 function count(s,v){return s.split(v).length-1}function one(s,v){if(count(s,v)!==1)throw Error('Upstream changed: Tinrelay module contract '+v)}
 
-function classifier44273(){return 'case"exec":case"patch":return u(d(e),"groupable");'}
+function classifier45005(){return 'case"exec":case"patch":return u(d(e),"groupable");'}
 
-function transcriptHelpers44273(){return String.raw`
+function transcriptHelpers45005(){return String.raw`
 const MTKtinrelayTranscript=n("RzUI"),MTKtinrelayTranscriptHooks=n("fo2r"),MTKtinrelayTranscriptScope=n("OWtl").u;
 function MTKtinrelayTranscriptCommand(e){if(e==null||e.type!=="commandExecution"||typeof e.command!=="string"||!/(?:^|[\s/"'])tinrelay(?:\s|$)/.test(e.command))return null;return{type:"exec",callId:e.id,executionStatus:e.status,output:{exitCode:e.exitCode,aggregatedOutput:e.aggregatedOutput}}}
 const MTKtinrelayTranscriptCommands=MTKtinrelayTranscript.e(e=>e==="commandExecution",MTKtinrelayTranscriptCommand);

@@ -15,6 +15,67 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.48 — Desktop 45005 adoption with a terminal limitation
+
+The December 19 UTC production ARM64 offer is
+[26.1215.41732 / 45005](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1215.41732.zip).
+The 746,238,987-byte ZIP passed Sparkle Ed25519 verification using the installed
+public key. The vendor application passed strict signature, stapled notarization
+and both archive integrity checks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `a2afcb283cd841ed70979664b9de7d114f62f70d920076f7cd447fbfcc12b6a8` |
+| Vendor native archive | `4bf37fe5e77b7f148b5a85407899218d0243aa1be5eee77275bd40dce2df836f` |
+| Vendor renderer archive | `2fefa0ac4849400844ca40d6101762c67dbaa0363fb48bad106526fbeb663306` |
+| 20-patch candidate native archive | `0e5326e356284db0c0ba4f2865dda606ae5c7a26facb316c405ef7a060cc2778` |
+| 20-patch candidate renderer archive | `ca171503aabed5fa96f483e973834618f2685b4040942733200aef57c64e20d2` |
+
+The application root moved to module `CkdG` in chunk 792831. That chunk also
+owns the readiness signal and one keyboard handler. The model selector now
+imports React as `y`. The probe checks the effect hook against the actual
+React import. The Dock test executes the native badge calculation and verifies
+muted and ordinary counts. The app-context text fingerprint matched 44273.
+
+The signed stage passed the composed and post-repack probes, byte-identical
+reapplication and both archive integrity checks. The binding audit covered
+17 files, 29 changed modules and 241 added import references. It found
+no new unbound names, missing exports or duplicate injected bindings.
+
+The CLI remains byte-identical to 44273 at `0.179.0-alpha.5.1`. The packaged
+sender retained task messages. An isolated loopback fixture verified a 475,000
+token usable window on named Astra cold resume, 258,400 on anonymous and
+other-model controls, and automatic compaction after 460k.
+
+The Node executable changed. Vendor helper 1002610 closed the isolated
+connection before replying. The retained 1002408 helper answered with IPC-5.
+All 173 helper files and both signing requirements matched the installed
+app. The JavaScript client passed the mocked turn cleanup check. This upgrade
+requires an existing qualified helper. The 19-patch default was not staged.
+
+On December 19 the supervisor upgraded 44273 to 45005 on macOS ARM64.
+The renderer reported ready after 49.9 seconds on the first launch without rescue.
+The installed archives, CLI, Node and 173 helper files matched the stage. Strict
+signature verification passed. The supervisor reported preserved screen capture
+permission and removed the rollback bundle and restart lock.
+
+An existing named chat resumed on Astra 6.3 High with 475,000 usable tokens.
+Roster colors and the room sigil appeared. The native send, completed named
+wait and direct acknowledgment rendered in sequence. A TinRelay self-send was
+accepted, routed and received. The outgoing card preceded the return in the
+live turn. Final order after collapse, the in-progress wait color and live
+notification behavior were not verified. Native accessibility and window
+capture passed. The Chrome extension opened, read and closed a temporary tab.
+
+**Failed live check — terminal toggle.** Control–backtick opened a right-hand
+terminal tab from the composer. With terminal input focused, both Control–backtick
+and Command–J left the tab visible. From the composer, Control–backtick returned
+focus to that tab. The six renderer assets containing the stock action and its
+command registrations matched the vendor archive. The action selects or creates
+a session and focuses its tab. The packaged probe only proves dispatch. To clear
+this limitation, verify that a second press hides the pane and reopening it keeps
+the same session. The first affected release is unknown.
+
 ## TMTK 0.2.47 — Desktop 44273 adoption
 
 The December 18 production ARM64 offer is

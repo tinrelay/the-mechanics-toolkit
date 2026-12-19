@@ -1,15 +1,15 @@
 import {instructionAsset} from '../../app-context-override/transform.mjs';
-import {terminalKeyboardOwners44273} from '../../terminal-toggle/profiles/build44273.mjs';
-import path from 'node:path';import fs from 'node:fs';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset}from '../../../src/main-process-asset.mjs';import{runtimeOwner44273}from '../../runtime-json-reload/profiles/build44273.mjs';import{rosterOwner44273}from '../../agent-roster/profiles/build44273.mjs';import{modelOwner44273}from '../../model-identity-guard/profiles/build44273.mjs';import{attributionOwner44273}from '../../cross-task-attribution/profiles/build44273.mjs';import{reasoningOwners44273}from '../../reasoning-retention/profiles/build44273.mjs';import{waitOwners44273}from '../../wait-thread-roster/profiles/build44273.mjs';
-export function registryOwners44273(root){return{runtime:runtimeOwner44273(root),app:rosterOwner44273(root),model:modelOwner44273(root),conversation:attributionOwner44273(root),turn:reasoningOwners44273(root).turn,tools:waitOwners44273(root)}}
-export function runBuild44273({root,command,bootstrap}){
- const o=registryOwners44273(root),native=fs.readFileSync(mainProcessAsset(root),'utf8'),entries=[];
+import {terminalKeyboardOwners45005} from '../../terminal-toggle/profiles/build45005.mjs';
+import path from 'node:path';import fs from 'node:fs';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset}from '../../../src/main-process-asset.mjs';import{runtimeOwner45005}from '../../runtime-json-reload/profiles/build45005.mjs';import{rosterOwner45005}from '../../agent-roster/profiles/build45005.mjs';import{modelOwner45005}from '../../model-identity-guard/profiles/build45005.mjs';import{attributionOwner45005}from '../../cross-task-attribution/profiles/build45005.mjs';import{reasoningOwners45005}from '../../reasoning-retention/profiles/build45005.mjs';import{waitOwners45005}from '../../wait-thread-roster/profiles/build45005.mjs';
+export function registryOwners45005(root){return{runtime:runtimeOwner45005(root),app:rosterOwner45005(root),model:modelOwner45005(root),conversation:attributionOwner45005(root),turn:reasoningOwners45005(root).turn,tools:waitOwners45005(root)}}
+export function runBuild45005({root,command,bootstrap}){
+ const o=registryOwners45005(root),native=fs.readFileSync(mainProcessAsset(root),'utf8'),entries=[];
  if(command==='check'&&!readRendererModule(o.runtime).includes('function MTKinstallRuntimeJsonReload(')){
-  const source=readRendererModule(o.runtime);if(!source.includes('let n=s.getInstance();n.initialize(),d.d(a,{},{J:function(e,a,d){'))throw Error('Unknown pristine registry runtime');
+  const source=readRendererModule(o.runtime);if(!source.includes('let n=s.getInstance();n.initialize(),c.d(a,{},{J:function(e,a,c){'))throw Error('Unknown pristine registry runtime');
   for(const owner of[o.app,o.model,o.conversation,o.turn,...o.tools])readRendererModule(owner);
   return{state:'needs-apply',apiVersion:1,packages:[],targets:[path.relative(root,o.runtime.file)]};
  }
- for(const owner of terminalKeyboardOwners44273(root))if(!readRendererModule(owner).includes(owner.after))throw Error('Registry requires composed terminal owner');
+ for(const owner of terminalKeyboardOwners45005(root))if(!readRendererModule(owner).includes(owner.after))throw Error('Registry requires composed terminal owner');
  const reg=(name,descriptor)=>`globalThis.__MTK_PATCH_REGISTRY__?.register?.("${name}",${descriptor});`;
  const add=(owner,markers,registrations)=>{const source=readRendererModule(owner);for(const marker of markers)if(!source.includes(marker))throw Error('Registry requires composed module '+marker);entries.push({owner,source,registrations})};
  add(o.runtime,['function MTKinstallRuntimeJsonReload('],[reg('runtimeJsonReload','{version:2,files:["agent-roster.json"]}')]);
