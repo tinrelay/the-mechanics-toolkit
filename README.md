@@ -21,27 +21,23 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.48` targets macOS Desktop `26.1215.41732` / build `45005`.
+TMTK `0.2.49` targets macOS Desktop `26.1215.61830` / build `46709`.
 The 20-patch upgrade keeps the [Computer Use helper](patches/macos-computer-use-service/)
 from an existing qualified installation and requires the same local signing identity.
-The supervised upgrade from 44273 passed launch, native task messaging, TinRelay
-delivery, macOS window capture and dedicated Chrome extension control.
+The supervised upgrade passed launch, native messaging and TinRelay delivery.
+After activity collapsed, the outgoing card stayed above **Worked** and before
+the incoming reply. See the [macOS runbook](qualification/macos.md).
 
-**Known limitation on 45005.** The terminal shortcut opens or focuses the right-hand
-terminal tab. Pressing it again leaves the pane open.
-See the [macOS runbook](qualification/macos.md).
+**Terminal shortcut.** On 45005 the shortcut opened or focused a right-hand terminal
+tab and left it open on a second press. The same stock action ships in 46709.
 
-This port verifies the separate native and renderer archives throughout staging and supervised
-replacement. The outgoing task and TinRelay source-turn fixes carry forward, alongside protected
-menus, wait colors, room styling and stable macOS permission identity. The bundled CLI is stock
-`0.179.0-alpha.5.1`. The local compaction repair remains inactive. Candidate proof and live
-acceptance remain separate.
+The bundled CLI is stock `0.179.0`. The packaged sender still marks task messages
+for retention. The local compaction repair remains inactive.
 
 [Model context preferences for named agents](patches/named-agent-context/) apply per-model
-limits to exact roster IDs on cold resume. After the upgrade to 45005, an existing named
-chat on Astra 6.3 High reported 475,000 usable tokens. The isolated fixture also verified
-automatic compaction with the expanded window.
-Model selection, reasoning effort and anonymous defaults stay intact.
+limits to exact roster IDs on cold resume. The isolated 46709 test verified 475,000 usable
+tokens on a named Astra 6.3 chat, 258,400 on the controls and automatic compaction.
+An existing named chat also reported 475,000 usable tokens on 46709.
 
 On 40556 the direct Desktop MCP socket rejected locally signed ancestry during initial adoption. TMTK
 selects the stock bundled app-tools stdio server, preserving its native
@@ -61,7 +57,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1215.41732`, build `45005` | [20-patch upgrade adopted with a terminal shortcut limitation](qualification/macos.md). |
+| macOS ARM64 application | `26.1215.61830`, build `46709` | [20-patch upgrade adopted, settled TinRelay order verified](qualification/macos.md). |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |
@@ -152,7 +148,7 @@ evidence, configuration, and non-goals.
 | [Reasoning retention](patches/reasoning-retention/) | Keeps completed reasoning open for opted-in exact task IDs while preserving manual collapse. |
 | [Model identity guard](patches/model-identity-guard/) | Blocks input when a pinned task silently changes model or reasoning effort. |
 | [Task attention policy](patches/task-attention-policy/) | Mutes selected ordinary completion notifications without hiding failures or output. |
-| [Terminal toggle](patches/terminal-toggle/) | Enables the shortcut in editable fields. On macOS 45005 it opens or focuses the terminal but cannot hide it. |
+| [Terminal toggle](patches/terminal-toggle/) | Enables the shortcut in editable fields. The macOS action opens or focuses the tab. Hiding it failed on 45005. |
 | [TinRelay presentation](patches/tinrelay-pointer-presentation/) | Renders verified incoming and accepted outgoing TinRelay correspondence in the conversation. |
 | [macOS menu title](patches/macos-menu-title/) | Restores `Codex` as the leading macOS application-menu label. |
 | [Native app-tools peer authorization](patches/native-app-tools-peer-authorization/) | Preserves native task tools and browser/host-service pipes; keeps vendor runtime ancestry for dedicated Chrome. |

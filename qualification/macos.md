@@ -15,6 +15,87 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.49 — Desktop 46709 and outgoing radio placement
+
+The December 21 UTC macOS ARM64 offer is
+[26.1215.61830 / 46709](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1215.61830.zip).
+The 746,241,968-byte ZIP passed Sparkle Ed25519 verification against the installed
+public key. The vendor application passed strict signature, stapled notarization
+and both archive integrity checks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `84d8e11a6dace2518e60f03845df37f9f998aaef3629c532264940330c425142` |
+| Vendor native archive | `dad0d677fc16ed36a19b3a2ff694bc83db3964f05cff5bbd386fdc4435c03e97` |
+| Vendor renderer archive | `51036c796595ce6506a0a378d2479fafadb730059add4150d8d5c17c250ed611` |
+| Initial 20-patch native archive | `9d690b9e7f880e780e18f96aa1d657e45eec7b739cf34e90a68ab6d0d482daf6` |
+| Initial 20-patch renderer archive | `138b4fce698c89118376ba163df85e4fbc307cba808d95ddb5d2cceba92019c2` |
+| Corrected 20-patch native archive | `7ff0ac8b605957015410d9e3d39cce554763c721ce5195a10ce95f11ffac30a9` |
+| Corrected 20-patch renderer archive | `298626f2522c17d55b7aa326901eb9bf3f4eddfc1e960e6b55d3c645488270a7` |
+
+All 290 native JavaScript files matched 45005. Eleven of 9,642 renderer scripts
+changed, including three the toolkit edits. The model picker now handles a
+Voyager specialty badge. The other two patched files differed only in identifiers
+and hashes. The app-context fingerprint matched 45005. All six terminal action
+and registration scripts also matched. Expect the prior hide limitation until
+a live check establishes otherwise.
+
+The stock CLI moved from `0.179.0-alpha.5.1` to `0.179.0`. The packaged sender
+set `retain: true` on both task sends and thread creation. An isolated loopback
+App Server fixture verified 475,000 usable tokens on named Astra 6.3 cold
+resume, 258,400 for anonymous chats and the other model, and automatic
+compaction on the turn following 460,000 reported input tokens.
+
+The initial signed candidate passed the composed and post-repack probes, byte-identical
+reapplication, strict signature verification and both archive integrity checks.
+The binding audit covered 17 files, 29 changed modules and 241 added import
+references. It found no new unbound names, missing exports or duplicate bindings.
+
+The new vendor Node executable received an IPC-5 reply from the preserved
+1002408 Computer Use helper. The vendor 1002610 helper again closed the isolated
+connection before replying. All 173 retained files matched the installed and
+canonical helper copies. The app and helper kept their signing requirements.
+The packaged client passed the mocked turn cleanup check. Only the 20-patch
+upgrade was staged.
+
+The first supervised upgrade from 45005 reached renderer readiness in 29.8
+seconds without rescue. Installed archives, CLI, Node and all 173 preserved
+helper files matched the stage. The restart lock and rollback copy were removed.
+An existing named chat resumed at 475,000 usable tokens on Astra 6.3 High.
+Native task messaging and reply, TinRelay delivery, accessibility, screen capture
+and a dedicated Chrome extension tab read passed. A combined cleanup and UI read
+timed out. A separate check confirmed the tab was gone and accessibility worked.
+
+The outgoing self-send appeared inside collapsed activity. The observer cached
+the accepted event promptly, but the source-turn record appeared almost five
+minutes later. A replay with the packaged projection showed how a completed
+turn could omit the send entirely until expansion. The renderer also put the
+card below the Worked header when it used a generic kept row.
+
+The corrected build preserves the send slot through transcript projection and
+places the verified card in a non-user bubble. Its signed stage passed both
+archive checks, byte-identical reapplication and post-repack probes. The
+binding audit covered 17 files, 30 changed modules and 242 added import
+references with no unresolved names, missing exports or duplicate bindings.
+
+The corrected 20-patch installation reached renderer readiness in 14.4 seconds
+without rescue. Both archive hashes matched the corrected pair above. Strict
+signature verification passed. The CLI, Node and all 173 helper files matched
+the stage. Screen capture permission was preserved. The supervisor removed
+the rollback copy and restart lock.
+
+The existing named chat resumed on Astra 6.3 High with 475,000 usable tokens.
+The native task send, named wait and direct acknowledgment rendered in order.
+One TinRelay self-send was accepted, routed and received. The renderer showed
+the send before the return while the turn was active. The single matching
+source-turn record was timestamped 17 ms after the observer cache file appeared.
+That measures local presentation bookkeeping, not delivery or rendering latency.
+
+After the turn settled, the accessibility tree showed the prompt, one outgoing
+card, the collapsed **Worked** button, the incoming return and the final reply
+in that order. The check did not expand activity. The preceding non-radio turn
+had no extra card. The terminal hide limitation was not retested on 46709.
+
 ## TMTK 0.2.48 — Desktop 45005 adoption with a terminal limitation
 
 The December 19 UTC production ARM64 offer is

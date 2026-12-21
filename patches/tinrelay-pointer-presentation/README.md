@@ -20,15 +20,14 @@ visibly hitches between cycles.
 Incoming cards and their sender labels are right-aligned with Codex's constrained bubble width.
 Outgoing cards remain left-aligned.
 
-On the current macOS target, the source turn reads command metadata from Codex's native transcript,
-independently of whether collapsed activity mounts a command row. For commands mentioning the
-TinRelay executable, it uses Codex's native detail-reader lifecycle to obtain withheld stdout,
-releasing that reader when the source turn unmounts. A command name is only a lookup hint: the same
-strict successful acceptance JSON and matching observer event still establish the presentation.
-Code-mode command wrappers need no special stdout parsing. Lightweight turn items alone no longer
-contain all command output in this renderer family. Existing cached sends can be reconstructed
-without replaying them; other platform profiles retain their existing integration.
-
+On the current macOS target, Codex can remove command slots from a completed
+turn before the renderer sees them. The patched transcript projection keeps the
+slot for a successful `tinrelay send` command, including the `--ship SHIP` form.
+It leaves stdout deferred. The source turn subscribes directly to that slot and
+uses the native detail reader independently of the activity disclosure. It
+releases the reader on unmount. A command match alone never creates a card.
+The renderer still requires the single-line acceptance JSON and a matching
+observer event. Other platform profiles retain their existing integration.
 
 *Outside correspondence belongs in the conversation without pretending it came from inside the room.*
 
@@ -182,9 +181,11 @@ for source ownership and leaves native output deferral, command props and disclo
 The classifier separates accepted sends from ordinary commands. The turn renderer
 checks the acceptance again when assigning the visibility role so that a standalone
 send stays outside collapsed work. Ordinary commands keep their native role.
-A completed outgoing card registers before native command activity and the final reply, so a
-return delivered into that activity follows its send. It must keep that order when activity
-collapses, while remaining inside its source turn.
+Once the turn finishes, its verified cards form a non-user bubble after the
+prompt and before the Worked header. A native `keep` row alone falls below that
+header. Turns without verified sends get no extra row. When testing, switch
+away before the send completes, return after the reply, and leave activity
+collapsed. Confirm the send is above its return without expanding the group.
 A behavioral probe executes the actual history wrapper with the live input shape: original
 acceptance output, a valid activity key and no direct turn ID. Foreign activity keys cannot supply
 a source turn. Helper-only tests do not qualify this integration boundary.

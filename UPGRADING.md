@@ -1,10 +1,33 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.48` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.49` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.49
+
+The macOS ARM64 target is `26.1215.61830` / `46709` with stock CLI `0.179.0`.
+Use the full production ZIP. Keep the roster, context preferences, instruction
+overrides and signing identity. The bundled app-context fingerprint matches 45005.
+
+For the 20-patch upgrade, stage while the working installation is still in place.
+Keep `macos-computer-use-service` and `"preserveInstalledComputerUse": true` in
+the private configuration. The default 19-patch example does not provision that helper.
+
+The supervised upgrade passed the outgoing TinRelay display check. If you
+staged an earlier build of this port, compare both archive hashes with the
+corrected pair in the [macOS runbook](qualification/macos.md). Both versions
+report Desktop build `46709`.
+
+To verify the display, send one TinRelay self-ping and let the turn finish.
+With **Worked** collapsed, look for one outgoing card above it and the incoming
+return below it. Check an existing named chat’s model, effort, context size
+and styling. Verify native messaging, named waits, window capture and dedicated
+Chrome control separately.
+The stock terminal action is unchanged. Check visibility after the second press
+without closing the session.
 
 ## 0.2.48
 

@@ -7,16 +7,16 @@ import os from "node:os";
 import path from "node:path";
 
 const windows = process.platform === "win32";
-import {matchesBuild45005} from "../patches/runtime-json-reload/profiles/build45005.mjs";
-import {tinrelayOwners45005} from "../patches/tinrelay-pointer-presentation/profiles/build45005.mjs";
+import {matchesBuild46709} from "../patches/runtime-json-reload/profiles/build46709.mjs";
+import {tinrelayOwners46709} from "../patches/tinrelay-pointer-presentation/profiles/build46709.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 import {parse} from "acorn";
-import {probeClassification45005} from "./tinrelay-classification-45005.mjs";
+import {probeClassification46709} from "./tinrelay-classification-46709.mjs";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: tinrelay-presentation-outgoing.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const current=matchesBuild45005(root), moduleOwners=current?tinrelayOwners45005(root):null;
+const current=matchesBuild46709(root), moduleOwners=current?tinrelayOwners46709(root):null;
 const renderer = current?moduleOwners.renderer.file:unique(fs.readdirSync(assets).filter(name =>
   /^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/.test(name)
 ).map(name => path.join(assets, name)), "conversation renderer");
@@ -186,6 +186,8 @@ if (current) {
       sourceTurnId:"cold-turn",transmissionId:coldAcceptance.transmission_id,recordedAtMs:Date.now(),event:coldEvent}});
   const saved = renderWithHooks("cold-collapsed-turn",rendererApi.turn,coldProps);
   assert.equal(saved.props.children[0].props.event,coldEvent);
+  assert.equal(renderWithHooks("cold-collapsed-turn",rendererApi.turn,
+    {...coldProps,turnId:"another-turn",items:[]}),null,"recycled turn has no prior card, even before effects run");
   assert.equal(dispatches.filter(e => e.type === "mtk-tinrelay-outgoing-lookup").length,1,
     "rerendering the same source turn does not repeat observer lookups");
   dispatches.length = 0;
@@ -271,7 +273,7 @@ assert.equal(reconstructed.props.children[0].props.event, event,
   "a fresh renderer rebuilds the card without the original command activity");
 assert.equal(reconstructed.props.children[0].props.sentAtMs, rendererAnchor.recordedAtMs,
   "a fresh renderer reconstructs the persisted event time");
-assert.match(turnCallSource, /MTKtinrelayOutgoingTurnPresentations,\{conversationId:[$A-Z_a-z][$\w]*,turnId:[$A-Z_a-z][$\w]*,turnFinished:/,
+assert.match(turnCallSource, /(?:MTKuseTinrelayPresentations\(|MTKtinrelayOutgoingTurnPresentations,)\{conversationId:[$A-Z_a-z][$\w]*,turnId:[$A-Z_a-z][$\w]*,turnFinished:/,
   "the turn renderer passes an explicit source-turn completion decision to outgoing hoisting");
 assert.ok(turnCallSource.includes("?.completed===!0") && (turnCallSource.includes("?.phase===`final_answer`")||current&&turnCallSource.includes('?.phase==="final_answer"')) &&
   (turnCallSource.includes(".status===`cancelled`")||current&&turnCallSource.includes('.status==="cancelled"')),
@@ -334,7 +336,7 @@ assert.equal((activitySource.match(/MTKtinrelayOutgoingAcceptance\(e\)!=null\?[`
 if(!current)assert.equal((rendererSource.match(/\(MTKtinrelayOutgoingExec,\{Component:/g) ?? []).length, 1,
   "one exec renderer owns the outgoing card");
 
-if(current){probeClassification45005(root,item,activityApi);}else{
+if(current){probeClassification46709(root,item,activityApi);}else{
 const collapseMarker = rendererSource.search(/([ia])\.type===`exec`&&MTKtinrelayOutgoingAcceptance\(\1\)!=null\|\|/);
 const collapseStart = rendererSource.lastIndexOf("function ", collapseMarker);
 const collapseEndMarker = rendererSource.indexOf("}function ", collapseMarker);

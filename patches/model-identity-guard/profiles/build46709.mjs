@@ -1,8 +1,8 @@
 import path from "node:path";
 import {readRendererModule, writeRendererModule} from "../../../src/renderer-module.mjs";
-import {rosterOwner45005} from "../../agent-roster/profiles/build45005.mjs";
+import {rosterOwner46709} from "../../agent-roster/profiles/build46709.mjs";
 
-export const build45005 = {
+export const build46709 = {
   ownerFunction: "function e7({serviceTierDefaults:e,conversationId:t,hasThreadResumeFailed:n=!1,",
   selectionOwner: "nE=np?nP?.model??tJ:nr,nA=nf?nC?.filter(({model:e})=>e!==eg.q):nC;",
   loadingOwner: "ne?.isLoading===!0||!eC.S(nb)",
@@ -13,23 +13,23 @@ export const build45005 = {
   reactAlias: "y"
 };
 
-export function modelOwner45005(root) {
-  return {file: path.join(root, "webview/assets/async/440541.e375b050fa.js"), id: "AKdv", parameters: ["e", "t", "n"]};
+export function modelOwner46709(root) {
+  return {file: path.join(root, "webview/assets/async/440541.57044b2123.js"), id: "AKdv", parameters: ["e", "t", "n"]};
 }
 
-export function runBuild45005({root, command, modelGuardHelper}) {
-  const owner = modelOwner45005(root);
+export function runBuild46709({root, command, modelGuardHelper}) {
+  const owner = modelOwner46709(root);
   let source = readRendererModule(owner);
-  for (const contract of [build45005.ownerFunction, build45005.selectionOwner, build45005.loadingOwner, build45005.loadingGateOwner, `${build45005.reactAlias}=n("PsLZ")`, 'eC=n("j44z")', 'eZ=n("hI9J")', "li=ll||\"error\"===nb"]) unique(source, contract);
-  const helper = modelGuardHelper(true).replace("S7.useEffect", `${build45005.reactAlias}.useEffect`);
-  const applied = source.includes(helper) && source.includes(build45005.appliedPublication);
+  for (const contract of [build46709.ownerFunction, build46709.selectionOwner, build46709.loadingOwner, build46709.loadingGateOwner, `${build46709.reactAlias}=n("PsLZ")`, 'eC=n("j44z")', 'eZ=n("hI9J")', "li=ll||\"error\"===nb"]) unique(source, contract);
+  const helper = modelGuardHelper(true).replace("S7.useEffect", `${build46709.reactAlias}.useEffect`);
+  const applied = source.includes(helper) && source.includes(build46709.appliedPublication);
   if (!applied) {
     if (source.includes('MTKuseModelIdentityGuard')) throw new Error('Upstream changed: partial model guard module patch');
-    unique(source, build45005.publicationBefore);
+    unique(source, build46709.publicationBefore);
     if (command === 'apply') {
-      if (!readRendererModule(rosterOwner45005(root)).includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze(')) throw new Error('Model guard requires agent-roster first');
-      source = source.replace(build45005.publicationBefore, () => build45005.publicationAfter) + ";" + helper;
-      if (!source.includes(helper) || !source.includes(build45005.appliedPublication)) throw new Error('Model guard insertion did not verify');
+      if (!readRendererModule(rosterOwner46709(root)).includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze(')) throw new Error('Model guard requires agent-roster first');
+      source = source.replace(build46709.publicationBefore, () => build46709.publicationAfter) + ";" + helper;
+      if (!source.includes(helper) || !source.includes(build46709.appliedPublication)) throw new Error('Model guard insertion did not verify');
       writeRendererModule(owner, source);
     }
   }

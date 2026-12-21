@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild45005} from "../runtime-json-reload/profiles/build45005.mjs";
-import {runBuild45005} from "./profiles/build45005.mjs";
+import {matchesBuild46709} from "../runtime-json-reload/profiles/build46709.mjs";
+import {runBuild46709} from "./profiles/build46709.mjs";
 import fs from "node:fs";
 import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner} from "../../src/main-process-asset.mjs";
 import path from "node:path";
@@ -20,7 +20,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: outgoing-message-receipt/patch.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if(matchesBuild45005(root)){console.log(JSON.stringify(runBuild45005({root,command,buildHelper,conversationHelpers,mainHelpers,currentMainHandlers})));process.exit(0);}
+if(matchesBuild46709(root)){console.log(JSON.stringify(runBuild46709({root,command,buildHelper,conversationHelpers,mainHelpers,currentMainHandlers})));process.exit(0);}
 
 const assets = path.join(root, "webview/assets");
 assertStockStyles();

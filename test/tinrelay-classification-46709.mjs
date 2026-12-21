@@ -1,7 +1,7 @@
-import assert from 'node:assert/strict';import{parse}from'acorn';import{readRendererModule}from'../src/renderer-module.mjs';import{probeTranscript45005}from'./tinrelay-transcript-45005.mjs';import{tinrelayOwners45005}from'../patches/tinrelay-pointer-presentation/profiles/build45005.mjs';
-export function probeClassification45005(root,item,acceptance){
- probeTranscript45005(root);
- const o=tinrelayOwners45005(root),shape=(item,kind)=>({item,kind}),identity=e=>e,ordinary={LS:()=>false};
+import assert from 'node:assert/strict';import{parse}from'acorn';import{readRendererModule}from'../src/renderer-module.mjs';import{probeTranscript46709,probeCollapsedCommand46709}from'./tinrelay-transcript-46709.mjs';import{tinrelayOwners46709}from'../patches/tinrelay-pointer-presentation/profiles/build46709.mjs';
+export function probeClassification46709(root,item,acceptance){
+ probeTranscript46709(root);
+ const o=tinrelayOwners46709(root),shape=(item,kind)=>({item,kind}),identity=e=>e,ordinary={LS:()=>false};
  const bindings=[{u:shape,d:identity,l:{Q:()=>false,L:()=>false}}];
  for(const[index,target]of o.classifiers.entries()){
   const source=readRendererModule(target),nodes=[];walk(parse(source,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(['FunctionDeclaration','FunctionExpression'].includes(n.type)&&source.slice(n.start,n.end).includes('case"exec":return'))nodes.push(n)});const node=nodes.at(-1);assert.ok(node);
@@ -25,13 +25,34 @@ export function probeClassification45005(root,item,acceptance){
  assert.equal(result.props.sourceThreadId,'source-task');assert.equal(result.props.sourceTurnId,'source-turn','derive the actual missing turnId from the native activity key');
  assert.equal(result.props.Component,native);assert.equal(render({...input,item:{type:'reasoning'}}).type,native);
  assert.equal(render({...input,toolActivityTurnKey:'another-task'+String.fromCharCode(0)+'turn'}).props.sourceTurnId,undefined,'a foreign activity key supplies no source turn');
- const registrations=[];walk(parse(turn,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='CallExpression'&&n.callee.name==='ow'&&n.arguments[0]?.value==='mtk-tinrelay-outgoing-turn-presentations')registrations.push(n)});
+ let rowBuilder;const registrations=[];walk(parse(turn,{ecmaVersion:'latest',sourceType:'module'}),n=>{if(n.type==='VariableDeclarator'&&n.id.name==='ow')rowBuilder=n.init;if(n.type==='CallExpression'&&n.callee.name==='ow'&&n.arguments[0]?.value==='mtk-tinrelay-outgoing-turn-presentations')registrations.push(n)});
  assert.equal(registrations.length,1);
  const call=registrations[0],program=turn.slice(call.start,call.end);
  assert.ok(call.end<turn.indexOf('let oS=om.length,')&&turn.indexOf('let oS=om.length,')<turn.indexOf('for(let{unit:s,role:r}of ek.k('),'radio presentation precedes activity and deferred response rows');
- const register=Function('ow','s','MTKtinrelayOutgoingTurnPresentations','tb','tO','s_','tF','rj','t_','tE','MTKtinrelayCaptureSourceTurn',program);
- for(const active of[true,false]){const rows=[];register((key,node,options)=>rows.push({key,node,options}),jsx,()=>{},'source-task','source-turn',active,{items:[item],status:active?'inProgress':'completed'},{completed:!active,phase:'final_answer'},'local','history',()=>{});
-  assert.equal(rows[0].node.props.children[0].props.historyEntityKey,'history');assert.equal(rows[0].node.props.children[1].props.turnFinished,!active);assert.deepEqual(rows[0].node.props.children[1].props.items,[item],'actual turn registration supplies canonical commands without mounting activity');assert.deepEqual(rows[0].options,{canFollow:false});
+ // Run Codex's row builder too. An empty bubble would move the disclosure
+ // boundary in every turn, even those with no radio traffic.
+ const register=Function('om','MTKradioCard','ey',
+  'let lo=false,r3=false,oy=null;const ow='+turn.slice(rowBuilder.start,rowBuilder.end)+';'+program);
+ const card={type:'radio'},rows=[],roles={k:row=>row.kind};
+ register(rows,card,roles);
+ register(rows,null,roles);
+ assert.equal(rows.length,1,'no empty row for an unverified or absent send');
+ assert.equal(rows[0].kind,'bubble','a settled send must precede the Worked header, outside activity');
+ assert.equal(rows[0].node,card);
+ assert.equal(rows[0].userBubble,false);
+ assert.equal(rows[0].canFollow,false);
+ const hookStart=turn.indexOf('MTKuseTinrelaySourceTurn({'),hookEnd=turn.indexOf('if(sL){let e,t,n;',hookStart);
+ assert.ok(hookStart>0&&hookEnd>hookStart&&hookEnd<call.start,'turn owns capture before any collapsed row can hide it');
+ const renderTurn=Function('MTKuseTinrelaySourceTurn','MTKuseTinrelayPresentations','tb','tO','s_','tF','rj','t_','tE',
+  turn.slice(hookStart,hookEnd)+'return MTKradioCard');
+ for(const active of [true,false]){
+  const node=renderTurn(props=>assert.equal(props.historyEntityKey,'history'),props=>{
+   assert.equal(props.turnFinished,!active);assert.deepEqual(props.items,[item]);
+   return props.turnFinished?card:null;
+  },'source-task','source-turn',active,{items:[item],status:active?'inProgress':'complete'},{completed:!active,phase:'final_answer'},'local','history');
+  assert.equal(node,active?null:card);
  }
+ probeCollapsedCommand46709(root);
+
 }
 function walk(n,f){if(!n||typeof n!=='object')return;if(typeof n.type==='string')f(n);for(const x of Object.values(n)){if(Array.isArray(x)){for(const y of x)walk(y,f);}else if(x&&typeof x==='object')walk(x,f)}}

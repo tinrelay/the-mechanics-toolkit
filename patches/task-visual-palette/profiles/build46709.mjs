@@ -1,9 +1,9 @@
-import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner45005}from '../../agent-roster/profiles/build45005.mjs';import{attributionOwner45005}from '../../cross-task-attribution/profiles/build45005.mjs';
+import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner46709}from '../../agent-roster/profiles/build46709.mjs';import{attributionOwner46709}from '../../cross-task-attribution/profiles/build46709.mjs';
 const owner=(root,file,id,parameters=['e','t','n'])=>({file:path.join(root,'webview/assets/async',file),id,parameters});
-export const paletteOwners45005=root=>({app:rosterOwner45005(root),room:owner(root,"359005.80a43c0241.js",'InNc'),fade:owner(root,"749749.26d6a92a2e.js","KkZX"),fades:[owner(root,"749749.26d6a92a2e.js","KkZX")],footer:owner(root,"351160.58be23a06c.js",'qUVP',['e','t','r']),delegation:attributionOwner45005(root),group:owner(root,"948336.1647b88045.js",'CTkl'),local:owner(root,'948336.1647b88045.js','Qce4'),localMenu:owner(root,"948336.1647b88045.js",'Z5Uo'),remoteActions:owner(root,"948336.1647b88045.js",'Z5Uo'),menus:['986603.e3af34dfa4.js'].map(f=>owner(root,f,'qZgX'))});
-export function runBuild45005({root,command,buildPaletteHelper}){
+export const paletteOwners46709=root=>({app:rosterOwner46709(root),room:owner(root,"359005.80a43c0241.js",'InNc'),fade:owner(root,"749749.6870f08d49.js","KkZX"),fades:[owner(root,"749749.6870f08d49.js","KkZX")],footer:owner(root,"351160.58be23a06c.js",'qUVP',['e','t','r']),delegation:attributionOwner46709(root),group:owner(root,"948336.1647b88045.js",'CTkl'),local:owner(root,'948336.1647b88045.js','Qce4'),localMenu:owner(root,"948336.1647b88045.js",'Z5Uo'),remoteActions:owner(root,"948336.1647b88045.js",'Z5Uo'),menus:['986603.e3af34dfa4.js'].map(f=>owner(root,f,'qZgX'))});
+export function runBuild46709({root,command,buildPaletteHelper}){
  const decoder=readRendererModule(owner(root,"245081.21c3b50baa.js",'d6Ff'));if(count(decoder,"W:c,g:u,z:l")!==1)throw Error('Unknown sidebar key decoder export');
- const o=paletteOwners45005(root);let helper=buildPaletteHelper({name:'build-45005',agentRoster:true,helperReplacements:[['QSl.useEffect','h.useEffect']]});
+ const o=paletteOwners46709(root);let helper=buildPaletteHelper({name:'build-46709',agentRoster:true,helperReplacements:[['QSl.useEffect','h.useEffect']]});
  helper=helper.replace('t.getAttribute("data-app-action-sidebar-thread-id")', 'MTKpaletteNativeTaskId(t.getAttribute("data-app-action-sidebar-thread-id"))').replace('function MTKusePaletteBootstrap(', 'function MTKpaletteNativeTaskId(e){let t=MTKpaletteKeyDecode(e);return t?.kind==="local"?t.threadId:t?.kind==="remote"?t.taskId:e}function MTKusePaletteBootstrap(');
  const metadata='function MTKsidebarMetadata(e){for(let t of document.querySelectorAll("[data-app-action-sidebar-thread-row]"))if(t.getAttribute("data-app-action-sidebar-thread-id")===e)';
  if(count(helper,metadata)!==1)throw Error('Unknown palette sidebar metadata owner');
@@ -53,7 +53,7 @@ function count(s,v){return s.split(v).length-1}
 
 // Incoming TinRelay owns the optional replacement bubble on this same wrapper.
 function paletteCanonical(source){
- source=source.replace("function b6(){MTKuseAttentionBootstrap45005();","function b6(){");
+ source=source.replace("function b6(){MTKuseAttentionBootstrap46709();","function b6(){");
  if(!source.includes('messageNode:MTKmessageNode}=e,y='))return source;
  return source.replace("c=(0,l.c)(26),{label:u,isFromDot:m","c=(0,l.c)(24),{label:u,isFromDot:m").replace('paletteSourceTitle:MTKsourceTitle,paletteSourceId:MTKsourceId,messageNode:MTKmessageNode}=e,y=','paletteSourceTitle:MTKsourceTitle,paletteSourceId:MTKsourceId}=e,y=');
 }

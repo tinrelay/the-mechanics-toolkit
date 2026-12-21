@@ -4,7 +4,7 @@ import path from "node:path";
 export function mainProcessAsset(root) {
   const build = path.join(root, ".vite/build");
   const legacy = fs.readdirSync(build).filter(name => /^main-.*\.js$/.test(name));
-  const profiles = [{version: "26.1215.41732", build: "45005", chunk: 134, hash: "ff7c3f7718821ee0", bootstrapChunk: 733, bootstrap: "98023088dd5e7074", module: 61550, loaderModule: 82413, logger: "exI", logging: "tN"}];
+  const profiles = [{version: "26.1215.61830", build: "46709", chunk: 134, hash: "ff7c3f7718821ee0", bootstrapChunk: 733, bootstrap: "98023088dd5e7074", module: 61550, loaderModule: 82413, logger: "exI", logging: "tN"}];
   if (legacy.length === 1 && !profiles.some(profile => fs.existsSync(path.join(build, `early-bootstrap-${profile.chunk}-${profile.hash}.js`)))) return path.join(build, legacy[0]);
   if (legacy.length !== 0) throw new Error("Upstream changed: ambiguous main-process assets");
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));

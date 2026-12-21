@@ -1,10 +1,11 @@
+import fs from 'node:fs';import path from 'node:path';import {mainProcessAsset} from '../src/main-process-asset.mjs';
 import assert from 'node:assert/strict';
 import {parse} from 'acorn';
 import {readRendererModule} from '../src/renderer-module.mjs';
-import {tinrelayOwners45005} from '../patches/tinrelay-pointer-presentation/profiles/build45005.mjs';
+import {tinrelayOwners46709} from '../patches/tinrelay-pointer-presentation/profiles/build46709.mjs';
 
-export function probeTranscript45005(root){
- const source=readRendererModule(tinrelayOwners45005(root).renderer),ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+export function probeTranscript46709(root){
+ const source=readRendererModule(tinrelayOwners46709(root).renderer),ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
  const names=['MTKtinrelayTranscriptCommand','MTKtinrelayCaptureSourceTurn','MTKtinrelayCaptureTurn','MTKtinrelayOutgoingAcceptance'];
  const functions=names.map(name=>{const node=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===name);assert.ok(node,'native transcript capture exists: '+name);return source.slice(node.start,node.end)}).join('');
  const accepted={state:'accepted',sender_ship:'source-ship',recipient_ship:'target-ship',transmission_id:'12345678-1234-4234-8234-123456789abc'};
@@ -26,4 +27,24 @@ export function probeTranscript45005(root){
  assert.equal(api.map({...command,command:'echo hello'}),null,'unrelated commands do not request stdout');
  assert.equal(api.map({...command,type:'userMessage'}),null);
  console.log('TinRelay native transcript hydration probe passed');
+}
+
+// Exercise the actual pre-render projection. A detail reader cannot hydrate an
+// item that Codex already omitted from the completed turn's transcript slots.
+export function probeCollapsedCommand46709(root) {
+ const command = {type:'commandExecution',status:'completed',exitCode:0,
+  command:'/bin/zsh -lc "tinrelay --ship source-ship send vera@target-ship --as author"'};
+ for (const file of [mainProcessAsset(root),path.join(root,'.vite/build/app-server-host.js'),
+  path.join(root,'webview/assets/async/749749.6870f08d49.js')]) {
+  const source=fs.readFileSync(file,'utf8');
+  const start=source.indexOf('case"commandExecution":return"inProgress"===');
+  const end=source.indexOf('case"userInputResponse":',start);
+  assert.ok(start>=0 && end>start && end-start<1024,'unique command role in '+file);
+  const role=Function('e','switch(e.type){'+source.slice(start,end)+'}');
+  assert.equal(role(command),'keep','completed send remains available before expansion in '+path.basename(file));
+  assert.equal(role({...command,command:'tinrelay --ship source-ship radio status transmission abc'}),'work');
+  assert.equal(role({...command,command:'echo hello'}),'work');
+  assert.equal(role({...command,exitCode:1}),'work');
+  assert.equal(role({...command,status:'inProgress',exitCode:null,command:'sleep 1'}),'keep');
+ }
 }

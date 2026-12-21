@@ -1,6 +1,6 @@
-import assert from 'node:assert/strict';import{parse}from'acorn';import path from 'node:path';import{readRendererModule}from '../src/renderer-module.mjs';import{rosterOwner45005}from '../patches/agent-roster/profiles/build45005.mjs';import{attentionRow45005,attention45005 as p}from '../patches/task-attention-policy/profiles/build45005.mjs';
-export function probeAttention45005(root){
- const app=readRendererModule(rosterOwner45005(root)),row=readRendererModule(attentionRow45005(root)),start=app.indexOf('const MTKattentionRosterBridge=1'),end=app.indexOf('function b6(){',start),helper=app.slice(start,end);let muted=true,subscriber;const diagnostics=[];
+import assert from 'node:assert/strict';import{parse}from'acorn';import path from 'node:path';import{readRendererModule}from '../src/renderer-module.mjs';import{rosterOwner46709}from '../patches/agent-roster/profiles/build46709.mjs';import{attentionRow46709,attention46709 as p}from '../patches/task-attention-policy/profiles/build46709.mjs';
+export function probeAttention46709(root){
+ const app=readRendererModule(rosterOwner46709(root)),row=readRendererModule(attentionRow46709(root)),start=app.indexOf('const MTKattentionRosterBridge=1'),end=app.indexOf('function b6(){',start),helper=app.slice(start,end);let muted=true,subscriber;const diagnostics=[];
  const realm={__MTK_AGENT_ROSTER__:{matches:(title,id)=>id==='ada'?[{data:{muteCompletion:muted}}]:title==='Invalid'?[{data:{muteCompletion:'yes'}}]:[],diagnose:x=>diagnostics.push(x),subscribe:f=>(subscriber=f,()=>{})}};
  const decoderSource=readRendererModule({file:path.join(root,'webview/assets/async/245081.21c3b50baa.js'),id:'d6Ff',parameters:['e','t','n']}),nativeExports={};
  const load=id=>{assert.ok(['n8y9','tRL3','E7Ps'].includes(id));return {V:()=>false,J:x=>x.toLowerCase()}};
@@ -18,7 +18,7 @@ export function probeAttention45005(root){
   assert.equal(bindings[name]('unknown'),null);
  }
  const atom={},updates=[],scope={set:(a,f)=>{assert.equal(a,atom);updates.push(f(0))}};
- const api=Function('globalThis','R','U','h','MTKattentionDecode',helper+';return {ignored:MTKattentionIgnored45005,thread:MTKattentionIgnoredThread45005,bootstrap:MTKuseAttentionBootstrap45005};')(realm,{L:()=>atom,g:()=>scope},{u:scope},{useEffect:f=>f()},bindings.MTKattentionDecode);
+ const api=Function('globalThis','R','U','h','MTKattentionDecode',helper+';return {ignored:MTKattentionIgnored46709,thread:MTKattentionIgnoredThread46709,bootstrap:MTKuseAttentionBootstrap46709};')(realm,{L:()=>atom,g:()=>scope},{u:scope},{useEffect:f=>f()},bindings.MTKattentionDecode);
  assert.equal(api.ignored(null,'ada'),true);assert.equal(api.ignored('Invalid','other'),false);assert.deepEqual(diagnostics,['invalid-mute-completion']);assert.equal(api.thread(()=>{},'local:ada'),true);assert.equal(api.thread(()=>{},'remote:ada'),true);assert.equal(api.thread(()=>{},'other'),false);
  api.bootstrap();subscriber();assert.deepEqual(updates,[1]);muted=false;assert.equal(api.ignored(null,'ada'),false);
  for(const x of[p.dockAfter,p.notificationAfter,p.atomAfter])assert.ok(app.includes(x));for(const x of[p.titleAfter,...p.patchedPrimary])assert.ok(row.includes(x));
@@ -28,12 +28,12 @@ export function probeAttention45005(root){
  const tokens=Object.fromEntries(['hosted','hostedCount','mode','hidden','automation','sidebar','orbit','orbitRoot','orbitKeys','unread','cloud','local','extras','localId'].map(k=>[k,Symbol(k)]));
  let mode='work',mute=false,projectCalls=0;
  const values=new Map([[tokens.hosted,false],[tokens.hostedCount,{data:99}],[tokens.hidden,new Set],[tokens.automation,{unreadAutomationThreadIds:new Set,unreadRunCount:2}],[tokens.sidebar,{allSidebarThreadKeys:['local:ada','local:ordinary']}],[tokens.orbit,false],[tokens.unread,['local:ada','local:ordinary']],[tokens.cloud,true],[tokens.local,'native-local-setting'],[tokens.extras,['native-extra']]]);
- const deps={t:key=>key===tokens.mode?mode:key===atom?0:values.get(key),MTKattentionPolicyAtom:atom,ds:{l:tokens.mode},me:tokens.hidden,f8:{P:tokens.automation},f9:{b:tokens.sidebar},f5:{a:tokens.orbit,N:tokens.orbitRoot},f0:{L:tokens.orbitKeys},f$:{Q:tokens.unread},mt:tokens.cloud,mn:tokens.extras,to:{K:tokens.local},nQ:{_:tokens.localId},hf:{g:bindings.MTKattentionDecode},sA:{s:x=>{assert.equal(x,'native-local-setting');return 'local-allowed'},F:o=>{projectCalls++;assert.deepEqual(o,{cloudThreadsAllowed:true,localThreadsAllowed:'local-allowed',threadKeys:['local:ada','local:ordinary']});return o.threadKeys}},MTKattentionIgnoredThread45005:(_get,key)=>mute&&key==='local:ada'};
+ const deps={t:key=>key===tokens.mode?mode:key===atom?0:values.get(key),MTKattentionPolicyAtom:atom,ds:{l:tokens.mode},me:tokens.hidden,f8:{P:tokens.automation},f9:{b:tokens.sidebar},f5:{a:tokens.orbit,N:tokens.orbitRoot},f0:{L:tokens.orbitKeys},f$:{Q:tokens.unread},mt:tokens.cloud,mn:tokens.extras,to:{K:tokens.local},nQ:{_:tokens.localId},hf:{g:bindings.MTKattentionDecode},sA:{s:x=>{assert.equal(x,'native-local-setting');return 'local-allowed'},F:o=>{projectCalls++;assert.deepEqual(o,{cloudThreadsAllowed:true,localThreadsAllowed:'local-allowed',threadKeys:['local:ada','local:ordinary']});return o.threadKeys}},MTKattentionIgnoredThread46709:(_get,key)=>mute&&key==='local:ada'};
  const count=Function(...Object.keys(deps),'return ('+app.slice(dock.start,dock.end)+');')(...Object.values(deps));
  const get=key=>key===tokens.mode?mode:values.get(key);
  assert.equal(count({get}),5,'Dock preserves native automation, extra and ordinary task counts');mute=true;
  assert.equal(count({get}),4,'only the opted-out task is removed from the native badge');
  mode='chat';assert.equal(count({get}),4,'non-work mode keeps the native unread thread list');assert.equal(projectCalls,2,'native work projection only runs in work mode');
  const expression=p.patchedPrimary[0].slice(p.patchedPrimary[0].indexOf('=')+1),decide=Function('MTKattentionIgnoredForTask','nD','tR','nm',`return ${expression}`);assert.equal(decide(true,false,true,true),false);assert.equal(decide(false,false,true,true),true);assert.equal(decide(false,true,true,true),false);assert.equal(decide(false,false,false,true),false);assert.equal(decide(false,false,null,true),true);
- console.log('task attention 45005 behavior probe passed');
+ console.log('task attention 46709 behavior probe passed');
 }

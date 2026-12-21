@@ -3,9 +3,9 @@ import path from 'node:path';
 import {readRendererModule} from '../src/renderer-module.mjs';
 
 // Exercise the packaged sender and its real capability/version comparator. No model call.
-export function probeDelegationRetention45005(root) {
+export function probeDelegationRetention46709(root) {
   const factories = new Map();
-  const file = path.join(root, 'webview/assets/async/749749.26d6a92a2e.js');
+  const file = path.join(root, 'webview/assets/async/749749.6870f08d49.js');
   for (const id of ['KBsB', 'Ehlj', 'ldD6']) factories.set(id, readRendererModule({file:id==='KBsB'?file:path.join(root,'webview/assets/25888.2a17f609e4.js'), id, parameters:id==='KBsB'?['e','t','n']:['e','t','n']}));
   const cache = new Map([['N2rm', {iw:'remote'}], ['wS3P', {}]]);
   const load = id => {
@@ -22,7 +22,7 @@ export function probeDelegationRetention45005(root) {
   };
   const sender = load('KBsB');
   for (const toolName of ['send_message_to_thread','create_thread']) {
-    const request=sender.o({appServerVersion:'0.179.0-alpha.5.1',sourceThreadId:'source',input:'current <task>',toolName});
+    const request=sender.o({appServerVersion:'0.179.0',sourceThreadId:'source',input:'current <task>',toolName});
     assert.deepEqual(request.input,[]);
     assert.equal(request.toolOutput.retain,true);
     assert.equal(request.toolOutput.name,toolName);

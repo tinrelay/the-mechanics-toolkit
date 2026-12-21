@@ -62,7 +62,7 @@ function patchMain(value) {
 function mainProfile(value) {
   if (value.includes('ev=new au;ev.add(er),ev.add(ep)')) {
     for(const contract of ['ev=new au;ev.add(er),ev.add(ep)', 'await tR.app.whenReady(),', 'eg("main app.whenReady resolved",eS)']) {
-      if(count(value,contract)!==1)throw Error("Upstream changed: build-45005 app-ready owner");
+      if(count(value,contract)!==1)throw Error("Upstream changed: build-46709 app-ready owner");
     }
     return {helperOwner:mainLoggerOwner(value)[0],startup:'eg("main app.whenReady resolved",eS)',electron:"tR",disposers:"ev"};
   }
