@@ -3,7 +3,7 @@ import {parse} from 'acorn';
 import {transformNamedAgentContext,transportBefore,connectionBefore} from '../patches/named-agent-context/patch.mjs';
 import {namedAgentContextParams} from '../patches/named-agent-context/runtime.mjs';
 
-const fixture='class q{options;ioStatsTracker;send(e,t){if(this.readyState!==_.v.Open)'+transportBefore+'(t??Buffer.byteLength(e,"utf8"))+1),this.proc.stdin.write(e)}};function create(n,o,e){return '+connectionBefore+'};const event="stdio_transport_spawned";';
+const fixture='class q{options;ioStatsTracker;send(e,t){if(this.readyState!==E.v.Open)'+transportBefore+'(t??Buffer.byteLength(e,"utf8"))+1),this.proc.stdin.write(e)}};function create(n,a,e){return '+connectionBefore+'};const event="stdio_transport_spawned";';
 const result=transformNamedAgentContext(fixture);
 assert.equal(result.state,'needs-apply');
 assert.ok(result.source.includes(namedAgentContextParams.toString()));
@@ -13,7 +13,7 @@ assert.equal(transformNamedAgentContext(result.source).source,result.source);
 assert.throws(()=>transformNamedAgentContext(fixture+fixture),/Upstream changed/);
 const ast=parse(result.source,{ecmaVersion:'latest'}),method=ast.body[0].body.body.find(x=>x.key?.name==='send');
 const sent=[],sizes=[],calls=[];
-const send=Function('_','require','MTKnamedAgentContextParams','return ({'+result.source.slice(method.start,method.end)+'}).send')(
+const send=Function('E','require','MTKnamedAgentContextParams','return ({'+result.source.slice(method.start,method.end)+'}).send')(
  {v:{Open:'open'},l:Error},name=>name==='node:fs'?{}:name==='node:path'?{join:(...x)=>x.join('/')}:name==='node:os'?{homedir:()=>'/home/example'}:{randomUUID:()=>''},
  (method,params,host,runtime)=>{calls.push({method,host,home:runtime.codexHome});return{...params,config:{model_catalog_json:'/scoped/models.json'}}});
 const owner={options:{MTKlocalContext:true,env:{}},readyState:'open',proc:{stdin:{write:x=>sent.push(x)}},ioStatsTracker:{trackWritten:x=>sizes.push(x)}};

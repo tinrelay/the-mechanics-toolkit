@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-import {matchesBuild46709} from "../patches/runtime-json-reload/profiles/build46709.mjs";
-import {probeDot46709} from "./dot-lifecycle-protection-46709.mjs";
-if(matchesBuild46709(process.argv[2])){await probeDot46709(process.argv[2]);process.exit(0);}
+import {matchesBuild47485} from "../patches/runtime-json-reload/profiles/build47485.mjs";
+import {probeDot47485} from "./dot-lifecycle-protection-47485.mjs";
+if(matchesBuild47485(process.argv[2])){await probeDot47485(process.argv[2]);process.exit(0);}
 const assets=path.join(process.argv[2],"webview/assets");
 const file=fs.readdirSync(assets).find(n=>/^app-initial-.*\.js$/.test(n));
 const source=fs.readFileSync(path.join(assets,file),"utf8");

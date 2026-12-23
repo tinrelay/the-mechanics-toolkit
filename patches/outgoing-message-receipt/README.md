@@ -29,6 +29,11 @@ Thinking/Working activity when the turn settles. Native transcript positions int
 with received requests; a reply follows the request that preceded its call, even when several
 requests and sends share one turn. Wall-clock discovery time does not determine placement.
 
+The macOS conversation subscription keeps the exact
+`codex_app.send_message_to_thread` slot in the completed transcript. This
+preserves the send's position relative to a later acknowledgment. It changes
+which items the display keeps, without changing tool availability or delivery.
+
 Codex's lightweight turn projection may omit tools entirely. A narrow native transcript selector
 reads only task-message calls and retains their per-item detail readers while the turn is mounted.
 It releases those readers on unmount. Native incoming rows retain their source identity for the

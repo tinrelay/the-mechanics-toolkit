@@ -41,10 +41,10 @@ for(const final of [{key:'earlier-answer',role:'final',MTKsource:{searchItemId:'
 console.log('outgoing timeline live/settled ordering probe passed');
 
 if (process.argv[2]) {
-  const {receiptOwners46709} = await import('../patches/outgoing-message-receipt/profiles/build46709.mjs');
+  const {receiptOwners47485} = await import('../patches/outgoing-message-receipt/profiles/build47485.mjs');
   const {readRendererModule} = await import('../src/renderer-module.mjs');
   const {parse} = await import('acorn');
-  const owners = receiptOwners46709(process.argv[2]);
+  const owners = receiptOwners47485(process.argv[2]);
   const source = readRendererModule(owners.conversation), turn = readRendererModule(owners.turn);
   const tree = parse(source, {ecmaVersion: 'latest'});
   const hook = tree.body.find(node => node.id?.name === 'MTKuseOutboundTimeline');
@@ -57,7 +57,37 @@ if (process.argv[2]) {
   assert.deepEqual(actualMerge([{key:'answer',role:'final',MTKsource:{searchItemId:'answer'}},lateRequest],{items:[send('late-send')],order:['answer','late-request','late-send']},item=>item).map(row=>row.key),['answer','late-request','mtk-outgoing-late-send'],'the injected helper keeps a later reply after its request, even after an earlier final answer');
 
   assert.ok(turn.includes('MTKoutboundTimeline=MTKuseOutboundTimeline('));
-  assert.ok(turn.includes('MTKbodyLength=om.length,oF=MTKmergeOutboundTimelineRows(om.slice(),MTKoutboundTimeline)'));
-  assert.ok(turn.includes('...l,MTKsource:s,node:t'), 'native incoming rows retain transcript identity for ordering');
+  assert.ok(turn.includes('MTKbodyLength=oC.length,oB=MTKmergeOutboundTimelineRows(oC.slice(),MTKoutboundTimeline)'));
+  assert.ok(turn.includes('...a,MTKsource:r,node:t'), 'native incoming rows retain transcript identity for ordering');
+  // When the conversation folds, the host drops ordinary MCP calls from the
+  // item slots. Exercise the actual subscription and host predicate before merging.
+  const {readFileSync} = await import('node:fs');
+  const {join} = await import('node:path');
+  const {parseExpressionAt} = await import('acorn');
+  const transcript = readRendererModule({...owners.turn, id:'Udxq'});
+  const declarations = parse(transcript,{ecmaVersion:'latest'}).body.flatMap(n=>n.declarations??[]);
+  const initializer = name => {
+    const node = declarations.find(d=>d.id.name===name).init;
+    return transcript.slice(node.start,node.end);
+  };
+  const tools = Function('r','I','k','v','u','d','l','const eV={},g='+initializer('g')+';return '+initializer('P'))(
+    {Q:(_scope,build)=>build}, {}, 'loaded', {k:'tools'}, {G:'codex_app'}, {F:'automation_update'}, ()=>undefined);
+  const host = readFileSync(join(process.argv[2],'.vite/build/app-server-host.js'),'utf8');
+  const policy = host.match(/case"mcpToolCall":return (t\?\.has\(e\)\|\|K\(e\)\?"keep":"work")}}class Y\{/);
+  assert.ok(policy,'native completed-turn MCP retention policy');
+  const start = host.indexOf('class Y{',policy.index);
+  const end = parseExpressionAt(host,start,{ecmaVersion:'latest'}).end;
+  const retain = Function('tools','K',host.slice(start,end)+';const t=new Y(tools);return e=>'+policy[1]);
+  for (const loaded of [false,true]) {
+    const catalog = tools({derived$:(_initial,get)=>get()},'chat',{get:key=>key==='loaded'?loaded:[{server:'other',tool:'custom'}]});
+    const role = retain(catalog,()=>false);
+    assert.equal(role({server:'other',tool:'custom'}),loaded?'keep':'work');
+    assert.equal(role({...raw,server:'other'}),'work');
+    assert.equal(role({...raw,tool:'read_thread'}),'work');
+    const slots = ['request',...(role(raw)==='keep'?[raw.id]:[]),'ack'];
+    const settled = actualMerge([request('request'),request('ack')],{items:[send(raw.id)],order:slots},item=>item);
+    assert.deepEqual(settled.map(row=>row.key),['request','mtk-outgoing-send-one','ack'],
+      'the completed transcript keeps the send before its acknowledgment');
+  }
   console.log('packaged outgoing timeline ownership probe passed');
 }

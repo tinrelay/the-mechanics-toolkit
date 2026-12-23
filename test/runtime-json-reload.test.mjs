@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {mainProcessAsset, mainLoggerOwner} from "../src/main-process-asset.mjs";
 import path from "node:path";
-import {matchesBuild46709, runtimeOwner46709} from "../patches/runtime-json-reload/profiles/build46709.mjs";
+import {matchesBuild47485, runtimeOwner47485} from "../patches/runtime-json-reload/profiles/build47485.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: runtime-json-reload.test.mjs EXTRACTED_ASAR_ROOT");
 const assets = path.join(root, "webview/assets");
 const mainDirectory = path.join(root, ".vite/build");
-const moduleOwner = matchesBuild46709(root) ? runtimeOwner46709(root) : null;
+const moduleOwner = matchesBuild47485(root) ? runtimeOwner47485(root) : null;
 const renderer = moduleOwner?.file ?? rendererFile(assets);
 const main = mainProcessAsset(root);
 const rendererSource = moduleOwner == null ? fs.readFileSync(renderer, "utf8") : readRendererModule(moduleOwner);
@@ -171,7 +171,7 @@ assert.equal(closeCount, 2);
 assert.ok(mainSource.includes('case`mtk-runtime-json-watch`:MTKstartRuntimeJsonWatch(e,this.windowManager,t.roots);break'));
 assert.ok(
   new RegExp(`${rendererTerminator.groups.bus}=[$A-Z_a-z][$\\w]*\\.getInstance\\(\\),MTKinstallRuntimeJsonReload\\(\\),`).test(rendererSource) ||
-  (moduleOwner != null && rendererSource.includes('let n=s.getInstance();const MTKruntimeBus=n;n.initialize(),MTKinstallRuntimeJsonReload(),c.d(a,{},{J:function(e,a,c){')) ||
+  (moduleOwner != null && rendererSource.includes('let s=r.getInstance();const MTKruntimeBus=s;s.initialize(),MTKinstallRuntimeJsonReload(),d.d(a,{},{J:function(e,a,d){')) ||
   rendererSource.includes("MTKinstallRuntimeJsonReload();export{"),
   "runtime reload installs after the host bus is available"
 );

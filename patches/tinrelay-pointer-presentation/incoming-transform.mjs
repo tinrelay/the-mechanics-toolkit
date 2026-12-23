@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild46709} from "../runtime-json-reload/profiles/build46709.mjs";
-import {runIncoming46709} from "./profiles/build46709.mjs";
+import {matchesBuild47485} from "../runtime-json-reload/profiles/build47485.mjs";
+import {runIncoming47485} from "./profiles/build47485.mjs";
 import fs from "node:fs";
 import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner, isWebpackMain} from "../../src/main-process-asset.mjs";
 import path from "node:path";
@@ -10,7 +10,11 @@ import {incomingBuild9647, incomingBuild10954} from "./profiles/linux.mjs";
 
 const VISUAL_CSS = '@keyframes mtk-tinrelay-signal{0%{transform:scale(1);opacity:0}15%{opacity:.28}50%{opacity:.52}85%{opacity:.28}100%{transform:scale(1.12);opacity:0}}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal{width:100%}[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal>.group{align-items:flex-start}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]{position:relative;overflow:hidden;isolation:isolate;background:#050607!important;box-shadow:inset 0 0 0 1px #34383D;color:#F1F3F5!important}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble] *{color:#F1F3F5!important}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::before,[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::after{content:"";position:absolute;z-index:0;inset:-38%;transform-origin:14% 82%;pointer-events:none;background:repeating-radial-gradient(circle at 14% 82%,transparent 0 35px,rgba(190,196,204,.34) 35px 37px,transparent 37px 78px);animation:mtk-tinrelay-signal 6s linear infinite;will-change:transform,opacity}[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]{background:#303438!important;box-shadow:inset 0 0 0 1px #626971}[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]::before,[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]::after{inset:0;transform-origin:7% 72%;background:repeating-radial-gradient(circle at 7% 72%,transparent 0 35px,rgba(11,12,14,.52) 35px 37px,transparent 37px 78px)}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::after{animation-delay:-3s}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]>*{position:relative;z-index:1}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal .whitespace-pre-wrap{white-space:normal}@media (prefers-reduced-motion:reduce){[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::before{animation:none;transform:scale(1);opacity:.58}[data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::after{display:none}}html.electron-light [data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]{background:#F7F8FA!important;box-shadow:inset 0 0 0 1px #C9D0D7;color:#1B1F23!important}html.electron-light [data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble] *{color:inherit!important}html.electron-light [data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::before,html.electron-light [data-mtk-tinrelay-pointer].mtk-tinrelay-signal [data-user-message-bubble]::after{background:repeating-radial-gradient(circle at 14% 82%,transparent 0 35px,rgba(69,78,88,.24) 35px 37px,transparent 37px 78px)}html.electron-light [data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]{background:#E3E7EB!important;box-shadow:inset 0 0 0 1px #B5BEC7;color:#171B1F!important}html.electron-light [data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]::before,html.electron-light [data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal [data-user-message-bubble]::after{background:repeating-radial-gradient(circle at 7% 72%,transparent 0 35px,rgba(52,62,72,.28) 35px 37px,transparent 37px 78px)}';
 
-const OUTGOING_ALIGNMENT_CSS = '[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal>[class~="group/user-message"]{align-items:flex-start}';
+// Codex can move the actions beside the bubble when the turn settles.
+// Mirror that row like the native left-hand layout, leaving the footer and incoming messages alone.
+const OUTGOING_GROUP = '[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal>[class~="group/user-message"]';
+const OUTGOING_ALIGNMENT_CSS = OUTGOING_GROUP + '{align-items:flex-start}' +
+  OUTGOING_GROUP + '>.flex.w-full.justify-end:has([data-user-message-bubble]){flex-direction:row-reverse}';
 
 const command = process.argv[2];
 const root = path.resolve(process.argv[3] ?? "");
@@ -19,7 +23,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: tinrelay-pointer-presentation/incoming-transform.mjs check|apply EXTRACTED_ASAR_ROOT [--config TOOLKIT_CONFIG]");
 }
 
-if(matchesBuild46709(root)){console.log(JSON.stringify(runIncoming46709({root,command,rendererHelpers,patchMain,getConfig:configuredTinrelay})));process.exit(0);}
+if(matchesBuild47485(root)){console.log(JSON.stringify(runIncoming47485({root,command,rendererHelpers,patchMain,getConfig:configuredTinrelay})));process.exit(0);}
 
 const assets = path.join(root, "webview/assets");
 const renderer = uniqueFile(/^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/);
@@ -380,19 +384,19 @@ function mainHelpers(config, childProcess) {
 }
 
 function mainProcessProfile(source) {
-  if (source.includes('let exI=tN.v("electron-message-handler")')) {
+  if (source.includes('let eb1=tO.v("electron-message-handler")')) {
     const entry = fs.readFileSync(path.join(root,".vite/build/early-bootstrap.js"),"utf8");
-    if(count(source,'61550(e,t,r){')!==1 || count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-46709 child-process binding");
+    if(count(source,'21691(e,t,r){')!==1 || count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-47485 child-process binding");
     return {binding:"const MTKtinrelayChild=r(95398);",childProcess:"MTKtinrelayChild",helperOwner:mainLoggerOwner(source)[0]};
   }
   if(source.includes('let eyy=(0,tv.vB9)("electron-message-handler")')) {
     const entry=fs.readFileSync(path.join(root,".vite/build/early-bootstrap.js"),"utf8");
-    if(count(source,'var rp=r(95398),rg=r(73127)')!==1||count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-46709 child-process binding");
+    if(count(source,'var rp=r(95398),rg=r(73127)')!==1||count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-47485 child-process binding");
     return {childProcess:"rp",helperOwner:mainLoggerOwner(source)[0]};
   }
   if(source.includes('ep=new ty.kec;ep.add(G),ep.add(ea)')) {
     const entry=fs.readFileSync(path.join(root,".vite/build/early-bootstrap.js"),"utf8");
-    if(count(source,'var rA=r(95398),rE=r(78335)')!==1||count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-46709 child-process binding");
+    if(count(source,'var rA=r(95398),rE=r(78335)')!==1||count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-47485 child-process binding");
     return {childProcess:"rA",helperOwner:mainLoggerOwner(source)[0]};
   }
   if (isWebpackMain(source)) {

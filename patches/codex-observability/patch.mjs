@@ -60,11 +60,11 @@ function patchMain(value) {
 }
 
 function mainProfile(value) {
-  if (value.includes('ev=new au;ev.add(er),ev.add(ep)')) {
-    for(const contract of ['ev=new au;ev.add(er),ev.add(ep)', 'await tR.app.whenReady(),', 'eg("main app.whenReady resolved",eS)']) {
-      if(count(value,contract)!==1)throw Error("Upstream changed: build-46709 app-ready owner");
+  if (value.includes('ev=new af;ev.add(er),ev.add(ep)')) {
+    for(const contract of ['ev=new af;ev.add(er),ev.add(ep)', 'await tA.app.whenReady(),', 'eg("main app.whenReady resolved",eS)']) {
+      if(count(value,contract)!==1)throw Error("Upstream changed: build-47485 app-ready owner");
     }
-    return {helperOwner:mainLoggerOwner(value)[0],startup:'eg("main app.whenReady resolved",eS)',electron:"tR",disposers:"ev"};
+    return {helperOwner:mainLoggerOwner(value)[0],startup:'eg("main app.whenReady resolved",eS)',electron:"tA",disposers:"ev"};
   }
 
   const id = "[$A-Z_a-z][$\\w]*";

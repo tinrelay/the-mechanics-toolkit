@@ -11,11 +11,11 @@ if (!process.argv[2]) throw new Error("usage: native-app-tools-peer-authorizatio
 const build = path.join(root, ".vite/build");
 const source = fs.readFileSync(mainProcessAsset(root), "utf8");
 const start = source.indexOf("function MTKnativeAppToolsPeerAuthorizer()");
-const current=source.includes('ev=new au;ev.add(er),ev.add(ep)');
+const current=source.includes('ev=new af;ev.add(er),ev.add(ep)');
 let helperNode;const ast=parse(source,{ecmaVersion:"latest",sourceType:"module"});walk(ast,x=>{if(x.type==="FunctionDeclaration"&&x.id?.name==="MTKnativeAppToolsPeerAuthorizer")helperNode=x});
 const end = helperNode?.end??source.indexOf("async function ", start);
-const owner = current ? "46709" : source.slice(end).match(/^async function ([A-Za-z_$][\w$]*)\(/)?.[1];
-const profiles = {"46709": {authorizer:"o0",addon:"t",socketVar:"n",authParam:"d",devVar:"i"}};
+const owner = current ? "47485" : source.slice(end).match(/^async function ([A-Za-z_$][\w$]*)\(/)?.[1];
+const profiles = {"47485": {authorizer:"lW",addon:"t",socketVar:"n",authParam:"d",devVar:"i"}};
 const profile = Object.hasOwn(profiles, owner) ? profiles[owner] : null;
 assert.ok(profile, "known native app-tools owner");
 assert.ok(start >= 0 && end > start, "localized native app-tools peer helper");
@@ -63,7 +63,7 @@ if(current){
  assert.equal(transport.verifyingIdentity,Buffer.from('identity').toString('base64'));
  assert.equal(typeof transport.dispose,'function');
  probeNativeBrowserBuilder(source,ast);
- for(const seam of ["async function({apiImpl:e,sessionPipeKey:t}){let r,n=MTKnativeAppToolsPeerAuthorizer();", "async function({services:e,pipePath:t=mD.v(),socketPeerAuthorizer:r=MTKnativeAppToolsPeerAuthorizer()})", "b=await pC({sessionPipeKey:i,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:MTKnativeAppToolsPeerAuthorizer()})"])assert.equal(count(source,seam),1);
+ for(const seam of ["async function({apiImpl:e,sessionPipeKey:t}){let r,n=MTKnativeAppToolsPeerAuthorizer();", "async function({services:e,pipePath:t=gp.v(),socketPeerAuthorizer:r=MTKnativeAppToolsPeerAuthorizer()})", "b=await fc({sessionPipeKey:i,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:MTKnativeAppToolsPeerAuthorizer()})"])assert.equal(count(source,seam),1);
  let initializer;walk(ast,node=>{if(node.type==='FunctionDeclaration'&&source.slice(node.start,node.start+65).startsWith('async function g({source:e,codexHome:t})'))initializer=node});assert.ok(initializer);
  const env={CODEX_ELECTRON_SKIP_COMPUTER_USE_CANONICAL_REFRESH:'1'},calls=[],processStub={platform:'darwin',env};
  const initialize=Function('process','c','a','return ('+source.slice(initializer.start,initializer.end)+')')(processStub,()=>path.posix,()=>({async mkdir(p,o){calls.push(['mkdir',p,o])},async chmod(p,m){calls.push(['chmod',p,m])}}));

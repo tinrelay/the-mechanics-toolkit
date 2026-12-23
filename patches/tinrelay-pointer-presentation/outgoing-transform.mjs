@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild46709} from "../runtime-json-reload/profiles/build46709.mjs";
-import {runOutgoing46709} from "./profiles/build46709.mjs";
+import {matchesBuild47485} from "../runtime-json-reload/profiles/build47485.mjs";
+import {runOutgoing47485} from "./profiles/build47485.mjs";
 import fs from "node:fs";
 import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner, isWebpackMain} from "../../src/main-process-asset.mjs";
 import path from "node:path";
@@ -16,7 +16,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: tinrelay-pointer-presentation/outgoing-transform.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if(matchesBuild46709(root)){console.log(JSON.stringify(runOutgoing46709({root,command,rendererHelpers,acceptanceParser,patchMain})));process.exit(0);}
+if(matchesBuild47485(root)){console.log(JSON.stringify(runOutgoing47485({root,command,rendererHelpers,acceptanceParser,patchMain})));process.exit(0);}
 
 const assets = path.join(root, "webview/assets");
 const renderer = uniqueFile(/^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/);
@@ -756,9 +756,9 @@ function jsxDialect(value, jsx) {
 }
 
 function mainStartup(source) {
-  if(source.includes('ev=new au;ev.add(er),ev.add(ep)')) {
-    if(count(source,'ev=new au;ev.add(er),ev.add(ep)')!==1)throw Error("Upstream changed: build-46709 outgoing disposer");
-    const match=uniqueMatch(source,/(?<prefix>await (?<electron>tR)\.app\.whenReady\(\),(?:MTKcheckAppContextDefaults\(tR\),)?)(?:(?<observer>(?<observerDisposers>ev)\.add\(await MTKtinrelayStartOutgoingObserver\((?<observerElectron>tR)\.app\.getPath\("userData"\)\)\),))?(?<log>eg\("main app\.whenReady resolved",eS\))/g,"build-46709 outgoing app-ready owner");
+  if(source.includes('ev=new af;ev.add(er),ev.add(ep)')) {
+    if(count(source,'ev=new af;ev.add(er),ev.add(ep)')!==1)throw Error("Upstream changed: build-47485 outgoing disposer");
+    const match=uniqueMatch(source,/(?<prefix>await (?<electron>tA)\.app\.whenReady\(\),(?:MTKcheckAppContextDefaults\(tA\),)?)(?:(?<observer>(?<observerDisposers>ev)\.add\(await MTKtinrelayStartOutgoingObserver\((?<observerElectron>tA)\.app\.getPath\("userData"\)\)\),))?(?<log>eg\("main app\.whenReady resolved",eS\))/g,"build-47485 outgoing app-ready owner");
     match.groups.disposers="ev";return match;
   }
   if (isWebpackMain(source)) {

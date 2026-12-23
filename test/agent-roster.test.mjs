@@ -2,16 +2,16 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import {matchesBuild46709} from "../patches/runtime-json-reload/profiles/build46709.mjs";
-import {rosterOwner46709, rosterClient46709} from "../patches/agent-roster/profiles/build46709.mjs";
-import {probeRosterFactory46709} from "./agent-roster-46709.mjs";
+import {matchesBuild47485} from "../patches/runtime-json-reload/profiles/build47485.mjs";
+import {rosterOwner47485, rosterClient47485} from "../patches/agent-roster/profiles/build47485.mjs";
+import {probeRosterFactory47485} from "./agent-roster-47485.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: agent-roster.test.mjs EXTRACTED_ASAR_ROOT");
 const assets = path.join(root, "webview/assets");
-const moduleOwner = matchesBuild46709(root) ? rosterOwner46709(root) : null;
-if(moduleOwner) await probeRosterFactory46709(root);
+const moduleOwner = matchesBuild47485(root) ? rosterOwner47485(root) : null;
+if(moduleOwner) await probeRosterFactory47485(root);
 const targets = moduleOwner != null ? [path.relative(assets, moduleOwner.file)] : fs.readdirSync(assets).filter(name => /^app-(?:initial|runtime)-.*\.js$/.test(name) &&
   fs.readFileSync(path.join(assets, name), "utf8").includes('const MTKagentRosterRelativePath='));
 assert.equal(targets.length, 1, "one agent roster helper owner");
@@ -26,8 +26,8 @@ const loaderBindings = moduleOwner != null ? {groups: {ready: "MTKunusedReady", 
 );
 assert.ok(loaderBindings?.groups, "agent roster loader bindings");
 if (moduleOwner != null) {
-  assert.ok(source.includes('iQ=n("Dgwo")') && source.includes('const MTKrosterRpc=iQ.V;'), "roster uses the actual native RPC factory");
-  const factory = readRendererModule(rosterClient46709(root));
+  assert.ok(source.includes('i5=n("tR6j")') && source.includes('const MTKrosterRpc=i5.V;'), "roster uses the actual native RPC factory");
+  const factory = readRendererModule(rosterClient47485(root));
   assert.ok(factory.includes('n.d(t,{},{V:function(e,t){'), "the selected factory export resolves to the stock client accessor");
   assert.ok(helper.includes('try{let n=MTKrosterRpc(e,"local")'), "the native factory owns client readiness");
 }

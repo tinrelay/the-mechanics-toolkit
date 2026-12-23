@@ -5,11 +5,11 @@ import path from "node:path";
 
 import {linuxBuild9647, linuxBuild10954} from "../patches/task-attention-policy/profiles/linux.mjs";
 
-import {matchesBuild46709} from "../patches/runtime-json-reload/profiles/build46709.mjs";
-import {probeAttention46709} from "./task-attention-policy-46709.mjs";
+import {matchesBuild47485} from "../patches/runtime-json-reload/profiles/build47485.mjs";
+import {probeAttention47485} from "./task-attention-policy-47485.mjs";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: task-attention-policy.test.mjs EXTRACTED_ASAR_ROOT");
-if(matchesBuild46709(root)){probeAttention46709(root);process.exit(0);}
+if(matchesBuild47485(root)){probeAttention47485(root);process.exit(0);}
 const assets = path.join(root, "webview/assets");
 const names = fs.readdirSync(assets);
 const appName = names.filter(name => /^app-(?:initial|runtime)-.*\.js$/.test(name) &&

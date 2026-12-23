@@ -74,7 +74,7 @@ process.stdout.write(JSON.stringify({state, targets: preserve ? Object.keys(tree
 function preserveState(image) {
   const build = run("/usr/bin/plutil", ["-extract", "CFBundleVersion", "raw", "-o", "-", path.join(root, "Contents/Info.plist")]).trim();
   const client = path.join(path.dirname(helper), "dist/project/cua/sky_js/src/targets/mac");
-  if (build !== "46709" ||
+  if (build !== "47485" ||
       sha256File(path.join(client, "client.js")) !== "db128105a772c1df46ae21f8debd687ea1ad6d0da079b9f0f9f9d1bc54284de1" ||
       sha256File(path.join(client, "native-pipe.js")) !== "aded1de9ee8f992cd3dde647facb0a479239cd9222b46815ad56052f2954931c") {
     throw new Error("Unqualified Computer Use client for installed-helper preservation");
@@ -88,7 +88,7 @@ function preserveState(image) {
   if (signingRequirement(installed) !== requirement.replace('"com.openai.codex"', '"com.openai.sky.CUAService"')) {
     throw new Error("Computer Use signer differs from the installed app");
   }
-  if (imageHash(image) === "5c4ce35226cceca388bc373dfe00cdecd1c1d7cd53ee1d9ec941f229cdd8ecba") return "needs-apply";
+  if (imageHash(image) === "e667c74deceadb4437f2652c67d5701e2f48e328245b8a691df8a8a70febf78b") return "needs-apply";
   verifyPreserved(helper);
   return "applied";
 }

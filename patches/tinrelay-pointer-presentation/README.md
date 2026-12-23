@@ -18,7 +18,10 @@ travel outward continuously; each resets only while transparent, so the wake nei
 visibly hitches between cycles.
 
 Incoming cards and their sender labels are right-aligned with Codex's constrained bubble width.
-Outgoing cards remain left-aligned.
+Outgoing cards remain left-aligned. When Codex moves the controls from the
+footer into a full-width row beside the message, the outgoing row mirrors
+the native left-side layout. Check the body edge separately from the label
+before and after the turn settles.
 
 On the current macOS target, Codex can remove command slots from a completed
 turn before the renderer sees them. The patched transcript projection keeps the
@@ -173,6 +176,11 @@ exposes and applies them as one Tinrelay patch.
 The host-message cases bind to the enclosing main handler's actual request argument. Both the
 outgoing lookup/anchor restore and legacy incoming-pointer inspection are checked through that
 owner; isolated helper tests must not supply an obsolete request-variable name on its behalf.
+
+On macOS the completed-command projection shares a renderer file with the
+history and turn modules. Read that file again after writing the modules, then
+apply the projection to those bytes. Reusing the pristine file at this step
+silently removes the card components while leaving the command visible.
 
 The current macOS profile wraps the original history item before native command-output
 deferral. The downstream command renderer receives empty output and no direct turn ID, so it

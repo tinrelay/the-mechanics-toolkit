@@ -3,24 +3,24 @@ import path from "node:path";
 import {mainProcessAsset, mainLoggerOwner, mainMessageAnchor} from "../../../src/main-process-asset.mjs";
 import {readRendererModule, writeRendererModule} from "../../../src/renderer-module.mjs";
 
-export function matchesBuild46709(root) {
+export function matchesBuild47485(root) {
   if (!fs.existsSync(path.join(root, "package.json"))) return false;
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-  return manifest.version === "26.1215.61830" && String(manifest.codexBuildNumber) === "46709";
+  return manifest.version === "26.1218.42203" && String(manifest.codexBuildNumber) === "47485";
 }
 
-export function runtimeOwner46709(root) {
-  const entry = path.join(root, "webview/assets/348410.56251b834d.js");
+export function runtimeOwner47485(root) {
+  const entry = path.join(root, "webview/assets/348410.4f8ee088ab.js");
   const html = fs.readFileSync(path.join(root, "webview/index.html"), "utf8");
-  if (!html.includes('src="/assets/348410.56251b834d.js"')) throw new Error("Upstream changed: renderer runtime entry is not selected");
-  return {file: entry, id: "TL6G", parameters: ["e", "a", "c"], registry: "o"};
+  if (!html.includes('src="/assets/348410.4f8ee088ab.js"')) throw new Error("Upstream changed: renderer runtime entry is not selected");
+  return {file: entry, id: "iQ1J", parameters: ["e", "a", "d"], registry: "o"};
 }
 
-export function runBuild46709({root, command, rendererHelper, mainHelper}) {
-  const owner = runtimeOwner46709(root), main = mainProcessAsset(root);
+export function runBuild47485({root, command, rendererHelper, mainHelper}) {
+  const owner = runtimeOwner47485(root), main = mainProcessAsset(root);
   let renderer = readRendererModule(owner), native = fs.readFileSync(main, "utf8");
-  const before = 'let n=s.getInstance();n.initialize(),c.d(a,{},{J:function(e,a,c){';
-  const after = before.replace("n.initialize(),", "const MTKruntimeBus=n;n.initialize(),MTKinstallRuntimeJsonReload(),");
+  const before = 'let s=r.getInstance();s.initialize(),d.d(a,{},{J:function(e,a,d){';
+  const after = before.replace("s.initialize(),", "const MTKruntimeBus=s;s.initialize(),MTKinstallRuntimeJsonReload(),");
   const logger = mainLoggerOwner(native)[0], anchor = mainMessageAnchor(native);
   const watchCase = 'case`mtk-runtime-json-watch`:MTKstartRuntimeJsonWatch(e,this.windowManager,t.roots);break;';
   const helper = rendererHelper("MTKruntimeBus"), nativeHelper = mainHelper();

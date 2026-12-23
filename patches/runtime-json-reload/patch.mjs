@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {matchesBuild46709, runBuild46709} from "./profiles/build46709.mjs";
+import {matchesBuild47485, runBuild47485} from "./profiles/build47485.mjs";
 import fs from "node:fs";
 import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner} from "../../src/main-process-asset.mjs";
 import path from "node:path";
@@ -12,8 +12,8 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: runtime-json-reload/patch.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if (matchesBuild46709(root)) {
-  process.stdout.write(`${JSON.stringify(runBuild46709({root, command, rendererHelper, mainHelper}), null, 2)}\n`);
+if (matchesBuild47485(root)) {
+  process.stdout.write(`${JSON.stringify(runBuild47485({root, command, rendererHelper, mainHelper}), null, 2)}\n`);
   process.exit(0);
 }
 
@@ -113,7 +113,7 @@ function inspectPristineMain() {
     throw new Error("Upstream changed: runtime JSON main-process owner is not unique");
   }
   for (const contract of [
-    mainSource.startsWith("exports.ids=[134],exports.modules={")
+    mainSource.startsWith("exports.ids=[601],exports.modules={")
       ? 'case"show-plan-summary":case"update-diff-if-open":case"view-focused":case"quit-app":case"tray-menu-threads-changed":case"worker-request":case"worker-request-cancel":break;'
       : "case`show-plan-summary`:break;case`update-diff-if-open`:break;",
     mainMessageAnchor(mainSource)

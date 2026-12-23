@@ -3,18 +3,18 @@ import {parse} from "acorn";
 import path from "node:path";
 import {readRendererModule} from "../src/renderer-module.mjs";
 
-export function probeUnifiedReasoning46709(root) {
+export function probeUnifiedReasoning47485(root) {
   const read=(file,id)=>readRendererModule({file:path.join(root,"webview/assets/async",file),id,parameters:["e","t","n"]});
-  const source=read("16798.7086727938.js","u4D3"),nodes=[];
+  const source=read("509236.8d4d50043d.js","crOc"),nodes=[];
   walk(parse(source,{ecmaVersion:"latest"}),node=>nodes.push(node));
   const part=node=>source.slice(node.start,node.end);
   const group=nodes.find(n=>n.type==='FunctionDeclaration'&&n.id.name==='e$');
   const render=part(group);
-  assert.ok(render.includes('MTKretained=MTKuseReasoningRetention(G)'));
-  assert.ok(render.includes('y[51]!==MTKdisclosure')&&render.includes('...MTKdisclosure,onExpand:g')&&render.includes('y[51]=MTKdisclosure'));
+  assert.ok(render.includes('MTKretained=MTKuseReasoningRetention(q)'));
+  assert.ok(render.includes('b[54]!==MTKdisclosure')&&render.includes('...MTKdisclosure,onExpand:v')&&render.includes('b[54]=MTKdisclosure'));
   const decide=Function('return ('+part(nodes.find(n=>n.type==='FunctionDeclaration'&&n.id.name==='MTKgroupDisclosure'))+')')();
-  const disclosure=load(read("16798.7086727938.js","IgqH"),"Z");
-  const stateModule=readRendererModule({file:path.join(root,"webview/assets/async/514428.6a94b8f371.js"),id:"y0FK",parameters:["e","t","n"]});
+  const disclosure=load(read("509236.8d4d50043d.js","fxh3"),"Z");
+  const stateModule=readRendererModule({file:path.join(root,"webview/assets/async/509236.8d4d50043d.js"),id:"iUFZ",parameters:["e","t","n"]});
   const stateExports={},entries=new Map,scope={value:{turnKey:"fixture"},resolve(atom,key){key=JSON.stringify(key);return {set(value){entries.set(key,value)},get(){return entries.get(key)??atom.initial()}}}};
   const local=[];
   let slot=0;
@@ -23,7 +23,7 @@ export function probeUnifiedReasoning46709(root) {
     if(!(index in local))local[index]=initial;
     return [local[index],value=>{local[index]=value}];
   }
-  const loader=id=>({RqCy:{b:(_parent,initial)=>({initial}),W:(atom,key)=>atom?scope.resolve(atom,key).get():null},vGdt:{N:v=>v},tB0X:{c:n=>Array(n).fill(Symbol())},PsLZ:{useState}}[id]??{$:{}});
+  const loader=id=>({fsOb:{b:(_parent,initial)=>({initial}),W:(atom,key)=>atom?scope.resolve(atom,key).get():null},blRf:{N:v=>v},tB0X:{c:n=>Array(n).fill(Symbol())},PsLZ:{useState}}[id]??{$:{}});
   loader.d=(_target,_getters,values)=>Object.assign(stateExports,values);
   Function("n","t",stateModule)(loader,{});
   const scoped=retained=>disclosure.render({canExpand:true,...decide(stateExports.p(scope,'group:reasoning'),retained,...stateExports.i(scope,'mtk:collapsed:group:reasoning',false))});
@@ -50,7 +50,7 @@ export function probeUnifiedReasoning46709(root) {
   const helperStart=source.indexOf("const MTKreasoningNoopSubscribe="),helperEnd=source.indexOf("function e$(");
   assert.ok(helperStart>=0&&helperStart<helperEnd);
   let keep=true;
-  const hook=Function("l","globalThis",source.slice(helperStart,helperEnd)+";return MTKuseReasoningRetention")(
+  const hook=Function("i","globalThis",source.slice(helperStart,helperEnd)+";return MTKuseReasoningRetention")(
     {useSyncExternalStore:(_subscribe,snapshot)=>snapshot()},
     {__MTK_AGENT_ROSTER__:{match:(_title,id)=>id==="kept"?{data:{keepReasoningOpen:keep}}:null}});
   assert.equal(hook("kept"),true);assert.equal(hook("ordinary"),false);
@@ -60,7 +60,7 @@ export function probeUnifiedReasoning46709(root) {
 function load(source,exportName) {
   let state,initialized=false;
   const exports={},jsx={jsx:(type,props)=>({type,props})},react={useState(initial){if(!initialized){state=initial;initialized=true}return[state,value=>{state=value}]}};
-  const imports={Kkz8:jsx,on57:{A:(...v)=>v.filter(Boolean).join(" ")},tB0X:{c:n=>Array(n).fill(Symbol())},PsLZ:react,MFk9:{o:"icon"},WXlZ:{m:"disclosure"},JGoU:{n:"container"}};
+  const imports={Kkz8:jsx,on57:{A:(...v)=>v.filter(Boolean).join(" ")},tB0X:{c:n=>Array(n).fill(Symbol())},PsLZ:react,qvXg:{o:"icon"},qtQz:{m:"disclosure"},g60x:{n:"container"}};
   const loader=id=>imports[id]??{};
   loader.d=(_target,_getters,values)=>Object.assign(exports,values);
   Function("n","t",source)(loader,{});

@@ -100,7 +100,7 @@ export function MTKmergeOutboundTimelineRows(rows, timeline, render = item =>
 }
 
 export function timelineHelpers() {
-  return ';const MTKoutboundTranscript=n("RzUI"),MTKoutboundTranscriptHooks=n("fo2r"),MTKoutboundTranscriptScope=n("OWtl").u;' +
+  return ';const MTKoutboundTranscript=n("Udxq"),MTKoutboundTranscriptHooks=n("KQsa"),MTKoutboundTranscriptScope=n("K9HU").u;' +
     [MTKisOutboundTaskCall, MTKoutboundTranscriptSend, MTKoutboundItemId,
       MTKuseOutboundTimeline, MTKmergeOutboundTimelineRows].map(fn => fn.toString()).join(';') +
     ';const MTKoutboundTranscriptSends=MTKoutboundTranscript.e(e=>e==="dynamicToolCall"||e==="mcpToolCall",MTKoutboundTranscriptSend);';

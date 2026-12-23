@@ -7,16 +7,16 @@ import os from "node:os";
 import path from "node:path";
 
 const windows = process.platform === "win32";
-import {matchesBuild46709} from "../patches/runtime-json-reload/profiles/build46709.mjs";
-import {tinrelayOwners46709} from "../patches/tinrelay-pointer-presentation/profiles/build46709.mjs";
+import {matchesBuild47485} from "../patches/runtime-json-reload/profiles/build47485.mjs";
+import {tinrelayOwners47485} from "../patches/tinrelay-pointer-presentation/profiles/build47485.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 import {parse} from "acorn";
-import {probeClassification46709} from "./tinrelay-classification-46709.mjs";
+import {probeClassification47485} from "./tinrelay-classification-47485.mjs";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: tinrelay-presentation-outgoing.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const current=matchesBuild46709(root), moduleOwners=current?tinrelayOwners46709(root):null;
+const current=matchesBuild47485(root), moduleOwners=current?tinrelayOwners47485(root):null;
 const renderer = current?moduleOwners.renderer.file:unique(fs.readdirSync(assets).filter(name =>
   /^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/.test(name)
 ).map(name => path.join(assets, name)), "conversation renderer");
@@ -336,7 +336,7 @@ assert.equal((activitySource.match(/MTKtinrelayOutgoingAcceptance\(e\)!=null\?[`
 if(!current)assert.equal((rendererSource.match(/\(MTKtinrelayOutgoingExec,\{Component:/g) ?? []).length, 1,
   "one exec renderer owns the outgoing card");
 
-if(current){probeClassification46709(root,item,activityApi);}else{
+if(current){probeClassification47485(root,item,activityApi);}else{
 const collapseMarker = rendererSource.search(/([ia])\.type===`exec`&&MTKtinrelayOutgoingAcceptance\(\1\)!=null\|\|/);
 const collapseStart = rendererSource.lastIndexOf("function ", collapseMarker);
 const collapseEndMarker = rendererSource.indexOf("}function ", collapseMarker);

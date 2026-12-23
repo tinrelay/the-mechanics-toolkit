@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1215.61830` / `46709` | 19 default, 20 with preserved Computer Use | Supervised 20-patch upgrade adopted. Settled TinRelay order verified. |
+| macOS ARM64 application | `26.1218.42203` / `47485` | 19 default, 20 with preserved Computer Use | Supervised 20-patch upgrade passed. Verified alignment and order after collapse. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,19 +40,22 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.49 targets build `46709` with stock CLI `0.179.0`. The ARM64 upgrade
-preserves the qualified 1002408 Computer Use helper. The default 19-patch
+TMTK 0.2.50 targets build `47485` with stock CLI `0.180.0-alpha.5`.
+The ARM64 upgrade preserves the qualified 1002408 Computer Use helper.
+Live checks passed for native window capture, dedicated Chrome control
+and the named chat’s 475,000-token window. The default 19-patch
 configuration was not separately staged.
 
-The first 46709 launch passed native messaging, TinRelay delivery, window
-capture and dedicated Chrome control. The outgoing radio card appeared inside
-collapsed work. The corrected installation retained the send in the completed
-transcript. The live retest showed one outgoing card above **Worked**, followed
-by the incoming return and final reply. No expansion was needed.
+The renderer now bundles the completed-command projection with the turn
+and history components. Apply the projection to the current file after the
+component changes. Writing the pristine chunk back loses the card renderer.
+The corrected renderer keeps the native task send’s position when the
+host folds the transcript. It also aligns the outgoing TinRelay body with
+its label when controls move beside the message. Both fixes passed on a
+fresh completed turn and the original failed turn with **Worked** closed.
 
-On 45005 the [terminal shortcut](../patches/terminal-toggle/)
-dispatched correctly but left the tab visible on a second press. All six stock
-terminal action and registration files matched 45005 in this port.
+The [terminal shortcut](../patches/terminal-toggle/) still invokes an
+open/focus action. Hiding the tab on a second press remains unverified.
 
 The desktop instruction builder and both MCP catalog callbacks remain in the main startup
 module. The renderer classifies activity before assigning a visibility role. The port
@@ -63,10 +66,10 @@ the current renderer owners. A turn subscribes to native item details for task s
 commands independently of whether a collapsed activity child mounts. Native transcript order
 still determines task-card placement. The stdio route for local task messaging remains in place.
 
-The 46709 CLI fixture verified 475,000 usable tokens on named Astra 6.3 cold
+The 47485 CLI fixture verified 475,000 usable tokens on named Astra 6.3 cold
 resume, 258,400 on anonymous and other-model controls, and automatic compaction.
-The packaged sender retains its version-gated `retain: true` delegation
-contract. General unmarked-output retention and handled-input replay remain separate questions.
+The packaged sender retains its version-gated `retain: true` and adds
+`kind: "delegation"` for compatible servers. General unmarked-output retention and handled-input replay remain separate questions.
 The local compaction repair remains inactive.
 
 The [macOS runbook](../qualification/macos.md) records the signed stage and live upgrade

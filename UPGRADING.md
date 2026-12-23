@@ -1,10 +1,33 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.49` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.50` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.50
+
+The macOS ARM64 target is `26.1218.42203` / `47485` with bundled CLI
+`0.180.0-alpha.5`. Use the full production ZIP. Keep your existing signing
+identity, agent roster and overrides. Review any instruction notices after launch.
+
+For the 20-patch upgrade, leave the working installation in place during staging.
+Keep `macos-computer-use-service` and `"preserveInstalledComputerUse": true`
+in your private configuration. The qualified helper is 1002408. The new 1002633
+helper closed before answering the isolated protocol check. The default
+19-patch example does not provision Computer Use.
+
+After relaunch, open an existing named chat and check its model, effort,
+context size and styling. Check a native send, named wait and reply. Send a
+TinRelay self-ping and let the turn finish. Without expanding **Worked**,
+check that the native send still precedes its acknowledgment. The outgoing
+radio label and body should stay left above **Worked** and the return should
+stay right below it. The initial and corrected builds report the same version.
+The qualified 20-patch renderer SHA-256 starts with `b75e9c74`. Compare the
+full hash in the [macOS qualification record](qualification/macos.md) when
+checking an existing installation. Test native window capture and dedicated
+Chrome access separately.
 
 ## 0.2.49
 

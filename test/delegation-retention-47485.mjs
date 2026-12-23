@@ -3,11 +3,11 @@ import path from 'node:path';
 import {readRendererModule} from '../src/renderer-module.mjs';
 
 // Exercise the packaged sender and its real capability/version comparator. No model call.
-export function probeDelegationRetention46709(root) {
+export function probeDelegationRetention47485(root) {
   const factories = new Map();
-  const file = path.join(root, 'webview/assets/async/749749.6870f08d49.js');
-  for (const id of ['KBsB', 'Ehlj', 'ldD6']) factories.set(id, readRendererModule({file:id==='KBsB'?file:path.join(root,'webview/assets/25888.2a17f609e4.js'), id, parameters:id==='KBsB'?['e','t','n']:['e','t','n']}));
-  const cache = new Map([['N2rm', {iw:'remote'}], ['wS3P', {}]]);
+  const file = path.join(root, 'webview/assets/async/509236.8d4d50043d.js');
+  for (const id of ['Df1Y', 'TLDQ', 'NLzZ', 'l3Vm', 'IMCl']) factories.set(id, readRendererModule({file:id==='Df1Y'?file:id==='NLzZ'?path.join(root,'webview/assets/async/182679.594c9523ce.js'):path.join(root,'webview/assets/446058.9c86ee8e7d.js'), id, parameters:['e','t','n']}));
+  const cache = new Map([['yEyV', {iw:'remote'}], ['zi5V', {}]]);
   const load = id => {
     if (cache.has(id)) return cache.get(id);
     assert.ok(factories.has(id), 'known dependency of the packaged sender: '+id);
@@ -20,11 +20,15 @@ export function probeDelegationRetention46709(root) {
     for (const [key,get] of Object.entries(getters)) Object.defineProperty(target,key,{get,enumerable:true});
     Object.assign(target,values);
   };
-  const sender = load('KBsB');
+  const sender = load('Df1Y');
   for (const toolName of ['send_message_to_thread','create_thread']) {
-    const request=sender.o({appServerVersion:'0.179.0',sourceThreadId:'source',input:'current <task>',toolName});
+    const request=sender.o({appServerVersion:'0.180.0-alpha.5',sourceThreadId:'source',input:'current <task>',toolName});
     assert.deepEqual(request.input,[]);
     assert.equal(request.toolOutput.retain,true);
+    assert.equal(request.toolOutput.kind,'delegation');
+    const prior=sender.o({appServerVersion:'0.179.0',sourceThreadId:'source',input:'current',toolName});
+    assert.equal(prior.toolOutput.retain,true);
+    assert.equal(prior.toolOutput.kind,undefined);
     assert.equal(request.toolOutput.name,toolName);
     assert.equal(request.toolOutput.namespace,'codex_app');
     assert.match(request.toolOutput.output,/<source_thread_id>source<\/source_thread_id>/);

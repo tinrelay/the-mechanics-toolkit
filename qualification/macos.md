@@ -15,6 +15,97 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.50 — Desktop 47485
+
+The December 22 macOS ARM64 offer is
+[26.1218.42203 / 47485](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.42203.zip).
+The 746,923,703-byte ZIP passed Sparkle Ed25519 verification against the installed
+public key. The pristine app passed strict signature, stapled notarization and
+both archive integrity checks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `c29daddbbfee77613fb01fd17740d09a851e10795064a6216086036274f81f6b` |
+| Vendor native archive | `570cb30a72896ff474fc12611ad51dbea549ceeed23e26ccd1a69ce8877bd067` |
+| Vendor renderer archive | `f04021257ee168f138eaf327a37da2ec86663c97db4a6248baafbbc2e2fd2134` |
+| Staged 20-patch native archive | `639d4f5b7cdf80654e67ce91deef9a3bcdd44ef8055fb170b33b005dffe84098` |
+| Initial 20-patch renderer archive | `ff94847f674dd2e04387190339821f1dd3bf569a044b88fe4e2e0f3c76247010` |
+| Corrected 20-patch renderer archive | `b75e9c743c9a5b96d55c72019b93efce02be7d6d7d617ac1d1bddd260006ada7` |
+
+**Initial static stage passed.** The 20-patch fleet passed composed and post-repack
+probes, byte-identical reapplication, strict signature verification and both
+archive integrity checks. The audit covered 12 files, 29 changed modules and
+242 added import references. It found no new unbound names, missing
+exports or duplicate patch bindings. The default 19-patch example was not
+staged separately.
+
+The renderer shares a chunk between command projection and card rendering.
+In an isolated completed-turn replay, stock kept only the prompt and answer.
+The patched projection also kept the successful TinRelay send and dropped the
+failed send and ordinary command. With work collapsed, the native disclosure
+code placed the outgoing bubble above **Worked** and before the return and
+answer. The task timeline also passed the request-before-reply checks.
+
+The bundled CLI and Node match the vendor binaries. On CLI `0.180.0-alpha.5`
+the packaged sender used `retain: true` and `kind: "delegation"` for both
+task sends and thread creation. The `0.179.0` control retained the output
+without the kind. The local compaction patch remains dormant. This check
+does not establish how the model handles every post-compaction turn.
+
+An isolated loopback App Server test verified a 475,000-token usable window
+for a named Astra 6.3 chat after cold resume. The anonymous and other-model
+controls reported 258,400. After 460,000 reported input tokens the next
+turn triggered automatic compaction. The bundled app-context builder dropped
+the branch-prefix and draft-PR defaults. Review the instruction notice after
+launch. Custom overrides were left intact.
+
+The new bundled Computer Use helper (1002633) closed before replying to the
+isolated ping. The upgrade retained the working 1002408 helper with its
+existing signing requirement. The staged copy answered `CodexComputerUseIPC-5`
+with the new bundled Node. This check covers protocol compatibility only.
+
+**Initial supervised launch.** The renderer was ready in 22.6 seconds.
+Both installed archives matched. An existing named chat showed Astra 6.3
+High with 475,000 usable tokens, sidebar colors and the room sigil. Native
+messaging, a named wait, a direct acknowledgment, TinRelay delivery, native
+window capture and a dedicated Chrome tab open/read/close check passed.
+The terminal shortcut was not retested.
+
+**Two display failures after collapse.** The outgoing radio label stayed
+left above **Worked**, but the body moved right when Codex put the controls
+beside it. The native send also appeared below its acknowledgment. Both
+displayed correctly while the turn was active.
+
+**Corrected stage, same Desktop build.** The native archive is unchanged.
+One renderer file changed. The outgoing inline row now places the message
+on the left and controls on the right. A browser fixture using the packaged
+row and styles kept both outgoing layouts flush left and both incoming
+layouts flush right. The conversation subscription also preserves the
+`codex_app.send_message_to_thread` position. An isolated replay through
+the packaged completed-turn projection and receipt merge put the send
+before the acknowledgment with and without an already loaded tool catalog.
+
+The corrected 20-patch stage passed reapplication, signing, archive integrity
+and post-repack probes. The follow-up audit checked 30 changed modules and
+242 import references with no missing exports, new unbound names or
+duplicate patch bindings.
+
+**Corrected supervised upgrade passed.** The renderer was ready in 14.8 seconds.
+Both installed archives matched the corrected stage. An existing named chat
+retained Astra 6.3 High, 475,000 usable tokens, its colors and its sigil.
+The local guidance files matched their pre-upgrade hashes. Native window
+capture and the Chrome extension’s open, read and close check passed.
+
+A fresh native send, named wait and direct acknowledgment succeeded. The
+TinRelay self-ping was routed and received with one matching source-turn
+record. The outgoing card was absent from one accessibility snapshot
+after scrolling during active work. On the next turn, with **Worked**
+still collapsed, the outgoing label and body appeared once on the left
+above **Worked**, and the return appeared once on the right before the
+final answer. The native send preceded its acknowledgment. The same checks
+passed on the earlier failed turn after reload. The second-press terminal
+hide behavior remains unverified.
+
 ## TMTK 0.2.49 — Desktop 46709 and outgoing radio placement
 
 The December 21 UTC macOS ARM64 offer is

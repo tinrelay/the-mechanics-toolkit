@@ -1,31 +1,31 @@
-import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner46709}from '../../agent-roster/profiles/build46709.mjs';
+import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner47485}from '../../agent-roster/profiles/build47485.mjs';
 const owner=(root,file,id,parameters=['e','t','n'])=>({file:path.join(root,'webview/assets/async',file),id,parameters});
-export function dotOwners46709(root){return{policy:rosterOwner46709(root),deletion:owner(root,'749749.6870f08d49.js','tLki'),menus:[owner(root,'986603.e3af34dfa4.js','SeWp')],rebootMenus:[owner(root,'986603.e3af34dfa4.js','j4fy')],reboot:owner(root,'775336.052df78af5.js','PSog',['e','t','s'])}}
-export function dotHelper46709(helper){return helper.replace('e.query.getData(UC,t)?.id','e.query.getData(MTKdotMetadata,MTKdotNormalize(t))?.id')}
-export function runBuild46709({root,command,helper}){
- const o=dotOwners46709(root),h=dotHelper46709(helper),entries=[];
- const policy=readRendererModule(o.policy),binding=';const MTKdotMetadata=n("TYK1").cloudAeonByThreadId$,MTKdotNormalize=n("wS3P").uL;';
+export function dotOwners47485(root){return{policy:rosterOwner47485(root),deletion:owner(root,'509236.8d4d50043d.js','b7Vc'),menus:[owner(root,'509236.8d4d50043d.js','ePFn')],rebootMenus:[owner(root,'509236.8d4d50043d.js','nkbA')],reboot:owner(root,'880598.a09e8ef8fa.js','Z4OB',['e','t','s'])}}
+export function dotHelper47485(helper){return helper.replace('e.query.getData(UC,t)?.id','e.query.getData(MTKdotMetadata,MTKdotNormalize(t))?.id')}
+export function runBuild47485({root,command,helper}){
+ const o=dotOwners47485(root),h=dotHelper47485(helper),entries=[];
+ const policy=readRendererModule(o.policy),binding=';const MTKdotMetadata=n("wps0").cloudAeonByThreadId$,MTKdotNormalize=n("zi5V").uL;';
  if(command==='apply'&&!policy.includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze('))throw Error('Dot protection requires roster');
  entries.push({owner:o.policy,source:policy,pairs:[[null,binding+h]]});
  const deletion=readRendererModule(o.deletion);
  one(deletion,'let r=m.K(e,n.threadId);if(r?.id!==t)throw Error("The Dot deletion target is no longer current")');
- entries.push({owner:o.deletion,source:deletion,pairs:[["function E(e,t,n,E,I){","function E(e,t,n,E,I){if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t))return;"],["if(!R()||e.get(g.k,T).has(n.threadId))return;","if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t)||!R()||e.get(g.k,T).has(n.threadId))return;"]]});
+ entries.push({owner:o.deletion,source:deletion,pairs:[["function b(e,t,n,b,I){","function b(e,t,n,b,I){if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t))return;"],["if(!x()||e.get(g.k,E).has(n.threadId))return;","if(globalThis.__MTK_DOT_POLICY__.protected(\"delete\",t)||!x()||e.get(g.k,E).has(n.threadId))return;"]]});
  for(const [index,target]of o.menus.entries()){
   const source=readRendererModule(target),names=['s','r','i','l'];
   const [open,param,thread,metadata]=names;
-  one(source,`${metadata}=${target.parameters.at(-1)}("TYK1")`);
-  const before=`async function ${open}(e,t,${param}=e.get(${thread}.n9,t),o){`,menuBefore=`b:function(e,t,n,i){`;
+  one(source,`${metadata}=${target.parameters.at(-1)}("wps0")`);
+  const before=`async function ${open}(e,t,${param}=e.get(${thread}.n9,t),a){`,menuBefore=`b:function(e,t,n,i){`;
   entries.push({owner:target,source,pairs:[[before,before+`if(globalThis.__MTK_DOT_POLICY__.protected("delete",${metadata}.K(e,t)?.id,t))return;`],[menuBefore,menuBefore+`if(globalThis.__MTK_DOT_POLICY__.protected("delete",${metadata}.K(e,t)?.id,t))return null;`]]});
  }
  for(const[index,target]of o.rebootMenus.entries()){
   const source=readRendererModule(target);
-  const before='function g(e,t,n=s.c(e,t)){';
-  one(source,'m.D(e,t,u)?{id:"reboot-orbit"');
+  const before='function m(e,t,n=s.c(e,t)){';
+  one(source,'f.D(e,t,d)?{id:"reboot-orbit"');
   entries.push({owner:target,source,pairs:[[before,before+'if(globalThis.__MTK_DOT_POLICY__.rebootProtected(e,t))return null;']]});
  }
  const reboot=readRendererModule(o.reboot);
- const request='t=async()=>{let e={expectedIdentity:{accountId:N,userId:v},',guard='globalThis.__MTK_DOT_POLICY__.assertReboot(E,K);';
- const current='assertRequestCurrent:()=>{if(!y.D(E,K,W))';
+ const request='t=async()=>{let e={expectedIdentity:{accountId:N,userId:D},',guard='globalThis.__MTK_DOT_POLICY__.assertReboot(I,z);';
+ const current='assertRequestCurrent:()=>{if(!y.D(I,z,B))';
  entries.push({owner:o.reboot,source:reboot,pairs:[[request,request.replace('{let','{'+guard+'let')],[current,current.replace('{if','{'+guard+'if')]]});
  const vectors=entries.flatMap(e=>e.pairs.map(([before,after])=>({green:count(e.source,after)===1,red:before===null?!e.source.includes('MTKdotLifecyclePolicy'):count(e.source,before)===1&&!e.source.includes(after)})));
  const applied=vectors.every(x=>x.green);if(!applied&&!vectors.every(x=>x.red))throw Error('Partial dot lifecycle module patch: '+entries.flatMap(e=>e.pairs.filter(([b,a])=>b!==null&&count(e.source,b)!==1&&count(e.source,a)!==1).map(([b])=>e.owner.id+': '+b)).join('; '));

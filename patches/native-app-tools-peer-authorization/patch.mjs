@@ -114,13 +114,13 @@ function ownerFor(profile, defaultAuthorizer) {
 function ownershipProfile(value) {
   const profiles = [
     {
-      owner: "", authorizer: "o0.z", helperAnchor: `let o1=tN.v("local-plugin-mcp")`,
+      owner: "", authorizer: "lW.z", helperAnchor: `let l$=tO.v("local-plugin-mcp")`,
       ownerPrefix: "callTool:e,listTools:t,readBrowserAccess:n,getBrowserSessionPipeKey:i,prepareTaskWorkspace:s,assignTaskProject:a,listTaskProjects:o,readTaskThread:l,token:c,mcpPeerAuthorizer:u,socketPeerAuthorizer:d=",
-      contracts: ['o0=r(38058)', '38058(e,t,r){"use strict";r.d(t,{v:()=>g,z:()=>m,l:()=>y})', 'function m(){return("darwin"===process.platform?w("browser-use"):null)', 'i=!n&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION', 't=f((0,a.join)(s,"native",h))', 'h="browser-use-peer-authorization.node"', 't.authorizeSocketPeer(n,i,"app-server"===e)', 'dynamic_app_tools_peer_rejected', 'reason:"missing-socket-file-descriptor"}:t.authorizeSocketPeer', 'w={enabled:p,command:a?.command??process.execPath,args:a?.args??[]', '...d?{args:[...a.args,"--require-browser-access"]}:{},env:function'],
+      contracts: ['lW=r(85069)', '85069(e,t,r){"use strict";r.d(t,{v:()=>g,z:()=>m,l:()=>y})', 'function m(){return("darwin"===process.platform?w("browser-use"):null)', 'i=!n&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION', 't=f((0,a.join)(s,"native",h))', 'h="browser-use-peer-authorization.node"', 't.authorizeSocketPeer(n,i,"app-server"===e)', 'dynamic_app_tools_peer_rejected', 'reason:"missing-socket-file-descriptor"}:t.authorizeSocketPeer', 'w={enabled:p,command:a?.command??process.execPath,args:a?.args??[]', '...d?{args:[...a.args,"--require-browser-access"]}:{},env:function'],
       computerUseOwners: [
-        'async function({apiImpl:e,sessionPipeKey:t}){let r,n=o0.z();',
-        'async function({services:e,pipePath:t=mD.v(),socketPeerAuthorizer:r=o0.z()})',
-        'b=await pC({sessionPipeKey:i,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:o0.z()})'
+        'async function({apiImpl:e,sessionPipeKey:t}){let r,n=lW.z();',
+        'async function({services:e,pipePath:t=gp.v(),socketPeerAuthorizer:r=lW.z()})',
+        'b=await fc({sessionPipeKey:i,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:lW.z()})'
       ],
       // The direct MCP binding rejects the locally signed Desktop ancestry. Without its
       // advertisement, stock Core uses the bundled codex_app stdio server instead.
@@ -129,10 +129,10 @@ function ownershipProfile(value) {
          'pipePath:g.pipePath,mcpBinding:null,verifyingIdentity:p.export(']
       ],
       computerUseSocket: [
-        ['p=r(51104),f=r(11978)', 'p=r(51104),MTKcomputerUsePath=r(86697),f=r(11978)'],
+        ['p=r(66711),f=r(16755)', 'p=r(66711),MTKcomputerUsePath=r(86697),f=r(16755)'],
         ['async function g({source:e,codexHome:t}){"darwin"===process.platform&&',
          'async function g({source:e,codexHome:t}){if("darwin"===process.platform&&!process.env.SKY_CUA_SERVICE_NATIVE_PIPE_PATH?.trim()){let r=c().join(t,"computer-use","tmtk-ipc");await a().mkdir(r,{recursive:!0,mode:448}),await a().chmod(r,448),process.env.SKY_CUA_SERVICE_NATIVE_PIPE_PATH=c().join(r,"computeruse.sock")}"darwin"===process.platform&&'],
-        ['serviceNativePipePath:"darwin"===E.platform&&x?s().env[p.J]:null',
+        ['serviceNativePipePath:"darwin"===E.platform&&P?s().env[p.J]:null',
          'serviceNativePipePath:"darwin"===E.platform?(s().env[p.J]?.trim()||MTKcomputerUsePath.join(r,"computer-use","tmtk-ipc","computeruse.sock")):null']
       ]
     }

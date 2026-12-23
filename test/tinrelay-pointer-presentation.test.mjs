@@ -4,15 +4,15 @@ import fs from "node:fs";
 import {mainProcessAsset} from "../src/main-process-asset.mjs";
 import path from "node:path";
 
-import {matchesBuild46709} from "../patches/runtime-json-reload/profiles/build46709.mjs";
-import {tinrelayOwners46709} from "../patches/tinrelay-pointer-presentation/profiles/build46709.mjs";
+import {matchesBuild47485} from "../patches/runtime-json-reload/profiles/build47485.mjs";
+import {tinrelayOwners47485} from "../patches/tinrelay-pointer-presentation/profiles/build47485.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 import {parse} from "acorn";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: tinrelay-pointer-presentation.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const current=matchesBuild46709(root), moduleOwners=current?tinrelayOwners46709(root):null;
+const current=matchesBuild47485(root), moduleOwners=current?tinrelayOwners47485(root):null;
 const renderer = current?moduleOwners.renderer.file:unique(fs.readdirSync(assets).filter(name =>
   /^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/.test(name)
 ).map(name => path.join(assets, name)), "delegated message renderer");
@@ -23,21 +23,33 @@ if(current){
   // Initialize the actual injected bindings; helper-only probes otherwise hide missing modules.
   const tree=parse(rendererSource,{ecmaVersion:"latest",sourceType:"module"});
   const imports=tree.body.filter(node=>node.type==="VariableDeclaration").flatMap(node=>node.declarations);
-  const nativeBubble=imports.find(node=>node.id.name==="E");
-  assert.equal(rendererSource.slice(nativeBubble.init.start,nativeBubble.init.end),'n("M2br")');
-  assert.ok(rendererSource.includes('(0,a.jsx)(E.R,{isFromDot:y,message:f,'));
+  const nativeBubble=imports.find(node=>node.id.name==="U");
+  assert.equal(rendererSource.slice(nativeBubble.init.start,nativeBubble.init.end),'n("rjw8")');
+  assert.ok(rendererSource.includes('(0,r.jsx)(U.R,{isFromDot:y,message:f,'));
+  // A left-aligned label and column are insufficient when Codex puts the
+  // controls before the message inside a second, full-width flex row.
+  const bubbleSource=readRendererModule({...moduleOwners.renderer,id:"rjw8"});
+  assert.ok(bubbleSource.includes('tU="inline"===(0,d.useContext)(ew.r)'));
+  assert.ok(bubbleSource.includes('tU&&null!=t4?(0,r.jsxs)("div",{className:l.A("flex w-full items-center gap-1",tt?"flex-row-reverse justify-end":"justify-end"),children:[t4,t5]}):t5'),
+    "the inline controls still precede the bubble on the native end-aligned row");
+  const style=tree.body.find(n=>n.type==="FunctionDeclaration"&&n.id.name==="MTKtinrelayEnsureStyle");
+  const css=JSON.parse(rendererSource.slice(style.start,style.end).match(/e\.textContent=(.*?),document\.head/)[1]);
+  const group='[data-mtk-tinrelay-pointer][data-mtk-tinrelay-outgoing].mtk-tinrelay-signal>[class~="group/user-message"]';
+  assert.ok(css.includes(group+"{align-items:flex-start}"),"footer placement aligns outgoing bubbles left");
+  assert.ok(css.includes(group+">.flex.w-full.justify-end:has([data-user-message-bubble]){flex-direction:row-reverse}"),
+    "only the outgoing inline bubble row mirrors the native left-hand layout");
   function NativeMessageBubble(){}
-  const modules={PsLZ:{},Kkz8:{},TL6G:{O:{}},M2br:{R:NativeMessageBubble}};
+  const modules={PsLZ:{},Kkz8:{},iQ1J:{O:{}},rjw8:{R:NativeMessageBubble}};
   const declaration=tree.body.find(node=>node.type==="VariableDeclaration"&&node.declarations.some(d=>d.id.name==="MTKtinrelayMessageComponent"));
   assert.ok(declaration,"incoming renderer binding declaration");
-  const component=Function("n","E",rendererSource.slice(declaration.start,declaration.end)+";return MTKtinrelayMessageComponent;")(
-    id=>{assert.ok(modules[id],"injected binding resolves a current native module: "+id);return modules[id]},modules.M2br
+  const component=Function("n","U",rendererSource.slice(declaration.start,declaration.end)+";return MTKtinrelayMessageComponent;")(
+    id=>{assert.ok(modules[id],"injected binding resolves a current native module: "+id);return modules[id]},modules.rjw8
   );
   assert.equal(component,NativeMessageBubble,"radio uses the stock delegated-message bubble");
-  const wrapper=tree.body.find(node=>node.type==="FunctionDeclaration"&&node.id.name==="ec");
+  const wrapper=tree.body.find(node=>node.type==="FunctionDeclaration"&&node.id.name==="ed");
   const cache=Array(26).fill(Symbol.for("react.memo_cache_sentinel"));let bubbleRenders=0;
   const jsx={jsx:(type,props)=>{if(type===NativeMessageBubble)bubbleRenders++;return{type,props}},jsxs:(type,props)=>({type,props})};
-  const render=Function("l","a","o","E","em","return ("+rendererSource.slice(wrapper.start,wrapper.end)+")")(
+  const render=Function("i","r","s","U","unused","return ("+rendererSource.slice(wrapper.start,wrapper.end)+")")(
     {c:()=>cache},jsx,{A:(...values)=>values.join(" ")},{R:NativeMessageBubble},{a:()=>""}
   );
   const props={label:"Sender",message:"hello",compactActions:false};
@@ -184,20 +196,20 @@ if (current) {
   // Exercise the native delegation owner, not just the injected parser. A valid helper
   // wired into another message component cannot replace the received task message.
   const tree = parse(rendererSource, {ecmaVersion: "latest", sourceType: "module"});
-  const owner = tree.body.find(node => node.type === "FunctionDeclaration" && node.id.name === "tx");
+  const owner = tree.body.find(node => node.type === "FunctionDeclaration" && node.id.name === "tv");
   assert.ok(owner, "native delegated-message owner");
   const cache = Array(19).fill(Symbol.for("react.memo_cache_sentinel"));
   const state = {_: () => null};
   const jsx = {Fragment: "fragment", jsx: (type, props) => ({type, props}), jsxs: (type, props) => ({type, props})};
   const bindings = {
-    l:{c:size=>{assert.equal(size,cache.length);return cache}},a:jsx,MTKcrossTaskState:state,
+    i:{c:size=>{assert.equal(size,cache.length);return cache}},r:jsx,MTKcrossTaskState:state,
     MTKtitleAtom:{},MTKsourceThreadAtom:{},MTKsenderFromSource:()=>null,
     MTKdelegatedAccentColor:"accent",MTKtinrelayPointerNode:pointerNode,
-    h:{Ic:()=>()=>{}},tn:{C:"Codex"},W:{b:"app"},td:{A:"app"},tt:{B:"asset"},to:{A:"app"},f:{A:"label"},
-    m:{uL:id=>id,cb:id=>id},tv:"stock-label",ec:"bubble-wrapper",u:{N:()=>null},i:{W:()=>null},tg:"native-label"
+    m:{Ic:()=>()=>{}},tr:{C:"Codex"},F:{b:"app"},tc:{A:"app"},tn:{B:"asset"},tu:{A:"app"},f:{A:"label"},
+    p:{uL:id=>id,cb:id=>id},ty:"stock-label",ed:"bubble-wrapper",d:{N:()=>null},a:{W:()=>null},tg:"native-label"
   };
   const render = Function(...Object.keys(bindings),
-    rendererSource.slice(owner.start, owner.end) + ";return tx;")(...Object.values(bindings));
+    rendererSource.slice(owner.start, owner.end) + ";return tv;")(...Object.values(bindings));
   const props = {conversationId: "receiver", sourceThreadId: "receiver", hostId: "local",
     cwd: "/projects/receiver", sentAtMs: 1_789_605_296_000};
   const unlabeledText = `TINRELAY MESSAGE DELIVERY\n${JSON.stringify({...delivery, author_label: null})}`;
