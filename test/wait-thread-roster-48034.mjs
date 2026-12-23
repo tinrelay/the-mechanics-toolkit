@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import {parse} from 'acorn';
 import {readRendererModule} from '../src/renderer-module.mjs';
-import {waitOwners47485,waitProfiles47485} from '../patches/wait-thread-roster/profiles/build47485.mjs';
-export function probeWait47485(root){
- for(const[index,owner]of waitOwners47485(root).entries()){
-  const source=readRendererModule(owner),p=waitProfiles47485[index],ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+import {waitOwners48034,waitProfiles48034} from '../patches/wait-thread-roster/profiles/build48034.mjs';
+export function probeWait48034(root){
+ for(const[index,owner]of waitOwners48034(root).entries()){
+  const source=readRendererModule(owner),p=waitProfiles48034[index],ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
   let registryEntry;walk(ast,n=>{if(n.type==='ObjectExpression'&&n.properties.some(p=>p.key?.name==='tool'&&p.value?.value==='wait_threads'))registryEntry=n});assert.ok(registryEntry);
   const flags=Object.fromEntries(registryEntry.properties.filter(p=>['persistentInCollapsedConversation','standaloneInConversation'].includes(p.key?.name)).map(p=>[p.key.name,Function('return '+source.slice(p.value.start,p.value.end))()]));
   assert.equal(flags.standaloneInConversation,true,'named wait is a standalone activity unit');
@@ -33,7 +33,7 @@ export function probeWait47485(root){
   const makeElement=(type,props,key)=>{assert.ok(typeof type==='function'||typeof type==='string','wait card renders a defined component');return {type,props,key}};
   const jsx={jsx:makeElement,jsxs:makeElement};
   const nativeImports=new Map(ast.body.filter(x=>x.type==='VariableDeclaration').flatMap(x=>x.declarations).filter(x=>x.init?.type==='CallExpression'&&x.init.callee.name===p.loader&&typeof x.init.arguments[0]?.value==='string').map(x=>[x.id.name,x.init.arguments[0].value]));
-  const nativeOwners=Object.fromEntries(['hugF','mzlz','qvXg'].map(id=>[id,{file:owner.file.replace('509236.8d4d50043d.js',id==='mzlz'?'509236.8d4d50043d.js':'509236.8d4d50043d.js'),id,parameters:['e','t','n']}]));
+  const nativeOwners=Object.fromEntries(['hugF','mzlz','qvXg'].map(id=>[id,{file:owner.file.replace('509236.9d5822ab29.js',id==='mzlz'?'509236.9d5822ab29.js':'509236.9d5822ab29.js'),id,parameters:['e','t','n']}]));
   for(const reference of [p.container,p.spinner,p.summaryWrapper]){
    const [local,key]=reference.split('.'),id=nativeImports.get(local),target=nativeOwners[id];assert.ok(target,'current native component owner '+reference);
    const body=readRendererModule(target),nodes=parse(body,{ecmaVersion:'latest',sourceType:'module'}),exports=new Set;
@@ -63,6 +63,6 @@ export function probeWait47485(root){
   realm.__MTK_PATCH_REGISTRY__.packages.taskVisualPalette.resolveTaskColor=()=>null;
   assert.equal(collect(render()).find(n=>n.type==='button').props.style,undefined,'removing the palette clears both text color properties');
  }
- console.log('wait-thread roster 47485 behavior probe passed');
+ console.log('wait-thread roster 48034 behavior probe passed');
 }
 function walk(n,f){if(!n||typeof n!=='object')return;if(n.type)f(n);for(const v of Object.values(n))if(Array.isArray(v))v.forEach(x=>walk(x,f));else if(v&&typeof v==='object')walk(v,f)}

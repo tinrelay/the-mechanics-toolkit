@@ -1,11 +1,11 @@
 import path from 'node:path';
 import {readRendererModule,writeRendererModule} from '../../../src/renderer-module.mjs';
-export const waitOwners47485=root=>[{file:path.join(root,'webview/assets/async/509236.8d4d50043d.js'),id:'elKr',parameters:['e','t','n']}];
-export const waitProfiles47485=[{loader:'n',namespace:'o.P',genericRender:'R',icon:'P',jsx:'r',container:'u.F',classNames:'(0,a.A)',spinner:'p.N',iconFunction:'P',summaryWrapper:'C.o',normalize:'(0,v.uL)',hostBridge:'E.O',routeFlag:'(()=>false)',newRoute:'(0,v.cb)',oldRoute:'(0,v.cb)',sendTool:'b.v'}];
-export function runBuild47485({root,command,buildHelper}){
- const owners=waitOwners47485(root),targets=[];let states=[];
+export const waitOwners48034=root=>[{file:path.join(root,'webview/assets/async/509236.9d5822ab29.js'),id:'elKr',parameters:['e','t','n']}];
+export const waitProfiles48034=[{loader:'n',namespace:'o.P',genericRender:'R',icon:'P',jsx:'r',container:'u.F',classNames:'(0,a.A)',spinner:'p.N',iconFunction:'P',summaryWrapper:'C.o',normalize:'(0,v.uL)',hostBridge:'E.O',routeFlag:'(()=>false)',newRoute:'(0,v.cb)',oldRoute:'(0,v.cb)',sendTool:'b.v'}];
+export function runBuild48034({root,command,buildHelper}){
+ const owners=waitOwners48034(root),targets=[];let states=[];
  for(let index=0;index<owners.length;index++){
-  const owner=owners[index],p=waitProfiles47485[index];let source=readRendererModule(owner);
+  const owner=owners[index],p=waitProfiles48034[index];let source=readRendererModule(owner);
   const entry=`{namespace:${p.namespace},render:${p.genericRender},renderAgentActivityIcon:${p.icon},tool:${p.sendTool}}`;
   const receiptEntry=`{namespace:${p.namespace},persistentInCollapsedConversation:!0,render:MTKrenderOutboundMessage,renderAgentActivityIcon:${p.icon},standaloneInConversation:!0,tool:${p.sendTool}}`;
   const sendEntry=source.includes(entry)?entry:receiptEntry;
@@ -27,7 +27,7 @@ export function runBuild47485({root,command,buildHelper}){
   states.push(applied);targets.push(path.relative(root,owner.file));
  }
  // The native turn now assigns a work/keep role after standalone classification.
- const turn={file:path.join(root,'webview/assets/async/509236.8d4d50043d.js'),id:'Cpc6',parameters:['e','t','n']};
+ const turn={file:path.join(root,'webview/assets/async/509236.9d5822ab29.js'),id:'Cpc6',parameters:['e','t','n']};
  let rows=readRendererModule(turn);
  const before='ej&&oS(r.key),af&&ea.C(r)',after='ej&&oS(r.key),MTKpersistentTool(r)||af&&ea.C(r)',binding=';const MTKpersistentTool=n("elKr").MTKpersistentTool;';
  const ready=rows.includes(after)&&rows.includes(binding);

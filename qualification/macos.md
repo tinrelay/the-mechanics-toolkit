@@ -15,6 +15,71 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.51 — Desktop 48034
+
+The December 23 macOS ARM64 offer is
+[26.1218.51550 / 48034](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.51550.zip).
+The 746,947,955-byte ZIP passed Sparkle Ed25519 verification with the
+installed public key. The vendor app passed strict signature verification,
+stapled notarization and both ASAR integrity checks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `c8dac12ed4fc2bfb8cb8c4cffde6069229f1a1e70ec3d6f550afd621dc13299b` |
+| Vendor native archive | `1239f6424b6b10fccfea89d68932b626e4f9b8039e7bdb0f8f111d3e13a83c30` |
+| Vendor renderer archive | `a41488522e51d771d7a0352c05ffe0d45a593b0532eb2ae06e48bc573faa2edd` |
+| Staged 20-patch native archive | `cf15e53de29b52af344ffa63aa5b6356c48bfa7279443d31d4f1a66271657946` |
+| Staged 20-patch renderer archive | `08c76cfbe547ee15973bdcca59d0f6d6ae8eb25a85b52c68a38c6345e698c46f` |
+
+**Static stage passed.** The 20-patch upgrade passed composed and post-repack
+probes, byte-identical reapplication, strict signature verification and both
+ASAR integrity checks. The audit covered 12 files and 30 changed modules.
+All 242 added import references resolved. No new unbound names or duplicate
+patch bindings appeared. The default 19-patch configuration was not staged
+separately.
+
+In completed-turn replay the stock projection dropped the command. The
+candidate kept the accepted TinRelay send above **Worked**, before the return
+and answer. Both inline and footer control layouts produced the same fixture
+markup and styles as the corrected 47485 build. The native send stayed above
+the acknowledgment before and after catalog loading. Both background-agent
+settings preserved the stock filter while routing task sends to the timeline.
+
+CLI and Node binaries match the vendor package. The packaged task sender
+retains the delegation marker with this CLI. The local compaction repair
+remains dormant. The vendor Computer Use helper (1002638) closed before
+replying in the isolated check. The preserved helper (1002408) answered
+`CodexComputerUseIPC-5`. All 173 files matched the installed and canonical
+copies, and the app and helper signing requirements stayed unchanged.
+
+The packaged app-context fingerprint matches 47485. The renderer changed
+the turn component and the subagent filter. The reasoning preference and
+the outgoing task timeline attach to the inner component that owns the
+conversation ID and the collapse policy.
+
+An isolated loopback test with the stock `0.180.0-alpha.5.1` App Server
+reported 475,000 usable tokens after cold resume on a named Astra 6.3 chat.
+The anonymous and other-model controls settled at 258,400. After 460,000
+reported input tokens, the next turn triggered automatic compaction.
+
+**Supervised upgrade passed.** The renderer reached readiness in 14.4
+seconds without rescue or rollback. Both installed archive hashes matched
+the staged pair above. An existing named chat resumed on Astra 6.3 High
+with 475,000 usable tokens, its roster color and its room background.
+The local app-context override and agent instructions were unchanged.
+
+The native send appeared before the recipient’s direct acknowledgment.
+The completed wait named the recipient. One TinRelay self-ping was routed
+and received, with one matching source-turn record. The live window showed
+the outgoing label and body on the left and the return on the right.
+The operator confirmed the settled layout after the turn finished.
+
+Native accessibility and window capture worked. One subsequent accessibility
+read timed out after 30 seconds and succeeded on retry. The Chrome extension
+opened, read and closed a temporary tab. The packaged probes covered manual
+reasoning folds. Manual folding and second-press terminal hiding were not
+retested live.
+
 ## TMTK 0.2.50 — Desktop 47485
 
 The December 22 macOS ARM64 offer is

@@ -22,7 +22,7 @@ function version(bundle) {
   assert.equal(result.status, 0, result.stderr);
   return result.stdout.trim();
 }
-if (version(process.argv[2]) === "47485") {
+if (version(process.argv[2]) === "48034") {
   const previous = path.join("/Applications/ChatGPT.app", relative);
   assert.equal(version(app), "1002408", "retain the qualified service release");
   assert.deepEqual(treeSnapshot(app), treeSnapshot(previous), "retain the entire signed bundle including nested apps");

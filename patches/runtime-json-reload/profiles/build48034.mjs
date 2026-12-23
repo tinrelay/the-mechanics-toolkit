@@ -3,21 +3,21 @@ import path from "node:path";
 import {mainProcessAsset, mainLoggerOwner, mainMessageAnchor} from "../../../src/main-process-asset.mjs";
 import {readRendererModule, writeRendererModule} from "../../../src/renderer-module.mjs";
 
-export function matchesBuild47485(root) {
+export function matchesBuild48034(root) {
   if (!fs.existsSync(path.join(root, "package.json"))) return false;
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
-  return manifest.version === "26.1218.42203" && String(manifest.codexBuildNumber) === "47485";
+  return manifest.version === "26.1218.51550" && String(manifest.codexBuildNumber) === "48034";
 }
 
-export function runtimeOwner47485(root) {
-  const entry = path.join(root, "webview/assets/348410.4f8ee088ab.js");
+export function runtimeOwner48034(root) {
+  const entry = path.join(root, "webview/assets/348410.4edb6f9e22.js");
   const html = fs.readFileSync(path.join(root, "webview/index.html"), "utf8");
-  if (!html.includes('src="/assets/348410.4f8ee088ab.js"')) throw new Error("Upstream changed: renderer runtime entry is not selected");
+  if (!html.includes('src="/assets/348410.4edb6f9e22.js"')) throw new Error("Upstream changed: renderer runtime entry is not selected");
   return {file: entry, id: "iQ1J", parameters: ["e", "a", "d"], registry: "o"};
 }
 
-export function runBuild47485({root, command, rendererHelper, mainHelper}) {
-  const owner = runtimeOwner47485(root), main = mainProcessAsset(root);
+export function runBuild48034({root, command, rendererHelper, mainHelper}) {
+  const owner = runtimeOwner48034(root), main = mainProcessAsset(root);
   let renderer = readRendererModule(owner), native = fs.readFileSync(main, "utf8");
   const before = 'let s=r.getInstance();s.initialize(),d.d(a,{},{J:function(e,a,d){';
   const after = before.replace("s.initialize(),", "const MTKruntimeBus=s;s.initialize(),MTKinstallRuntimeJsonReload(),");

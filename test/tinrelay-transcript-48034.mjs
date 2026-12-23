@@ -2,10 +2,10 @@ import fs from 'node:fs';import path from 'node:path';import {mainProcessAsset} 
 import assert from 'node:assert/strict';
 import {parse} from 'acorn';
 import {readRendererModule} from '../src/renderer-module.mjs';
-import {tinrelayOwners47485} from '../patches/tinrelay-pointer-presentation/profiles/build47485.mjs';
+import {tinrelayOwners48034} from '../patches/tinrelay-pointer-presentation/profiles/build48034.mjs';
 
-export function probeTranscript47485(root){
- const source=readRendererModule(tinrelayOwners47485(root).renderer),ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
+export function probeTranscript48034(root){
+ const source=readRendererModule(tinrelayOwners48034(root).renderer),ast=parse(source,{ecmaVersion:'latest',sourceType:'module'});
  const names=['MTKtinrelayTranscriptCommand','MTKtinrelayCaptureSourceTurn','MTKtinrelayCaptureTurn','MTKtinrelayOutgoingAcceptance'];
  const functions=names.map(name=>{const node=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name===name);assert.ok(node,'native transcript capture exists: '+name);return source.slice(node.start,node.end)}).join('');
  const accepted={state:'accepted',sender_ship:'source-ship',recipient_ship:'target-ship',transmission_id:'12345678-1234-4234-8234-123456789abc'};
@@ -31,11 +31,11 @@ export function probeTranscript47485(root){
 
 // Exercise the actual pre-render projection. A detail reader cannot hydrate an
 // item that Codex already omitted from the completed turn's transcript slots.
-export function probeCollapsedCommand47485(root) {
+export function probeCollapsedCommand48034(root) {
  const command = {type:'commandExecution',status:'completed',exitCode:0,
   command:'/bin/zsh -lc "tinrelay --ship source-ship send vera@target-ship --as author"'};
  for (const file of [mainProcessAsset(root),path.join(root,'.vite/build/app-server-host.js'),
-  path.join(root,'webview/assets/async/509236.8d4d50043d.js')]) {
+  path.join(root,'webview/assets/async/509236.9d5822ab29.js')]) {
   const source=fs.readFileSync(file,'utf8');
   const start=source.indexOf('case"commandExecution":return"inProgress"===');
   const end=source.indexOf('case"userInputResponse":',start);

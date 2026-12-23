@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-import {matchesBuild47485} from "../runtime-json-reload/profiles/build47485.mjs";
-import {runIncoming47485} from "./profiles/build47485.mjs";
+import {matchesBuild48034} from "../runtime-json-reload/profiles/build48034.mjs";
+import {runIncoming48034} from "./profiles/build48034.mjs";
 import fs from "node:fs";
 import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner, isWebpackMain} from "../../src/main-process-asset.mjs";
 import path from "node:path";
@@ -23,7 +23,7 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: tinrelay-pointer-presentation/incoming-transform.mjs check|apply EXTRACTED_ASAR_ROOT [--config TOOLKIT_CONFIG]");
 }
 
-if(matchesBuild47485(root)){console.log(JSON.stringify(runIncoming47485({root,command,rendererHelpers,patchMain,getConfig:configuredTinrelay})));process.exit(0);}
+if(matchesBuild48034(root)){console.log(JSON.stringify(runIncoming48034({root,command,rendererHelpers,patchMain,getConfig:configuredTinrelay})));process.exit(0);}
 
 const assets = path.join(root, "webview/assets");
 const renderer = uniqueFile(/^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/);
@@ -386,17 +386,17 @@ function mainHelpers(config, childProcess) {
 function mainProcessProfile(source) {
   if (source.includes('let eb1=tO.v("electron-message-handler")')) {
     const entry = fs.readFileSync(path.join(root,".vite/build/early-bootstrap.js"),"utf8");
-    if(count(source,'21691(e,t,r){')!==1 || count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-47485 child-process binding");
+    if(count(source,'21691(e,t,r){')!==1 || count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-48034 child-process binding");
     return {binding:"const MTKtinrelayChild=r(95398);",childProcess:"MTKtinrelayChild",helperOwner:mainLoggerOwner(source)[0]};
   }
   if(source.includes('let eyy=(0,tv.vB9)("electron-message-handler")')) {
     const entry=fs.readFileSync(path.join(root,".vite/build/early-bootstrap.js"),"utf8");
-    if(count(source,'var rp=r(95398),rg=r(73127)')!==1||count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-47485 child-process binding");
+    if(count(source,'var rp=r(95398),rg=r(73127)')!==1||count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-48034 child-process binding");
     return {childProcess:"rp",helperOwner:mainLoggerOwner(source)[0]};
   }
   if(source.includes('ep=new ty.kec;ep.add(G),ep.add(ea)')) {
     const entry=fs.readFileSync(path.join(root,".vite/build/early-bootstrap.js"),"utf8");
-    if(count(source,'var rA=r(95398),rE=r(78335)')!==1||count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-47485 child-process binding");
+    if(count(source,'var rA=r(95398),rE=r(78335)')!==1||count(entry,'95398(e){"use strict";e.exports=require("node:child_process")}')!==1)throw Error("Upstream changed: build-48034 child-process binding");
     return {childProcess:"rA",helperOwner:mainLoggerOwner(source)[0]};
   }
   if (isWebpackMain(source)) {

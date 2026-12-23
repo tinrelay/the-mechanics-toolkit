@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import{createRequire}from'node:module';import{randomUUID}from'node:crypto';import{parse}from'acorn';
-import{readRendererModule}from'../src/renderer-module.mjs';import{mainProcessAsset}from'../src/main-process-asset.mjs';import{receiptOwners47485}from'../patches/outgoing-message-receipt/profiles/build47485.mjs';import{waitProfiles47485}from'../patches/wait-thread-roster/profiles/build47485.mjs';
-export async function probeReceipts47485(root){
- const o=receiptOwners47485(root),jsx={jsx:(type,props,key)=>({type,props,key}),jsxs:(type,props,key)=>({type,props,key})};function Receipt(){}function Actions(){}
+import{readRendererModule}from'../src/renderer-module.mjs';import{mainProcessAsset}from'../src/main-process-asset.mjs';import{receiptOwners48034}from'../patches/outgoing-message-receipt/profiles/build48034.mjs';import{waitProfiles48034}from'../patches/wait-thread-roster/profiles/build48034.mjs';
+export async function probeReceipts48034(root){
+ const o=receiptOwners48034(root),jsx={jsx:(type,props,key)=>({type,props,key}),jsxs:(type,props,key)=>({type,props,key})};function Receipt(){}function Actions(){}
  const packagedExports=new Map,forwardedExports=new Map;
- for(const file of ["../311944.49a4b2a07b.js", "../375946.c9359374cf.js", "../348410.4f8ee088ab.js", "../841797.adba466f78.js", "509236.8d4d50043d.js", "182679.594c9523ce.js", "509236.8d4d50043d.js", "509236.8d4d50043d.js", "509236.8d4d50043d.js"]){
+ for(const file of ["../311944.49a4b2a07b.js", "../375946.c9359374cf.js", "../348410.4edb6f9e22.js", "../841797.adba466f78.js", "509236.9d5822ab29.js", "182679.127b0c668f.js", "509236.9d5822ab29.js", "509236.9d5822ab29.js", "509236.9d5822ab29.js"]){
   const source=fs.readFileSync(path.join(root,'webview/assets/async',file),'utf8');
   const tree=parse(source,{ecmaVersion:'latest',sourceType:'module'});
   const modules=tree.body.flatMap(node=>node.declaration?.declarations??node.declarations??[]).find(node=>node.id.name===(file.includes('348410.')?'o':'__webpack_modules__')).init.properties;
@@ -49,7 +49,7 @@ export async function probeReceipts47485(root){
  const selectedCalls=Symbol('send selector'),nativeIds=Symbol('native ids'),scope={watch(fn){const ids=[];fn({get(atom,key){assert.equal(atom,transcriptImports.Udxq.Q);ids.push(key.itemId);retained.push(key.itemId)}});return()=>released.push(...ids)}},retained=[],released=[];let transcript=[];
  const transcriptImports={Udxq:{e:(predicate,project)=>{assert.equal(predicate('mcpToolCall'),true);assert.equal(predicate('commandExecution'),false);transcriptImports.project=project;return selectedCalls},h:nativeIds,Q:Symbol("detail reader")},KQsa:{g:()=>scope,_:(atom,key)=>{if(atom===selectedCalls)return transcript.map(transcriptImports.project);assert.equal(atom,nativeIds);return transcript.map(item=>item.id)}},K9HU:{u:scope}};
  const api=Function('MTKReceiptBus','MTKOutboundReceiptReact','MTKReceiptJsx','MTKReceiptActions','MTKoutboundReceipt','globalThis','crypto','n',conversation.slice(start,end)+';return {remember:MTKoutboundRemember,list:MTKoutboundReceiptValues,state:MTKoutboundReceiptState,lifecycle:MTKOutboundReceiptLifecycle,timeline:MTKuseOutboundTimeline,merge:MTKmergeOutboundTimelineRows};')({subscribe:(k,f)=>listeners.set(k,f),dispatchMessage:(type,payload)=>dispatches.push({type,payload})},react,jsx,Actions,Receipt,realm,{randomUUID},id=>transcriptImports[id]??assert.fail('unexpected transcript import '+id));
- const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'tmtk-receipt-47485-'));try{
+ const scratch=fs.mkdtempSync(path.join(os.tmpdir(),'tmtk-receipt-48034-'));try{
   const native=fs.readFileSync(mainProcessAsset(root),'utf8'),begin=native.indexOf('const MTKoutboundReceiptContract='),ast=parse(native,{ecmaVersion:'latest',sourceType:'module'});let last;
   walk(ast,x=>{if(x.type==='FunctionDeclaration'&&x.id?.name==='MTKoutboundReceiptList')last=x});assert.ok(last&&last.end>begin);
   const makeCache=()=>Function('require','process','Buffer','tA',native.slice(begin,last.end)+';return {remember:MTKoutboundReceiptRemember,list:MTKoutboundReceiptList};')(createRequire(import.meta.url),process,Buffer,{app:{getPath:()=>scratch}});
@@ -87,7 +87,7 @@ export async function probeReceipts47485(root){
   transcript=[];
   assert.deepEqual(cache.remember({...record,prompt:'different'}),record,'same call identity returns its first durable record');assert.deepEqual(makeCache().list('source'),[record]);
   for(const[index,target]of o.send.entries()){
-   const source=readRendererModule(target),p=waitProfiles47485[index],nodes=parse(source,{ecmaVersion:'latest',sourceType:'module'}).body;
+   const source=readRendererModule(target),p=waitProfiles48034[index],nodes=parse(source,{ecmaVersion:'latest',sourceType:'module'}).body;
    const helper=nodes.filter(x=>x.type==='FunctionDeclaration'&&/^MTK(?:outbound|Outbound|renderOutbound)/.test(x.id.name)).map(x=>source.slice(x.start,x.end)).join('');
    const begin=source.indexOf('const MTKoutboundStoreHook='),end=source.indexOf(`;${p.loader}.d(t,{MTKoutboundReceipt:`,begin)+1,bindings=source.slice(begin,end);assert.ok(end>begin);
    const titleAtom={},threadAtom={};let title=null;const routed=[];const imports=id=>({'KQsa':{g:()=>({}),_:(atom,key)=>{if(atom===titleAtom)return title;if(atom===threadAtom)return{summary:{title,cwd:'/projects/example-search'}};assert.fail('unknown title binding')}},'K9HU':{u:{}},'qFGj':{QR:titleAtom,hO:threadAtom},'uU9h':{m:{Root:'tooltip-root',Content:'tooltip-content',Trigger:'tooltip-trigger'}},'PsLZ':react,'bRQf':{J:'formatter'}}[id]??assert.fail('unknown import '+id));
@@ -115,7 +115,7 @@ export async function probeReceipts47485(root){
   const items=[coldSend],provided=Function('MTKuseOutboundTimeline','tw','tL','tS','tM','tG','return ('+turn.slice(hookCall.start,hookCall.end)+');')(p=>p,'source','turn','local','history',{items});
   assert.equal(provided.items,items,'the actual parent turn hook receives canonical items without mounting activity');
   assert.ok(turn.includes('MTKbodyLength=oC.length,oB=MTKmergeOutboundTimelineRows(oC.slice(),MTKoutboundTimeline)'));
-  console.log('outgoing receipts 47485 behavior and persistence probe passed');
+  console.log('outgoing receipts 48034 behavior and persistence probe passed');
  }finally{fs.rmSync(scratch,{recursive:true,force:true})}
 }
 

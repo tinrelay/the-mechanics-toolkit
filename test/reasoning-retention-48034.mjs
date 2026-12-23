@@ -3,9 +3,9 @@ import {parse} from "acorn";
 import path from "node:path";
 import {readRendererModule} from "../src/renderer-module.mjs";
 
-export function probeUnifiedReasoning47485(root) {
+export function probeUnifiedReasoning48034(root) {
   const read=(file,id)=>readRendererModule({file:path.join(root,"webview/assets/async",file),id,parameters:["e","t","n"]});
-  const source=read("509236.8d4d50043d.js","crOc"),nodes=[];
+  const source=read("509236.9d5822ab29.js","crOc"),nodes=[];
   walk(parse(source,{ecmaVersion:"latest"}),node=>nodes.push(node));
   const part=node=>source.slice(node.start,node.end);
   const group=nodes.find(n=>n.type==='FunctionDeclaration'&&n.id.name==='e$');
@@ -13,8 +13,8 @@ export function probeUnifiedReasoning47485(root) {
   assert.ok(render.includes('MTKretained=MTKuseReasoningRetention(q)'));
   assert.ok(render.includes('b[54]!==MTKdisclosure')&&render.includes('...MTKdisclosure,onExpand:v')&&render.includes('b[54]=MTKdisclosure'));
   const decide=Function('return ('+part(nodes.find(n=>n.type==='FunctionDeclaration'&&n.id.name==='MTKgroupDisclosure'))+')')();
-  const disclosure=load(read("509236.8d4d50043d.js","fxh3"),"Z");
-  const stateModule=readRendererModule({file:path.join(root,"webview/assets/async/509236.8d4d50043d.js"),id:"iUFZ",parameters:["e","t","n"]});
+  const disclosure=load(read("509236.9d5822ab29.js","fxh3"),"Z");
+  const stateModule=readRendererModule({file:path.join(root,"webview/assets/async/509236.9d5822ab29.js"),id:"iUFZ",parameters:["e","t","n"]});
   const stateExports={},entries=new Map,scope={value:{turnKey:"fixture"},resolve(atom,key){key=JSON.stringify(key);return {set(value){entries.set(key,value)},get(){return entries.get(key)??atom.initial()}}}};
   const local=[];
   let slot=0;

@@ -1,7 +1,7 @@
-import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners47485}from '../../wait-thread-roster/profiles/build47485.mjs';import{mainMessageBinding}from '../main-message-binding.mjs';import{attributionOwner47485}from '../../cross-task-attribution/profiles/build47485.mjs';import{reasoningOwners47485}from '../../reasoning-retention/profiles/build47485.mjs';
-export function tinrelayOwners47485(root){return{renderer:attributionOwner47485(root),history:{file:attributionOwner47485(root).file,id:"PxxJ",parameters:["e","t","n"]},turn:reasoningOwners47485(root).turn,classifiers:waitOwners47485(root).map(o=>({...o,id:'eBAb'}))}}
-export function runIncoming47485({root,command,rendererHelpers,patchMain,getConfig}){
- const target=attributionOwner47485(root),main=mainProcessAsset(root),source=readRendererModule(target),native=fs.readFileSync(main,'utf8');
+import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners48034}from '../../wait-thread-roster/profiles/build48034.mjs';import{mainMessageBinding}from '../main-message-binding.mjs';import{attributionOwner48034}from '../../cross-task-attribution/profiles/build48034.mjs';import{reasoningOwners48034}from '../../reasoning-retention/profiles/build48034.mjs';
+export function tinrelayOwners48034(root){return{renderer:attributionOwner48034(root),history:{file:attributionOwner48034(root).file,id:"PxxJ",parameters:["e","t","n"]},turn:reasoningOwners48034(root).turn,classifiers:waitOwners48034(root).map(o=>({...o,id:'eBAb'}))}}
+export function runIncoming48034({root,command,rendererHelpers,patchMain,getConfig}){
+ const target=attributionOwner48034(root),main=mainProcessAsset(root),source=readRendererModule(target),native=fs.readFileSync(main,'utf8');
  for(const contract of ['U=n("rjw8")',"(0,r.jsx)(U.R,{isFromDot:y,message:f,"])one(source,contract);
  const helper=';const MTKtinrelayReact=n("PsLZ"),MTKtinrelayJsx=n("Kkz8"),MTKtinrelayBus=n("iQ1J").O,MTKtinrelayMessageComponent=U.R;'+rendererHelpers('MTKtinrelayBus',{helperJsx:'MTKtinrelayJsx',messageComponent:'MTKtinrelayMessageComponent'});
  const pairs=[
@@ -30,7 +30,7 @@ const commandRole='case"commandExecution":return"inProgress"===e.status?"keep":"
 const retainedRole=commandRole.replace('?"keep"',String.raw`||"completed"===e.status&&e.exitCode===0&&typeof e.command==="string"&&/(?:^|[\s/"'])tinrelay\s+(?:--ship\s+\S+\s+)?send\s/.test(e.command)?"keep"`);
 function projectionOwners(root){
  return [mainProcessAsset(root),path.join(root,'.vite/build/app-server-host.js'),
-  path.join(root,'webview/assets/async/509236.8d4d50043d.js')].map(file=>{
+  path.join(root,'webview/assets/async/509236.9d5822ab29.js')].map(file=>{
   const source=fs.readFileSync(file,'utf8');
   const before=count(source,commandRole),after=count(source,retainedRole);
   if(before+after!==1)throw Error('Unknown or duplicate completed command projection in '+file);
@@ -38,19 +38,19 @@ function projectionOwners(root){
  });
 }
 
-export function runOutgoing47485({root,command,rendererHelpers,acceptanceParser,patchMain}){
+export function runOutgoing48034({root,command,rendererHelpers,acceptanceParser,patchMain}){
  const projections=projectionOwners(root);
- const o=tinrelayOwners47485(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
+ const o=tinrelayOwners48034(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
  if(command==='check'&&!readRendererModule(o.renderer).includes('function MTKtinrelayPointerNode(')){
   if(projections.some(p=>p.applied))throw Error('Partial Tinrelay command projection');
   const source=readRendererModule(o.renderer),turn=readRendererModule(o.turn);
   for(const fragment of ['(0,r.jsx)(tI.a,{part:t,onCommandToggle:eM,inCommandRun:eD,nestedInActivityGroup:tf,runningExplorationLabel:e6,conversationId:ea,isReadOnly:ec,item:B,','activityDisclosureScope:eJ,toolActivityTurnKey:eQ}'])one(source,fragment);
   const history=readRendererModule(o.history);for(const contract of ['n.d(t,{S:()=>x,w:()=>R})','A=n("b4Sa")','function x(e){var t;let n,a,o,s,u,c,p,h,f,m=(0,i.c)(38);','outputKey:_,output:t','aggregatedOutput:"",exitCode:y.exitCode'])one(history,contract);
   one(turn,"turnId:tL,clientUserMessageId:tU");one(turn,'af&&ea.C(r)){oF(r,"keep",t);continue}');
-  for(const[index,target]of o.classifiers.entries())one(readRendererModule(target),classifier47485(index));
+  for(const[index,target]of o.classifiers.entries())one(readRendererModule(target),classifier48034(index));
   return{state:'needs-apply',localShip:null,shipResolution:null,targets:[o.renderer.file,o.turn.file,...o.classifiers.map(x=>x.file),...projections.map(p=>p.file)].map(f=>path.relative(root,f))};
  }
- const transcript=readRendererModule({file:path.join(root,'webview/assets/async/509236.8d4d50043d.js'),id:'Udxq',parameters:['e','t','n']});
+ const transcript=readRendererModule({file:path.join(root,'webview/assets/async/509236.9d5822ab29.js'),id:'Udxq',parameters:['e','t','n']});
  for(const fragment of ['Q:()=>eU','e:()=>eT','h:()=>eb','let eU=r.A(I.u,','i.current?.setItemDetailsOpen?.(r,!0)','function eT(e,t,n){let i=ex(e,t,n);return r.Q(I.u,'])one(transcript,fragment);
  let helpers=rendererHelpers('MTKtinrelayBus','MTKtinrelayJsx');
  const capture='function MTKtinrelayCaptureTurn(e,t,n,r){for(const i of n??[]){if(i?.type!=="exec")continue;const a=MTKtinrelayOutgoingAcceptance(i);if(a==null)continue;const s=e+"\\0"+t+"\\0"+a.transmission_id;if(r.has(s)||MTKtinrelayOutgoingAnchorState(e).records.has(a.transmission_id))continue;r.add(s);MTKtinrelayBus.dispatchMessage("mtk-tinrelay-outgoing-lookup",{requestId:crypto.randomUUID(),transmissionId:a.transmission_id,senderShip:a.sender_ship,recipientShip:a.recipient_ship,sourceThreadId:e,sourceTurnId:t})}}';
@@ -60,13 +60,13 @@ export function runOutgoing47485({root,command,rendererHelpers,acceptanceParser,
    '[MTKrecords,a]=MTKtinrelayReact.useState(()=>r==null?[]:MTKtinrelayOutgoingAnchorValues(r).filter(e=>e.sourceTurnId===t)),i=MTKrecords.filter(row=>row.sourceThreadId===e&&row.sourceTurnId===t);'],
   ['},[e,t,r]),MTKtinrelayReact.useEffect','},[e,t,r]),MTKtinrelayReact.useEffect(()=>{if(r!=null)MTKtinrelayCaptureTurn(e,t,MTKitems,MTKseen.current)},[e,t,r,MTKitems]),MTKtinrelayReact.useEffect']
  ]){one(helpers,before);helpers=helpers.replace(before,()=>after)}
- const helper=';'+transcriptHelpers47485()+helpers+'n.d(t,{MTKtinrelayCaptureSourceTurn:()=>MTKtinrelayCaptureSourceTurn,MTKtinrelayOutgoingTurnPresentations:()=>MTKtinrelayOutgoingTurnPresentations,MTKtinrelayOutgoingExec:()=>MTKtinrelayOutgoingExec});';
+ const helper=';'+transcriptHelpers48034()+helpers+'n.d(t,{MTKtinrelayCaptureSourceTurn:()=>MTKtinrelayCaptureSourceTurn,MTKtinrelayOutgoingTurnPresentations:()=>MTKtinrelayOutgoingTurnPresentations,MTKtinrelayOutgoingExec:()=>MTKtinrelayOutgoingExec});';
  add(o.renderer,[[null,helper]]);
  const historyOwner='function x(e){var t;let n,a,o,s,u,c,p,h,f,m=(0,i.c)(38);';
  const historyWrapper='function x(e){return "exec"===e.item.type?(0,r.jsx)(A.MTKtinrelayOutgoingExec,{...e,Component:MTKtinrelayNativeHistoryItem,sourceThreadId:e.conversationId,sourceTurnId:typeof e.toolActivityTurnKey==="string"&&e.toolActivityTurnKey.startsWith(e.conversationId+"\\0")?e.toolActivityTurnKey.slice(e.conversationId.length+1):void 0}):(0,r.jsx)(MTKtinrelayNativeHistoryItem,e)}';
  add(o.history,[[historyOwner,historyOwner.replace('function x(', 'function MTKtinrelayNativeHistoryItem(')],[null,historyWrapper]]);
  for(const[index,target]of o.classifiers.entries()){
-  const before=classifier47485(index),call=before.slice('case"exec":case"patch":return '.length),
+  const before=classifier48034(index),call=before.slice('case"exec":case"patch":return '.length),
     after='case"exec":return '+call.replace('"groupable"', 'MTKtinrelayOutgoingAcceptance(e)!=null?"standalone":"groupable"')+'case"patch":return '+call;
   add(target,[[before,after],[null,';'+acceptanceParser()]]);
  }
@@ -107,9 +107,9 @@ export function runOutgoing47485({root,command,rendererHelpers,acceptanceParser,
 }
 function count(s,v){return s.split(v).length-1}function one(s,v){if(count(s,v)!==1)throw Error('Upstream changed: Tinrelay module contract '+v)}
 
-function classifier47485(){return 'case"exec":case"patch":return c(d(e),"groupable");'}
+function classifier48034(){return 'case"exec":case"patch":return c(d(e),"groupable");'}
 
-function transcriptHelpers47485(){return String.raw`
+function transcriptHelpers48034(){return String.raw`
 const MTKtinrelayTranscript=n("Udxq"),MTKtinrelayTranscriptHooks=n("KQsa"),MTKtinrelayTranscriptScope=n("K9HU").u;
 function MTKtinrelayTranscriptCommand(e){if(e==null||e.type!=="commandExecution"||typeof e.command!=="string"||!/(?:^|[\s/"'])tinrelay(?:\s|$)/.test(e.command))return null;return{type:"exec",callId:e.id,executionStatus:e.status,output:{exitCode:e.exitCode,aggregatedOutput:e.aggregatedOutput}}}
 const MTKtinrelayTranscriptCommands=MTKtinrelayTranscript.e(e=>e==="commandExecution",MTKtinrelayTranscriptCommand);

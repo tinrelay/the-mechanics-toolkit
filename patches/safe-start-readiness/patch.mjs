@@ -14,9 +14,9 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
 
 const mainTarget = mainProcessAsset(root);
 let mainSource = fs.readFileSync(mainTarget, "utf8");
-const current47485 = mainSource.includes('ev=new af;ev.add(er),ev.add(ep)');
-const rendererTarget = current47485 ? path.join(root,"webview/assets/async/946952.b43b24a148.js") : uniqueAsset(path.join(root, "webview/assets"), /^app-initial-.*\.js$/);
-const rendererSource = current47485 ? readRendererModule({file:rendererTarget,id:"Pebd",parameters:["e","t","n"]}) : fs.readFileSync(rendererTarget, "utf8");
+const current48034 = mainSource.includes('ev=new af;ev.add(er),ev.add(ep)');
+const rendererTarget = current48034 ? path.join(root,"webview/assets/async/946952.edf0b1fbea.js") : uniqueAsset(path.join(root, "webview/assets"), /^app-initial-.*\.js$/);
+const rendererSource = current48034 ? readRendererModule({file:rendererTarget,id:"Pebd",parameters:["e","t","n"]}) : fs.readFileSync(rendererTarget, "utf8");
 let state = inspectState(mainSource, rendererSource);
 
 if (command === "apply" && state === "needs-apply") {
@@ -74,13 +74,13 @@ function patchMain(value, rendererValue) {
 }
 
 function safeStartProfile(value, rendererValue) {
-  if (current47485) {
+  if (current48034) {
     const bootstrap=fs.readFileSync(path.join(root,".vite/build/early-bootstrap-53-c5c94f90bfb1877f.js"),"utf8");
     for(const contract of ['59093(e,t,r){"use strict"','l:function({browserBackgroundNetworkingDisabled:e=process.argv.some(e=>e.split("=",1)[0]===`--${a.w}`),markerPath:t=process.env.CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH?.trim(),writeMarker:r=', 'r.d(t,{},{$:function({app:e,parentPid:t=l(process.env[o]),webviewPid:']) {
-      if(count(bootstrap,contract)!==1)throw Error("Upstream changed: build-47485 relaunch writer");
+      if(count(bootstrap,contract)!==1)throw Error("Upstream changed: build-48034 relaunch writer");
     }
     for(const contract of ['c=n("J3me")','[startup][renderer] app routes mounted after','c.appServices.rendererLifecycle?.ready()']) {
-      if(count(rendererValue,contract)!==1)throw Error("Upstream changed: build-47485 primary renderer readiness");
+      if(count(rendererValue,contract)!==1)throw Error("Upstream changed: build-48034 primary renderer readiness");
     }
     const marker='"CODEX_ELECTRON_DEV_RELAUNCH_MARKER_PATH"',writer='pF.l',action=readinessAction(marker,writer);
     return {marker,writer,webpackBootstrap:true,

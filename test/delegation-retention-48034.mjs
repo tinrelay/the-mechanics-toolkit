@@ -3,10 +3,10 @@ import path from 'node:path';
 import {readRendererModule} from '../src/renderer-module.mjs';
 
 // Exercise the packaged sender and its real capability/version comparator. No model call.
-export function probeDelegationRetention47485(root) {
+export function probeDelegationRetention48034(root) {
   const factories = new Map();
-  const file = path.join(root, 'webview/assets/async/509236.8d4d50043d.js');
-  for (const id of ['Df1Y', 'TLDQ', 'NLzZ', 'l3Vm', 'IMCl']) factories.set(id, readRendererModule({file:id==='Df1Y'?file:id==='NLzZ'?path.join(root,'webview/assets/async/182679.594c9523ce.js'):path.join(root,'webview/assets/446058.9c86ee8e7d.js'), id, parameters:['e','t','n']}));
+  const file = path.join(root, 'webview/assets/async/509236.9d5822ab29.js');
+  for (const id of ['Df1Y', 'TLDQ', 'NLzZ', 'l3Vm', 'IMCl']) factories.set(id, readRendererModule({file:id==='Df1Y'?file:id==='NLzZ'?path.join(root,'webview/assets/async/182679.127b0c668f.js'):path.join(root,'webview/assets/446058.9c86ee8e7d.js'), id, parameters:['e','t','n']}));
   const cache = new Map([['yEyV', {iw:'remote'}], ['zi5V', {}]]);
   const load = id => {
     if (cache.has(id)) return cache.get(id);
@@ -22,7 +22,7 @@ export function probeDelegationRetention47485(root) {
   };
   const sender = load('Df1Y');
   for (const toolName of ['send_message_to_thread','create_thread']) {
-    const request=sender.o({appServerVersion:'0.180.0-alpha.5',sourceThreadId:'source',input:'current <task>',toolName});
+    const request=sender.o({appServerVersion:'0.180.0-alpha.5.1',sourceThreadId:'source',input:'current <task>',toolName});
     assert.deepEqual(request.input,[]);
     assert.equal(request.toolOutput.retain,true);
     assert.equal(request.toolOutput.kind,'delegation');

@@ -1,9 +1,9 @@
 import {parse} from 'acorn';
 import {timelineHelpers} from '../timeline.mjs';
-import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners47485,waitProfiles47485}from '../../wait-thread-roster/profiles/build47485.mjs';import{attributionOwner47485}from '../../cross-task-attribution/profiles/build47485.mjs';import{reasoningOwners47485}from '../../reasoning-retention/profiles/build47485.mjs';
-export function receiptOwners47485(root){return{send:waitOwners47485(root),conversation:attributionOwner47485(root),dynamic:{file:path.join(root,'webview/assets/async/509236.8d4d50043d.js'),id:'JWE2',parameters:['e','t','n']},turn:reasoningOwners47485(root).turn,projection:{file:path.join(root,'webview/assets/async/509236.8d4d50043d.js'),id:'hghR',parameters:['e','t','n']}}}
-export function runBuild47485({root,command,buildHelper,conversationHelpers,mainHelpers,currentMainHandlers}){
- const o=receiptOwners47485(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
+import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners48034,waitProfiles48034}from '../../wait-thread-roster/profiles/build48034.mjs';import{attributionOwner48034}from '../../cross-task-attribution/profiles/build48034.mjs';import{reasoningOwners48034}from '../../reasoning-retention/profiles/build48034.mjs';
+export function receiptOwners48034(root){return{send:waitOwners48034(root),conversation:attributionOwner48034(root),dynamic:{file:path.join(root,'webview/assets/async/509236.9d5822ab29.js'),id:'JWE2',parameters:['e','t','n']},turn:reasoningOwners48034(root).turn,projection:{file:path.join(root,'webview/assets/async/509236.9d5822ab29.js'),id:'hghR',parameters:['e','t','n']}}}
+export function runBuild48034({root,command,buildHelper,conversationHelpers,mainHelpers,currentMainHandlers}){
+ const o=receiptOwners48034(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
  // Keep the send's transcript slot when the host folds a completed turn.
  // This list controls display projection only. It never calls or enables a tool.
  const transcript={...o.turn,id:'Udxq'};
@@ -20,7 +20,7 @@ export function runBuild47485({root,command,buildHelper,conversationHelpers,main
  for(const contract of ['n.d(t,{m:()=>T})','T.Root=w','T.Content=A','T.Trigger=O','disableHoverableContent:!n'])one(hover,contract);
  const projection=readRendererModule(o.projection);for(const s of['type:"dynamic-tool-call",callId:e.id,namespace:e.namespace,tool:e.tool,arguments:e.arguments,success:"failed"!==e.status&&e.success',"a.contentItems="])one(projection,s);
  for(const[index,target]of o.send.entries()){
-  const p=waitProfiles47485[index],send={jsx:'MTKoutboundJsx',genericRender:'MTKoutboundGeneric',normalize:'MTKoutboundNormalize',hostBridge:'MTKoutboundBus',routeFlag:'MTKoutboundRouteFlag',newRoute:'MTKoutboundNewRoute',oldRoute:'MTKoutboundOldRoute'};
+  const p=waitProfiles48034[index],send={jsx:'MTKoutboundJsx',genericRender:'MTKoutboundGeneric',normalize:'MTKoutboundNormalize',hostBridge:'MTKoutboundBus',routeFlag:'MTKoutboundRouteFlag',newRoute:'MTKoutboundNewRoute',oldRoute:'MTKoutboundOldRoute'};
   let helper=buildHelper(send,true,false,undefined,true);
   const before='let r=n.hostId==null||n.hostId==="local"?MTKoutboundLocalThreadKey(n.threadId):MTKoutboundRemoteThreadKey(n.threadId),i=t.get(MTKoutboundTaskAtom,r),';
   one(helper,before);helper=helper.replace(before,()=> 'let r=MTKoutboundUseTitle(MTKoutboundThreadAtom,{hostId:n.hostId??"local",threadId:n.threadId}),i=r==null?null:{kind:"local",summary:r.summary},');
@@ -48,8 +48,8 @@ export function runBuild47485({root,command,buildHelper,conversationHelpers,main
  // The turn owns visible sends, independently of collapsible activity children. Native
  // message rows keep their source identity so the final merge uses transcript order.
  add(o.turn,[
-  ['nE=void 0!==td&&td,nO=', 'nE=void 0!==td&&td,MTKoutboundTimeline=MTKuseOutboundTimeline({conversationId:tw,turnId:tL,hostId:tS,historyEntityKey:tM,items:tG.items}),nO='],
-  ['let e=nW?ic:ic.filter(rf),n=', 'let e=(nW?ic:ic.filter(rf)).filter(e=>!MTKisOutboundTaskCall(e)),n='],
+  ['nE=void 0!==td&&td,nC=', 'nE=void 0!==td&&td,MTKoutboundTimeline=MTKuseOutboundTimeline({conversationId:tw,turnId:tL,hostId:tS,historyEntityKey:tM,items:tG.items}),nC='],
+  ['let e=nN?ic:ic.filter(rm),n=', 'let e=(nN?ic:ic.filter(rm)).filter(e=>!MTKisOutboundTaskCall(e)),n='],
   ['let l={key:e,...o,...a,node:t', 'let l={key:e,...o,...a,MTKsource:r,node:t'],
   ['let oB=oC.slice();', 'let MTKbodyLength=oC.length,oB=MTKmergeOutboundTimelineRows(oC.slice(),MTKoutboundTimeline);'],
   ['let oK=oC.slice(oB.length),','let oK=oC.slice(MTKbodyLength),'],

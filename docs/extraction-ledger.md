@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1218.42203` / `47485` | 19 default, 20 with preserved Computer Use | Supervised 20-patch upgrade passed. Verified alignment and order after collapse. |
+| macOS ARM64 application | `26.1218.51550` / `48034` | 19 default, 20 with preserved Computer Use | Supervised 20-patch upgrade passed. Message order and alignment confirmed after collapse. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,19 +40,20 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.50 targets build `47485` with stock CLI `0.180.0-alpha.5`.
+TMTK 0.2.51 targets build `48034` with stock CLI `0.180.0-alpha.5.1`.
 The ARM64 upgrade preserves the qualified 1002408 Computer Use helper.
-Live checks passed for native window capture, dedicated Chrome control
-and the named chat’s 475,000-token window. The default 19-patch
-configuration was not separately staged.
+The vendor 1002638 helper closed before answering the isolated IPC check.
+Native window capture and dedicated Chrome access passed after restart.
+The existing named chat reported 475,000 usable tokens. The operator
+confirmed card placement after the turn finished.
 
-The renderer now bundles the completed-command projection with the turn
-and history components. Apply the projection to the current file after the
-component changes. Writing the pristine chunk back loses the card renderer.
-The corrected renderer keeps the native task send’s position when the
-host folds the transcript. It also aligns the outgoing TinRelay body with
-its label when controls move beside the message. Both fixes passed on a
-fresh completed turn and the original failed turn with **Worked** closed.
+The renderer keeps the turn policy inside the component that receives
+the host catalog. Bind reasoning retention there and apply the outbound
+filter to the native item list after the background-agent selection.
+The completed-command projection shares a chunk with the turn and history
+components. Read the current file when changing the projection so earlier
+component edits survive. Preserve the send’s transcript slot when folding
+a turn and align the outgoing TinRelay body with its label in both layouts.
 
 The [terminal shortcut](../patches/terminal-toggle/) still invokes an
 open/focus action. Hiding the tab on a second press remains unverified.
@@ -66,7 +67,7 @@ the current renderer owners. A turn subscribes to native item details for task s
 commands independently of whether a collapsed activity child mounts. Native transcript order
 still determines task-card placement. The stdio route for local task messaging remains in place.
 
-The 47485 CLI fixture verified 475,000 usable tokens on named Astra 6.3 cold
+The 48034 CLI fixture verified 475,000 usable tokens on named Astra 6.3 cold
 resume, 258,400 on anonymous and other-model controls, and automatic compaction.
 The packaged sender retains its version-gated `retain: true` and adds
 `kind: "delegation"` for compatible servers. General unmarked-output retention and handled-input replay remain separate questions.
