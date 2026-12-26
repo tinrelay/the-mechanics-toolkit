@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1218.51550` / `48034` | 19 default, 20 with preserved Computer Use | Supervised 20-patch upgrade passed. Message order and alignment confirmed after collapse. |
+| macOS ARM64 application | `26.1218.51550` / `48034` | 19 default, 20 with preserved Computer Use | Supervised 20-patch upgrade passed. Installed notice helper verified by isolated replay. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,10 +40,15 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.51 targets build `48034` with stock CLI `0.180.0-alpha.5.1`.
+TMTK 0.2.52 targets build `48034` with stock CLI `0.180.0-alpha.5.1`.
 The ARM64 upgrade preserves the qualified 1002408 Computer Use helper.
 The vendor 1002638 helper closed before answering the isolated IPC check.
-Native window capture and dedicated Chrome access passed after restart.
+Only the native instruction helper changed from 0.2.51. The installed
+catalog still delivered local descriptions, and replay of the installed
+helper verified that acknowledged variants stay quiet. The app-context
+builder fingerprint and renderer archive stayed identical.
+
+On 0.2.51, native window capture and dedicated Chrome access passed after restart.
 The existing named chat reported 475,000 usable tokens. The operator
 confirmed card placement after the turn finished.
 

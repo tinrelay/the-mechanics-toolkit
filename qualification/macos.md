@@ -15,6 +15,36 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.52 — Desktop 48034
+
+This update uses the same macOS ARM64 vendor ZIP, bundled CLI and preserved
+Computer Use helper as 0.2.51 below. Only the native instruction helper
+changed. The renderer archive is byte-identical.
+
+| Installed 20-patch artifact | SHA-256 |
+| --- | --- |
+| Native archive | `ecd958cd06c4e1dbd82067b81a0033ad1c113a28b50e80f4fb77ced9722eceb4` |
+| Renderer archive | `08c76cfbe547ee15973bdcca59d0f6d6ae8eb25a85b52c68a38c6345e698c46f` |
+
+The full stage passed composed and post-repack probes, byte-identical
+reapplication, strict signature verification and both integrity checks.
+The supervised restart reached renderer readiness in 13.65 seconds without
+rescue or rollback. All 3,646 installed files matched the signed candidate.
+The live chat received the local descriptions for task creation, messaging
+and waiting. Another local chat returned a native acknowledgment and
+a separate result after verifying its own messaging description.
+Earlier renderer and Computer Use checks carry forward from 0.2.51.
+
+**Isolated replay of installed code.** Five alternating `open_in_codex`
+descriptions with and without Pages previously produced four prompts.
+Starting with the prior single-fingerprint state, the new helper produced
+one. Recreating the helper with the saved state and repeating the sequence
+produced zero. Unseen wording still produced one prompt. Packaged probes
+also covered a change before OK, reverse-order acknowledgments, dismissal,
+failed display and literal rendering of the captured text. No live
+capability change was forced and no operator acknowledgment was simulated
+against the real profile.
+
 ## TMTK 0.2.51 — Desktop 48034
 
 The December 23 macOS ARM64 offer is

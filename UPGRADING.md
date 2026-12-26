@@ -1,10 +1,26 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.51` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.52` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.52
+
+The macOS ARM64 target remains Desktop `26.1218.51550` / `48034`. Stage
+from the same pristine production ZIP using the signing identity and
+Computer Use settings below, then restart under supervision. The build
+number alone cannot distinguish the two versions. Compare the native
+archive hash with the [macOS receipt](qualification/macos.md).
+
+Keep the files in `~/.codex/overrides/`. The previous version remembered
+one description per tool, so a familiar variant may ask for **OK** once
+more. Use **Show exact description** to see what triggered that row even
+if another chat has since refreshed the default. Once acknowledged,
+switching between those descriptions stays quiet across restarts.
+[Tool notice behavior](docs/local-instruction-overrides.md#reviewing-changes)
+also covers dismissal and simultaneous changes.
 
 ## 0.2.51
 

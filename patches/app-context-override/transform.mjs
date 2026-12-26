@@ -63,14 +63,33 @@ function one(s,v){if(s.split(v).length!==2)throw Error('Upstream changed: app-co
 function toolRuntimeHelper(){return String.raw`
 const MTKtoolDescriptionNotices=new Set;
 function MTKtoolDescriptionHash(e){return MTKoverrideCrypto.createHash("sha256").update(e).digest("hex")}
-async function MTKtoolDescriptionNotice(e,t,r,n){
- const i=MTKoverridePath.join((0,MTKoverrideHome.D)(),"overrides","tool."+e+".state.json");if(MTKtoolDescriptionNotices.has(i))return;MTKtoolDescriptionNotices.add(i);
- try{let a;try{a=JSON.parse(MTKoverrideFs.readFileSync(i,"utf8"))}catch(e){if(e.code!=="ENOENT"&&!(e instanceof SyntaxError))throw e}
- const s=MTKtoolDescriptionHash(t),o=e=>MTKappContextWrite(i,JSON.stringify({version:1,defaultsFingerprint:e})+"\n"),l=a?.version===1&&typeof a.defaultsFingerprint==="string"?a.defaultsFingerprint:MTKtoolDescriptionHash(r??t);
- if(a?.version!==1||typeof a.defaultsFingerprint!=="string")o(l);
- if(l===s)return;
- const u=await MTKshowInstructionNotice(n,{message:"Tool instructions changed",detail:"The upstream description for "+e+" has changed. Inspect tool."+e+".default.md in your Codex overrides directory. Local overrides have not been modified."});if(u?.response===0)o(s)
- }catch(e){console.warn("[TMTK] Cannot check tool instruction updates",e.message)}finally{MTKtoolDescriptionNotices.delete(i)}
+async function MTKtoolDescriptionNotice(tool,description,previous,native){
+ const file=MTKoverridePath.join((0,MTKoverrideHome.D)(),"overrides","tool."+tool+".state.json");
+ const fingerprint=MTKtoolDescriptionHash(description),key=file+":"+fingerprint;
+ if(MTKtoolDescriptionNotices.has(key))return;
+ const read=()=>{
+  let state;
+  try{state=JSON.parse(MTKoverrideFs.readFileSync(file,"utf8"))}
+  catch(error){if(error.code!=="ENOENT"&&!(error instanceof SyntaxError))throw error}
+  if(state?.version!==1||typeof state.defaultsFingerprint!=="string")return null;
+  return new Set([state.defaultsFingerprint,...(Array.isArray(state.previousFingerprints)?state.previousFingerprints:[])])
+ };
+ const write=(defaultsFingerprint,previousFingerprints)=>MTKappContextWrite(file,JSON.stringify({version:1,defaultsFingerprint,previousFingerprints})+"\n");
+ try{
+  let known=read();
+  if(!known){
+   const baseline=MTKtoolDescriptionHash(previous??description);
+   write(baseline);known=new Set([baseline])
+  }
+  if(known.has(fingerprint))return;
+  MTKtoolDescriptionNotices.add(key);
+  const result=await MTKshowInstructionNotice(native,{message:"Tool instructions changed",detail:"New wording for "+tool+". Local overrides have not been modified.",description});
+  if(result?.response===0){
+   // Other variants of this tool may have been acknowledged while this row was open.
+   const current=read()??known;
+   if(!current.has(fingerprint))write(fingerprint,[...current])
+  }
+ }catch(error){console.warn("[TMTK] Cannot check tool instruction updates",error.message)}finally{MTKtoolDescriptionNotices.delete(key)}
 }
 function MTKtoolDescriptionFromFile(e,t,r){
  if(typeof t!=="string"||!/^mcp__codex_app__[A-Za-z0-9_]+$/.test(e))return t;

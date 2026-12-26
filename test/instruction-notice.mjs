@@ -24,7 +24,7 @@ export async function probeInstructionNotice(functions,text) {
   const show=Function(code.includes("MTKoverrideCrypto.")?"MTKoverrideCrypto":"P","let MTKinstructionNoticeWindow=null,MTKinstructionNoticeLoaded=false;const MTKinstructionNotices=new Map;"+code+";return MTKshowInstructionNotice")({randomUUID:()=>"notice-"+(++serial)});
   const native={BrowserWindow:Window};
   let firstResult,secondResult;
-  const first=show(native,{message:"Tool instructions changed",detail:"One <unsafe> & literal tool name"}).then(value=>{firstResult=value});
+  const first=show(native,{message:"Tool instructions changed",detail:"One <unsafe> & literal tool name",description:"Use <page> & </details> literally."}).then(value=>{firstResult=value});
   const second=show(native,{message:"App instructions changed",detail:"Another change"}).then(value=>{secondResult=value});
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(windows.length,1,"multiple changes share one review window");
@@ -37,6 +37,8 @@ export async function probeInstructionNotice(functions,text) {
   assert.deepEqual(win.openHandler(),{action:"deny"});
   assert.equal(typeof win.rows,"string","change rows and OK render even while the load-event flag is still true");
   assert.ok(win.rows.includes("&lt;unsafe&gt; &amp; literal"),"upstream labels remain literal text");
+  assert.ok(win.rows.includes("Use &lt;page&gt; &amp; &lt;/details&gt; literally."),"exact tool wording is escaped");
+  assert.equal((win.rows.match(/<details>/g)??[]).length,1,"only tool notices carry a description");
   assert.equal((win.rows.match(/<button /g)??[]).length,2,"each change has its own OK");
   assert.equal(firstResult,undefined);assert.equal(secondResult,undefined,"being displayed never acknowledges a change");
   const ids=[...win.rows.matchAll(/data-id="([^"]+)"/g)].map(match=>match[1]);

@@ -41,6 +41,13 @@ the whole block when a local file exists. Guidance delivered outside that block 
 owned. It does not monitor external
 skills, project guidance, remote feature settings or model instructions outside that ownership.
 
+Tool descriptions can vary with the capabilities available to each chat.
+The tool notice uses the exact tool name and description fingerprint. Returning
+to a known variant stays quiet. Each pending row holds its own escaped text
+because the default file may already have changed. On OK the handler reads
+the current fingerprint set again so another row’s acknowledgment survives.
+The app-context startup check still compares one bundled fingerprint.
+
 The review window renders its entries after its page-load promise completes, and is shown only
 after those entries are inserted. The earlier load event can precede Electron clearing its loading
 flag; using that flag at the event skipped rendering and left a blank notice. The regression keeps

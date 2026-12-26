@@ -21,13 +21,13 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.51` targets macOS Desktop `26.1218.51550` / build `48034`.
+TMTK `0.2.52` targets macOS Desktop `26.1218.51550` / build `48034`.
 The 20-patch upgrade keeps the [Computer Use helper](patches/macos-computer-use-service/)
 from an existing qualified installation and requires the same local signing identity.
 The [supervised upgrade](qualification/macos.md) passed on an existing named chat.
-The native task send preceded its acknowledgment. After activity collapsed,
-the outgoing TinRelay card stayed on the left above **Worked** and the return
-stayed on the right below it.
+This update remembers acknowledged tool descriptions across catalog changes.
+The renderer is identical to the one qualified for message order and alignment
+in 0.2.51.
 
 **Terminal shortcut.** On 45005 the shortcut opened or focused a right-hand terminal
 tab and left it open on a second press. Build 48034 still calls the stock open/focus action.
@@ -48,9 +48,11 @@ transcript order keeps a reply below the incoming request it follows; cached cal
 longer hide cards. This presentation repair does not resend messages or alter stored history.
 Local instruction replacements now share `~/.codex/overrides/`, including exact app-tool
 descriptions and upstream snapshots; see [setup and migration](docs/local-instruction-overrides.md).
-Local policy uses `.override.md`, and upstream snapshots use `.default.md`. Every previously seen
-tool's upstream changes produce a persistent nonmodal notice with its own OK, even without a local
-override. The main chat remains usable while notices are open.
+Local policy uses `.override.md`, and upstream snapshots use `.default.md`. After a tool’s initial
+baseline, each unfamiliar description gets its own **OK**, even without a local override.
+Previously acknowledged variants stay quiet. You can review the exact wording while
+continuing to use the main chat.
+
 Resolved chats now use their canonical identity for room colors and sigils even when Codex retains
 a pending client key. Exact-task reasoning retention also covers the unified timeline's groups;
 manual folds remain available. Neither change creates public reasoning summaries the provider
@@ -58,7 +60,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1218.51550`, build `48034` | [20-patch upgrade adopted and verified after collapse](qualification/macos.md). |
+| macOS ARM64 application | `26.1218.51550`, build `48034` | [20-patch upgrade adopted, notice behavior verified by replay](qualification/macos.md). |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |

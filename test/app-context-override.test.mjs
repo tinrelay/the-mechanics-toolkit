@@ -106,6 +106,33 @@ try{
   assert.equal(seenNotices.length,2,'acknowledgment suppresses repeated unoverridden-tool notices');
   assert.equal(fs.statSync(seenDefault).mtimeMs,12345000);
   assert.equal(fs.statSync(seenState).mtimeMs,12345000,'unchanged acknowledgment state is not rewritten either');
+  // The same Desktop can advertise different capabilities in different chats.
+  const openId='mcp__codex_app__open_in_codex',openState=path.join(scratch,'overrides','tool.'+openId+'.state.json');
+  const pages='Open a file or Page.',files='Open a file.',later='Open a file or review.';
+  const pending=[];
+  const offer=description=>api.catalog([{type:'namespace',name:'codex_app',tools:[{name:'open_in_codex',description}]}],{
+    showMessageBox(notice){return new Promise(resolve=>pending.push({notice,resolve}))}
+  });
+  const answer=async(index,response)=>{pending[index].resolve({response});await new Promise(resolve=>setImmediate(resolve))};
+  const hash=value=>externals.get(78335).createHash('sha256').update(value).digest('hex');
+  fs.writeFileSync(openState,JSON.stringify({version:1,defaultsFingerprint:hash(pages)}));
+  offer(pages);offer(files);offer(files);offer(pages);
+  assert.equal(pending.length,1,'only one pending notice for the new variant');
+  await answer(0,0);
+  fs.utimesSync(openState,12345,12345);
+  for(const variant of [pages,files,pages,files])offer(variant);
+  assert.equal(pending.length,1,'OK keeps the previous fingerprint even if the catalog switched back before OK');
+  assert.equal(fs.statSync(openState).mtimeMs,12345000,'known variants leave acknowledgment history untouched');
+  offer(later);offer('Open a terminal.');offer(later);
+  assert.equal(pending.length,3,'each distinct unseen variant is reviewable while another is open');
+  assert.equal(pending[1].notice.description,later);
+  assert.equal(pending[2].notice.description,'Open a terminal.');
+  await answer(2,0);await answer(1,0);
+  for(const variant of [pages,files,later,'Open a terminal.'])offer(variant);
+  assert.equal(pending.length,3,'OKs in reverse order preserve both decisions');
+  offer('New wording.');offer(pages);await answer(3,-1);offer('New wording.');
+  assert.equal(pending.length,5,'dismissal leaves only the new wording unacknowledged');
+  await answer(4,0);
   const beforeDismiss=fs.readFileSync(seenState,'utf8'),dismissedCatalog=[{...seenCatalog[0],tools:[{...seenTool,description:'Another changed unoverridden description.'}]}];
   api.catalog(dismissedCatalog,{async showMessageBox(){return{response:-1}}});await Promise.resolve();await Promise.resolve();
   assert.equal(fs.readFileSync(seenState,'utf8'),beforeDismiss,'a non-OK dialog result does not acknowledge the change');

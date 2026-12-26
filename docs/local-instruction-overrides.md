@@ -34,18 +34,28 @@ empty files, replace only the description. Tool names, schemas, approval annotat
 transport and execution checks remain unchanged. An unreadable replacement reports an explicit
 catalog preparation error rather than silently delivering different instructions.
 
-Default snapshots are written only when new or changed. User replacements are never overwritten.
-Every previously observed tool is checked, including tools without replacements. A changed
-upstream description creates a persistent “Tool instructions changed” entry naming the exact tool
-in a nonmodal **Instructions changed** window. It stays visible while you type in the main chat.
-Multiple pending changes share that window, each with its own **OK**. There is no timeout or
-automatic acknowledgment. Closing the window leaves its remaining changes unacknowledged; the
-next catalog request presents them again. Failed display also leaves them pending.
-Acknowledgment is persisted separately from the latest snapshot. When no acknowledgment exists,
-the previous snapshot establishes the seen baseline before the notice is displayed, so refreshing
-the snapshot cannot silently accept an unacknowledged change. Genuinely new tools establish a quiet
-baseline. Files are read on catalog requests but written only when new or changed.
-Review the `.default.md` file before deciding whether your replacement still makes sense.
+### Reviewing changes
+
+Desktop can describe the same tool differently across chats. For example,
+`open_in_codex` can include or omit Pages. TMTK quietly learns the first
+description for each tool, even without a local override. Each new wording
+after that gets its own **OK** in the nonmodal **Instructions changed** window.
+You can keep typing in the main chat. Returning to the baseline or any
+acknowledged wording stays quiet across catalog refreshes and restarts.
+
+Use **Show exact description** to inspect the text that triggered a notice.
+The `.default.md` file always follows the latest catalog and can change while
+you read. **OK** acknowledges only the wording in that row. Distinct versions
+can be reviewed in either order. Closing the window or a display failure leaves
+unacknowledged wording eligible for another notice when it next appears.
+
+Each tool’s `.state.json` keeps SHA-256 fingerprints. The existing
+`defaultsFingerprint` records the baseline or most recent OK. Earlier known
+fingerprints are retained in `previousFingerprints`. Older installations kept
+only one fingerprint, so a previously accepted alternative may prompt once
+more after upgrading. No manual migration is needed. If there is no state,
+an existing snapshot supplies the baseline. Catalog reads only write changed
+snapshots or new state. Overrides remain untouched.
 
 A replacement is read when Desktop supplies a fresh catalog. Editing a file does not invalidate
 an agent's already loaded catalog or rewrite previous conversation instructions. Fully quit and
