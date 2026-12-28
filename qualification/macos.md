@@ -15,6 +15,80 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.53 — Desktop 49173
+
+The December 28 macOS ARM64 offer is
+[26.1218.102019 / 49173](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.102019.zip).
+The 746,945,049-byte production ZIP passed Sparkle Ed25519 verification
+with the installed public key. The pristine app passed strict signature
+verification, stapled notarization and both ASAR integrity checks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `83c14e62bf4930b4bdc5b4c9898b6d4db389dbd9c1c976a88b4837afef9372cd` |
+| Vendor native archive | `ae9f7458936080367bfb1f6f1f371cf8651557f06545f0c1fd0e5c03086eb5f9` |
+| Vendor renderer archive | `a86afd07a59a80f4f4f2c980f919725d1f862be4206926edbe06f2d278ecbaa1` |
+| Initial 20-patch native archive | `6b7299e11c50b0a00e207e16c8051e3ded1b13d5f00fe733e87fb90dc054530e` |
+| Timestamp fix, 20-patch native archive | `4df383818eb5c5358921836cbd24c1f002f2aa5eea25570795ab8239b6265f9d` |
+| Shared 20-patch renderer archive | `95da31729343983c2090a7f041b445cb3d7e62c8cd5fae8b71aee104d71dfd30` |
+
+**Static stage passed.** The 20-patch configuration passed the composed
+and post-repack probes, byte-identical reapplication, strict signature and
+both archive integrity checks. The binding audit covered 30 changed modules
+in 12 files. All 242 added import references resolved, with no new unbound
+names or duplicate patch bindings. The default 19-patch configuration
+was not staged separately.
+
+Protected pending chats kept Rename and omitted Archive. Ordinary entries
+retained their native archive action. The completed-turn replay kept the
+task send ahead of the acknowledgment before and after catalog loading.
+The accepted radio send stayed above **Worked**. The inline and footer
+layout fixtures matched 48034 byte for byte. Alternating the two Pages
+descriptions produced one notice, zero repeats on reload and one notice
+for unseen wording.
+
+The vendor Computer Use helper (1002638) closed before answering the
+isolated check. The preserved 1002408 helper answered
+`CodexComputerUseIPC-5`. Its 173 files matched the installed and canonical
+copies. Signing requirements stayed unchanged. The staged CLI and Node
+binaries matched the new vendor package.
+
+The vendor CLI launcher and executable match 48034 byte for byte.
+The stock `0.180.0-alpha.5.1` App Server reported 475,000 usable tokens
+after cold resume on a named Astra 6.3 chat in the loopback fixture.
+Anonymous and other-model controls settled at 258,400. After 460,000
+reported input tokens the next turn triggered automatic compaction.
+The local compaction repair remains dormant.
+
+The native app-context fingerprint matches 48034. The sidebar archive
+probe initially rejected the changed pending-chat menu. The updated
+profile follows the pending and unified entry components and the pending
+archive callback. A separate rename callback in the probe distinguishes
+the two actions.
+
+The initial 20-patch upgrade reached renderer readiness in 14.1 seconds
+without rescue. All 3,646 installed files matched the candidate. The live
+protected menu kept Pin and Rename and omitted Archive and Delete.
+The ordinary menu retained all four. Native messaging, named wait label,
+the 475,000-token window, Chrome extension control and native capture
+passed. The pending-chat fixture checked menu actions. Pinning a live
+chat while it acquires a permanent ID remains unverified.
+
+Opening the sender after the radio round trip showed one outgoing card
+on the left above one incoming card on the right. The outgoing time was
+almost four minutes late. The first lookup created a turn record 236,729 ms
+after the observer wrote the event. The fix uses the observer file time
+or the in-memory observation time if the write failed.
+
+The corrected 20-patch candidate passed the staging checks above. The
+renderer matched byte for byte. Of 1,015 entries in the native archive,
+only the startup module changed. Its diff was confined to the TinRelay
+observer and lookup code. The signing identity and helper stayed the same.
+Delayed first display, restart before first display and a failed cache
+write passed in the packaged probe. **Live timestamp verification is pending.**
+Check a new send with the source chat in the background, open it in a later minute
+and verify the time and order with **Worked** collapsed.
+
 ## TMTK 0.2.52 — Desktop 48034
 
 This update uses the same macOS ARM64 vendor ZIP, bundled CLI and preserved

@@ -1,10 +1,40 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.52` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.53` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.53
+
+Use the full production ZIP for macOS ARM64 Desktop `26.1218.102019` /
+`49173`. The bundled CLI remains `0.180.0-alpha.5.1`. Keep the existing
+roster, overrides, tool acknowledgment files and signing identity. The
+app-context fingerprint matches 48034.
+
+If you already installed the initial 49173 candidate, stage the corrected
+build from the pristine ZIP and use a supervised restart when convenient.
+Both candidates report the same Desktop build and use the same renderer.
+Compare the native `app.asar` hash against the
+[qualification record](qualification/macos.md) to identify the timestamp fix.
+Updating the toolkit checkout alone leaves the running app unchanged.
+
+For the 20-patch upgrade, keep the working installation in place during
+staging and select `macos-computer-use-service` with
+`"preserveInstalledComputerUse": true`. This preserves the qualified
+1002408 helper. The default 19-patch configuration does not supply it.
+
+After a supervised restart, inspect the menus of protected and ordinary
+chats without invoking archive or delete. Protected entries should still
+offer rename and pin controls. Check pin state as a pending chat receives
+its permanent ID. Verify the named model, effort and context size, then
+check native send and reply order and the TinRelay cards with **Worked**
+closed. For an outgoing TinRelay send made with another chat selected,
+open the sender after the minute changes. Its timestamp should reflect
+local observation of the send. Existing saved cards keep their timestamps.
+Check native capture and Chrome separately. See the
+[macOS qualification record](qualification/macos.md) for results.
 
 ## 0.2.52
 

@@ -21,24 +21,24 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.52` targets macOS Desktop `26.1218.51550` / build `48034`.
+TMTK `0.2.53` targets macOS Desktop `26.1218.102019` / build `49173`.
 The 20-patch upgrade keeps the [Computer Use helper](patches/macos-computer-use-service/)
 from an existing qualified installation and requires the same local signing identity.
-The [supervised upgrade](qualification/macos.md) passed on an existing named chat.
-This update remembers acknowledged tool descriptions across catalog changes.
-The renderer is identical to the one qualified for message order and alignment
-in 0.2.51.
+The [initial live upgrade](qualification/macos.md) passed protected and ordinary
+menu checks. Outgoing TinRelay cards now use the time the local observer saw
+the accepted send, even when the sender opens the chat later. The correction
+passed packaged tests and awaits a live check after restart.
 
 **Terminal shortcut.** On 45005 the shortcut opened or focused a right-hand terminal
-tab and left it open on a second press. Build 48034 still calls the stock open/focus action.
+tab and left it open on a second press. Build 49173 still calls the stock open/focus action.
 
 The stock `0.180.0-alpha.5.1` CLI receives task messages marked for retention
 with an explicit `delegation` kind. The local compaction repair remains inactive.
 
 [Model context preferences for named agents](patches/named-agent-context/) apply per-model
-limits to exact roster IDs on cold resume. The isolated 48034 test verified 475,000 usable
+limits to exact roster IDs on cold resume. The isolated 49173 test verified 475,000 usable
 tokens on a named Astra 6.3 chat, 258,400 on the controls and automatic compaction.
-The live chat also reported 475,000 usable tokens after restart.
+The live 49173 check also reported 475,000 usable tokens.
 
 On 40556 the direct Desktop MCP socket rejected locally signed ancestry during initial adoption. TMTK
 selects the stock bundled app-tools stdio server, preserving its native
@@ -60,7 +60,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1218.51550`, build `48034` | [20-patch upgrade adopted, notice behavior verified by replay](qualification/macos.md). |
+| macOS ARM64 application | `26.1218.102019`, build `49173` | [Initial upgrade live, timestamp fix awaiting restart](qualification/macos.md). |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |

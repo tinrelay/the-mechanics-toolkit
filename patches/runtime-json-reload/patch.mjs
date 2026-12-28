@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {matchesBuild48034, runBuild48034} from "./profiles/build48034.mjs";
+import {matchesBuild49173, runBuild49173} from "./profiles/build49173.mjs";
 import fs from "node:fs";
 import {mainProcessAsset, mainMessageAnchor, mainLoggerOwner} from "../../src/main-process-asset.mjs";
 import path from "node:path";
@@ -12,8 +12,8 @@ if (!new Set(["check", "apply"]).has(command) || !process.argv[3]) {
   throw new Error("usage: runtime-json-reload/patch.mjs check|apply EXTRACTED_ASAR_ROOT");
 }
 
-if (matchesBuild48034(root)) {
-  process.stdout.write(`${JSON.stringify(runBuild48034({root, command, rendererHelper, mainHelper}), null, 2)}\n`);
+if (matchesBuild49173(root)) {
+  process.stdout.write(`${JSON.stringify(runBuild49173({root, command, rendererHelper, mainHelper}), null, 2)}\n`);
   process.exit(0);
 }
 

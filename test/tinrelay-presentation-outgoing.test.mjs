@@ -7,16 +7,16 @@ import os from "node:os";
 import path from "node:path";
 
 const windows = process.platform === "win32";
-import {matchesBuild48034} from "../patches/runtime-json-reload/profiles/build48034.mjs";
-import {tinrelayOwners48034} from "../patches/tinrelay-pointer-presentation/profiles/build48034.mjs";
+import {matchesBuild49173} from "../patches/runtime-json-reload/profiles/build49173.mjs";
+import {tinrelayOwners49173} from "../patches/tinrelay-pointer-presentation/profiles/build49173.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 import {parse} from "acorn";
-import {probeClassification48034} from "./tinrelay-classification-48034.mjs";
+import {probeClassification49173} from "./tinrelay-classification-49173.mjs";
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: tinrelay-presentation-outgoing.test.mjs EXTRACTED_ASAR_ROOT");
 
 const assets = path.join(root, "webview/assets");
-const current=matchesBuild48034(root), moduleOwners=current?tinrelayOwners48034(root):null;
+const current=matchesBuild49173(root), moduleOwners=current?tinrelayOwners49173(root):null;
 const renderer = current?moduleOwners.renderer.file:unique(fs.readdirSync(assets).filter(name =>
   /^(?:subagent-activity-chip-group|conversation-blocks|sites-end-resource)-.*\.js$/.test(name)
 ).map(name => path.join(assets, name)), "conversation renderer");
@@ -336,7 +336,7 @@ assert.equal((activitySource.match(/MTKtinrelayOutgoingAcceptance\(e\)!=null\?[`
 if(!current)assert.equal((rendererSource.match(/\(MTKtinrelayOutgoingExec,\{Component:/g) ?? []).length, 1,
   "one exec renderer owns the outgoing card");
 
-if(current){probeClassification48034(root,item,activityApi);}else{
+if(current){probeClassification49173(root,item,activityApi);}else{
 const collapseMarker = rendererSource.search(/([ia])\.type===`exec`&&MTKtinrelayOutgoingAcceptance\(\1\)!=null\|\|/);
 const collapseStart = rendererSource.lastIndexOf("function ", collapseMarker);
 const collapseEndMarker = rendererSource.indexOf("}function ", collapseMarker);
@@ -382,11 +382,13 @@ const mainHandlerStart = mainSource.indexOf("case`mtk-tinrelay-outgoing-lookup`:
 const mainHandlerEnd = mainSource.indexOf(mainMessageAnchor(mainSource), mainHandlerStart);
 assert.ok(mainHandlerStart >= 0 && mainHandlerEnd > mainHandlerStart,
   "outgoing main request handlers are localized");
+// Simulate opening the source chat several minutes after the observer saw the send.
 const mainHandlerFactory = api => Function(
+  "Date",
   "MTKtinrelayOutgoingLookup", "MTKtinrelayOutgoingAnchorRemember", "MTKtinrelayOutgoingAnchorsList",
   "MTKtinrelayOutgoingAnchorContract",
   `return async function(type,request,target){return (async function(${mainHandlerBindings()}){switch(${mainHandlerBindings().split(",")[1]}.type){${mainSource.slice(mainHandlerStart, mainHandlerEnd)}default:break}}).call(this,target,{...request,type})}`
-)(api.lookup, api.anchorRemember, api.anchorsList, "tinrelay-outgoing-anchor-v1");
+)({now: () => Date.now() + 240_000}, api.lookup, api.anchorRemember, api.anchorsList, "tinrelay-outgoing-anchor-v1");
 
 function mainHandlerBindings() {
   const owners = [...mainSource.slice(0, mainHandlerStart).matchAll(
@@ -488,6 +490,8 @@ try {
     sourceTurnId: "source-turn"
   }, {});
   const anchor = responses[0].anchor;
+  assert.equal(anchor.recordedAtMs, Math.trunc(fs.statSync(delayedCache).mtimeMs),
+    "a late first render uses the original observation time, even on a memory hit");
   assert.deepEqual(responses[0], {
     type: "mtk-tinrelay-outgoing-result",
     requestId: "request-with-anchor",
@@ -541,6 +545,21 @@ try {
     assert.equal(fs.statSync(path.join(anchorDirectory, fs.readdirSync(anchorDirectory)[0])).mode & 0o777, 0o600,
       "turn-anchor bucket is private");
   }
+
+  // A failed best-effort cache write still leaves a timed observation in memory.
+  const memoryId = "88888888-8888-4888-8888-888888888889";
+  const beforeReceipt = Date.now();
+  fs.renameSync(cacheDirectory, cacheDirectory + ".offline");
+  try {
+    mainApi.remember({...event, transmission_id: memoryId});
+  } finally {
+    fs.renameSync(cacheDirectory + ".offline", cacheDirectory);
+  }
+  const afterReceipt = Date.now();
+  const memoryAnchor = mainApi.anchorRemember({...anchorInput, transmissionId: memoryId,
+    sourceThreadId: "memory-task", recordedAtMs: afterReceipt + 240_000});
+  assert.ok(memoryAnchor.recordedAtMs >= beforeReceipt && memoryAnchor.recordedAtMs <= afterReceipt,
+    "a memory-only send keeps its observation time, independent of the caller's clock");
 
   const duplicate = {...delayedEvent, body: "conflicting duplicate"};
   await send(socketPath, `${JSON.stringify(duplicate)}\n`);
@@ -598,8 +617,22 @@ try {
     assert.equal(fs.existsSync(hotSocketPath), false, "observer removes only its socket on disposal");
   }
 
+  // Another send was observed before shutdown but its source chat never mounted.
+  const originalTime = new Date("2026-05-01T10:11:12Z");
+  fs.utimesSync(unlabeledCache, originalTime, originalTime);
   const restarted = mainApiFactory();
   const disposeRestarted = await restarted.start(appUserData);
+  const coldResponses = [];
+  await mainHandlerFactory(restarted).call({windowManager: {sendMessageToWebContents(_target, response) {
+    coldResponses.push(response);
+  }}}, "mtk-tinrelay-outgoing-lookup", {
+    requestId: "first-open-after-restart", transmissionId: unlabeledEvent.transmission_id,
+    senderShip: localShip, recipientShip: unlabeledEvent.recipient_ship,
+    sourceThreadId: "cold-task", sourceTurnId: "cold-turn"
+  }, {});
+  assert.equal(coldResponses[0].anchor.recordedAtMs, originalTime.getTime(),
+    "first open after restart recovers the observer cache time");
+  assert.deepEqual(restarted.anchorsList("cold-task"), [coldResponses[0].anchor]);
   assert.deepEqual(await restarted.lookup({requestId: "request-after-restart", transmissionId: delayedId,
     senderShip: localShip, recipientShip: "friendly-ship"}), delayedEvent,
   "a historical task reconstructs its outgoing presentation after app restart");

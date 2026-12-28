@@ -51,8 +51,13 @@ route and body through Codex's complete stock user-message bubble, including its
 safe Markdown surface, dimensions, padding, radius, **Show more** behavior after six lines, and
 native hover actions for copying the body and reading the event time. Incoming cards prefer Codex's
 native delegation time; a full-delivery envelope otherwise uses Tinrelay's validated receipt
-time. Outgoing cards retain the relay-acceptance
-anchor time across active rendering, hoisting, restart, and later pagination.
+time. Outgoing cards show when the local observer first saw the accepted send.
+The observer protocol has no server timestamp. The private event file is
+written once, so its modification time supplies that local time even if the
+source chat first opens after a restart. If the write fails, the in-memory
+event keeps its receipt time. Once a turn has a saved timestamp it stays
+fixed across hoisting, restart and pagination. Existing turn records are
+left intact.
 Source-style single newlines render as ordinary Markdown
 soft breaks while blank-line paragraph boundaries remain visible. Named endpoints render as
 `local@ship`; ship-wide catch-all endpoints retain their canonical `@ship` address in both
@@ -233,7 +238,7 @@ guarded post-hoist scrolling, direct delivery without local inspection, pointer-
 migration, outgoing palette inversion and visible transmitter origin,
 ordinary-send recognition, collapsed-turn hoisting,
 private socket permissions, fragmented events, lookup-before-event ordering, first-valid duplicate
-handling, the
+handling, delayed first display from memory and disk, the
 20 KiB ceiling, bounded private persistence, source-task/source-turn reconstruction after process
 restart without the command activity, corrupt-cache rejection, the 256-event observer ceiling, the
 256-anchor per-task ceiling, cross-task retention isolation, socket cleanup, and clean application

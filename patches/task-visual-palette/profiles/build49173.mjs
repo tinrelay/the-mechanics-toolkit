@@ -1,9 +1,9 @@
-import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner48034}from '../../agent-roster/profiles/build48034.mjs';import{attributionOwner48034}from '../../cross-task-attribution/profiles/build48034.mjs';
+import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{rosterOwner49173}from '../../agent-roster/profiles/build49173.mjs';import{attributionOwner49173}from '../../cross-task-attribution/profiles/build49173.mjs';
 const owner=(root,file,id,parameters=['e','t','n'])=>({file:path.join(root,'webview/assets/async',file),id,parameters});
-export const paletteOwners48034=root=>({app:rosterOwner48034(root),room:owner(root,"465127.f17369cce3.js",'R9xA'),fade:owner(root,"509236.9d5822ab29.js","Mmak"),fades:[owner(root,"509236.9d5822ab29.js","Mmak")],footer:owner(root,"443922.ba41faad88.js",'P57S',['e','t','r']),delegation:attributionOwner48034(root),group:owner(root,"509236.9d5822ab29.js",'h95v'),local:owner(root,'509236.9d5822ab29.js','rtCC'),localMenu:owner(root,"652773.32c8e2d5c0.js",'trdK'),remoteActions:owner(root,"652773.32c8e2d5c0.js",'trdK'),menus:['509236.9d5822ab29.js'].map(f=>owner(root,f,'Z14h'))});
-export function runBuild48034({root,command,buildPaletteHelper}){
- const decoder=readRendererModule(owner(root,"182679.127b0c668f.js",'CXzg'));if(count(decoder,"W:c,g:u,z:l")!==1)throw Error('Unknown sidebar key decoder export');
- const o=paletteOwners48034(root);let helper=buildPaletteHelper({name:'build-48034',agentRoster:true,helperReplacements:[['QSl.useEffect','p.useEffect']]});
+export const paletteOwners49173=root=>({app:rosterOwner49173(root),room:owner(root,"465127.f17369cce3.js",'R9xA'),fade:owner(root,"509236.6d399853fc.js","Mmak"),fades:[owner(root,"509236.6d399853fc.js","Mmak")],footer:owner(root,"443922.ba41faad88.js",'P57S',['e','t','r']),delegation:attributionOwner49173(root),group:owner(root,"509236.6d399853fc.js",'h95v'),local:owner(root,'509236.6d399853fc.js','rtCC'),localMenu:owner(root,"652773.d341e6b571.js",'trdK'),remoteActions:owner(root,"652773.d341e6b571.js",'trdK'),menus:['509236.6d399853fc.js'].map(f=>owner(root,f,'Z14h'))});
+export function runBuild49173({root,command,buildPaletteHelper}){
+ const decoder=readRendererModule(owner(root,"182679.3d3ec8027c.js",'CXzg'));if(count(decoder,"W:c,g:u,z:l")!==1)throw Error('Unknown sidebar key decoder export');
+ const o=paletteOwners49173(root);let helper=buildPaletteHelper({name:'build-49173',agentRoster:true,helperReplacements:[['QSl.useEffect','p.useEffect']]});
  helper=helper.replace('t.getAttribute("data-app-action-sidebar-thread-id")', 'MTKpaletteNativeTaskId(t.getAttribute("data-app-action-sidebar-thread-id"))').replace('function MTKusePaletteBootstrap(', 'function MTKpaletteNativeTaskId(e){let t=MTKpaletteKeyDecode(e);return t?.kind==="local"?t.threadId:t?.kind==="remote"?t.taskId:e}function MTKusePaletteBootstrap(');
  const metadata='function MTKsidebarMetadata(e){for(let t of document.querySelectorAll("[data-app-action-sidebar-thread-row]"))if(t.getAttribute("data-app-action-sidebar-thread-id")===e)';
  if(count(helper,metadata)!==1)throw Error('Unknown palette sidebar metadata owner');
@@ -25,13 +25,13 @@ export function runBuild48034({root,command,buildPaletteHelper}){
  const protect='globalThis.__MTKsidebarArchiveProtected?.';
  add(o.group,[["selectedThreadKeys:y,threadKey:b}){if(y.length<2)return t;",`selectedThreadKeys:y,threadKey:b}){if(y.some(e=>${protect}(e)===!0))t=t.filter(e=>e.id!=="archive-thread"&&e.id!=="archive-task"&&e.id!=="delete-thread");if(y.length<2)return t;`]]);
  add(o.local,[['...c?[eK.d(e,{id:"archive-task",onSelect:()=>h(!1)})]:[]','...c&&!MTKsidebarArchiveProtected(t)?[eK.d(e,{id:"archive-task",onSelect:()=>h(!1)})]:[]'],['primaryAction:n,archive:a,getMenuItems:tK?', 'primaryAction:n,archive:MTKsidebarArchiveProtected(o)?null:a,getMenuItems:tK?']]);
- add(o.localMenu,[[',ee.d(H,{id:"archive-task",onSelect:et})',',...MTKsidebarArchiveProtected(X)?[]:[ee.d(H,{id:"archive-task",onSelect:et})]'],['{archive:t,getMenuItems:ts?m:void 0,','{archive:MTKsidebarArchiveProtected(tj??ej)?null:t,getMenuItems:ts&&!MTKsidebarArchiveProtected(tj??ej)?m:void 0,']]);
+ add(o.localMenu,[[',ee.d(H,{id:"archive-task",onSelect:en})',',...MTKsidebarArchiveProtected(X)?[]:[ee.d(H,{id:"archive-task",onSelect:en})]'],['{archive:t,getMenuItems:ts?m:void 0,','{archive:MTKsidebarArchiveProtected(tj??ej)?null:t,getMenuItems:ts&&!MTKsidebarArchiveProtected(tj??ej)?m:void 0,']]);
  for(const target of o.menus){
   const before='Z=C?F.b(r,v,E,"header"===e.surface?e.returnFocusTo:void 0):{id:"archive-thread",enabled:',del='if("sidebar"!==a&&null==n.titleMenu||"hidden"===n.historyActions)return;';
   add(target,[[before,before.replace('=','='+protect+'(b)===!0?null:')],[del,del.replace('if(', 'if('+protect+'(i.conversationId)===!0||')]]);
  }
  // A roster policy refresh invalidates each stock sidebar compiler cache.
- for(const[key,anchor,cache,compiler,size]of[['local','function tb(e){','tT','i',255],['remoteActions','function eg(e){','ey','a',137],['localMenu','function em(e){','W','a',90]]){
+ for(const[key,anchor,cache,compiler,size]of[['local','function tb(e){','tT','i',255],['remoteActions','function ep(e){','ey','a',137],['localMenu','function eh(e){','W','a',90]]){
   const entry=entries.find(e=>e.owner.id===o[key].id);const tail=key==='remoteActions'?',':';',before=`${cache}=(0,${compiler}.c)(${size})${tail}`;
   entry.pairs.push([anchor,anchor+'const MTKarchiveEpoch=MTKuseSidebarArchivePolicy();'],[before,`${cache}=(0,${compiler}.c)(${size+1})${tail}${tail===';'?'const ':''}MTKarchiveCache=${cache}[${size}]!==MTKarchiveEpoch&&(${cache}.fill(Symbol.for("react.memo_cache_sentinel")),${cache}[${size}]=MTKarchiveEpoch)${tail}`],...key==='remoteActions'?[]:[[null,';const MTKarchiveReact=n("PsLZ"),MTKsidebarArchiveProtected=e=>globalThis.__MTKsidebarArchiveProtected?.(e)===!0;function MTKuseSidebarArchivePolicy(){return MTKarchiveReact.useSyncExternalStore(globalThis.__MTKsidebarArchiveSubscribe,globalThis.__MTKsidebarArchiveSnapshot,globalThis.__MTKsidebarArchiveSnapshot)}']]);
  }
@@ -53,7 +53,7 @@ function count(s,v){return s.split(v).length-1}
 
 // Incoming TinRelay owns the optional replacement bubble on this same wrapper.
 function paletteCanonical(source){
- source=source.replace("function xu(){MTKuseAttentionBootstrap48034();","function xu(){");
+ source=source.replace("function xu(){MTKuseAttentionBootstrap49173();","function xu(){");
  if(!source.includes('messageNode:MTKmessageNode}=e,y='))return source;
  return source.replace("c=(0,i.c)(26),{label:d,isFromDot:p","c=(0,i.c)(24),{label:d,isFromDot:p").replace('paletteSourceTitle:MTKsourceTitle,paletteSourceId:MTKsourceId,messageNode:MTKmessageNode}=e,y=','paletteSourceTitle:MTKsourceTitle,paletteSourceId:MTKsourceId}=e,y=');
 }

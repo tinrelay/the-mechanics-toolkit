@@ -1,9 +1,9 @@
 import {parse} from 'acorn';
 import {timelineHelpers} from '../timeline.mjs';
-import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners48034,waitProfiles48034}from '../../wait-thread-roster/profiles/build48034.mjs';import{attributionOwner48034}from '../../cross-task-attribution/profiles/build48034.mjs';import{reasoningOwners48034}from '../../reasoning-retention/profiles/build48034.mjs';
-export function receiptOwners48034(root){return{send:waitOwners48034(root),conversation:attributionOwner48034(root),dynamic:{file:path.join(root,'webview/assets/async/509236.9d5822ab29.js'),id:'JWE2',parameters:['e','t','n']},turn:reasoningOwners48034(root).turn,projection:{file:path.join(root,'webview/assets/async/509236.9d5822ab29.js'),id:'hghR',parameters:['e','t','n']}}}
-export function runBuild48034({root,command,buildHelper,conversationHelpers,mainHelpers,currentMainHandlers}){
- const o=receiptOwners48034(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
+import fs from 'node:fs';import path from 'node:path';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset,mainLoggerOwner,mainMessageAnchor}from '../../../src/main-process-asset.mjs';import{waitOwners49173,waitProfiles49173}from '../../wait-thread-roster/profiles/build49173.mjs';import{attributionOwner49173}from '../../cross-task-attribution/profiles/build49173.mjs';import{reasoningOwners49173}from '../../reasoning-retention/profiles/build49173.mjs';
+export function receiptOwners49173(root){return{send:waitOwners49173(root),conversation:attributionOwner49173(root),dynamic:{file:path.join(root,'webview/assets/async/509236.6d399853fc.js'),id:'JWE2',parameters:['e','t','n']},turn:reasoningOwners49173(root).turn,projection:{file:path.join(root,'webview/assets/async/509236.6d399853fc.js'),id:'hghR',parameters:['e','t','n']}}}
+export function runBuild49173({root,command,buildHelper,conversationHelpers,mainHelpers,currentMainHandlers}){
+ const o=receiptOwners49173(root),entries=[],add=(owner,pairs)=>entries.push({owner,source:readRendererModule(owner),pairs});
  // Keep the send's transcript slot when the host folds a completed turn.
  // This list controls display projection only. It never calls or enables a tool.
  const transcript={...o.turn,id:'Udxq'};
@@ -20,7 +20,7 @@ export function runBuild48034({root,command,buildHelper,conversationHelpers,main
  for(const contract of ['n.d(t,{m:()=>T})','T.Root=w','T.Content=A','T.Trigger=O','disableHoverableContent:!n'])one(hover,contract);
  const projection=readRendererModule(o.projection);for(const s of['type:"dynamic-tool-call",callId:e.id,namespace:e.namespace,tool:e.tool,arguments:e.arguments,success:"failed"!==e.status&&e.success',"a.contentItems="])one(projection,s);
  for(const[index,target]of o.send.entries()){
-  const p=waitProfiles48034[index],send={jsx:'MTKoutboundJsx',genericRender:'MTKoutboundGeneric',normalize:'MTKoutboundNormalize',hostBridge:'MTKoutboundBus',routeFlag:'MTKoutboundRouteFlag',newRoute:'MTKoutboundNewRoute',oldRoute:'MTKoutboundOldRoute'};
+  const p=waitProfiles49173[index],send={jsx:'MTKoutboundJsx',genericRender:'MTKoutboundGeneric',normalize:'MTKoutboundNormalize',hostBridge:'MTKoutboundBus',routeFlag:'MTKoutboundRouteFlag',newRoute:'MTKoutboundNewRoute',oldRoute:'MTKoutboundOldRoute'};
   let helper=buildHelper(send,true,false,undefined,true);
   const before='let r=n.hostId==null||n.hostId==="local"?MTKoutboundLocalThreadKey(n.threadId):MTKoutboundRemoteThreadKey(n.threadId),i=t.get(MTKoutboundTaskAtom,r),';
   one(helper,before);helper=helper.replace(before,()=> 'let r=MTKoutboundUseTitle(MTKoutboundThreadAtom,{hostId:n.hostId??"local",threadId:n.threadId}),i=r==null?null:{kind:"local",summary:r.summary},');

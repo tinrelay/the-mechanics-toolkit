@@ -1,13 +1,13 @@
 import path from "node:path";
 import {readRendererModule, writeRendererModule} from "../../../src/renderer-module.mjs";
-import {rosterOwner48034} from "../../agent-roster/profiles/build48034.mjs";
+import {rosterOwner49173} from "../../agent-roster/profiles/build49173.mjs";
 const owner=(root,file,id)=>({file:path.join(root,"webview/assets/async",file),id,parameters:["e","t","n"]});
-export const reasoningOwners48034=root=>({turn:owner(root,"509236.9d5822ab29.js","Cpc6"),activity:owner(root,"509236.9d5822ab29.js","IrVX"),unified:owner(root,"509236.9d5822ab29.js","crOc"),disclosure:owner(root,"509236.9d5822ab29.js","fxh3"),disclosureState:{...owner(root,"509236.9d5822ab29.js","iUFZ"),parameters:["e","t","n"]}});
+export const reasoningOwners49173=root=>({turn:owner(root,"509236.6d399853fc.js","Cpc6"),activity:owner(root,"509236.6d399853fc.js","IrVX"),unified:owner(root,"509236.6d399853fc.js","crOc"),disclosure:owner(root,"509236.6d399853fc.js","fxh3"),disclosureState:{...owner(root,"509236.6d399853fc.js","iUFZ"),parameters:["e","t","n"]}});
 const header='function rt(e){';
 const collapse='policy:ah,collapsed:tX,onSetCollapsed:t0';
-export const build48034={turn:{ownerFunction:header,decisionBefore:'showFullTranscript:nv}=e,nE=',decisionAfter:'showFullTranscript:nv}=e,MTKreasoningRetained=MTKuseReasoningRetention(tw),nE=',owner:collapse,appliedOwner:'policy:MTKreasoningRetained&&ah==="automatic"?"prefer-open":ah,collapsed:tX,onSetCollapsed:t0'}};
-export function runBuild48034({root,command,reasoningHook}){
- const o=reasoningOwners48034(root),p=build48034.turn;
+export const build49173={turn:{ownerFunction:header,decisionBefore:'showFullTranscript:nv}=e,nE=',decisionAfter:'showFullTranscript:nv}=e,MTKreasoningRetained=MTKuseReasoningRetention(tw),nE=',owner:collapse,appliedOwner:'policy:MTKreasoningRetained&&ah==="automatic"?"prefer-open":ah,collapsed:tX,onSetCollapsed:t0'}};
+export function runBuild49173({root,command,reasoningHook}){
+ const o=reasoningOwners49173(root),p=build49173.turn;
  const activity=readRendererModule(o.activity);
  one(activity,'b:()=>_');
  one(activity,'function _(e,t,n,r){return t&&"force-open"!==r&&"working"!==e&&"interrupted"!==e?b(n??"automatic"===r):{kind:"inline"}}');
@@ -19,7 +19,7 @@ export function runBuild48034({root,command,reasoningHook}){
  let source=readRendererModule(o.turn);one(source,'u=n("PsLZ")');one(source,'conversationId:tw,hostId:tS,readerActivation:tN,historyEntityKey:tM,turnSearchKey:tD,turnId:tL');
  const helper=reasoningHook('u'),applied=source.includes(helper)&&source.includes(p.decisionAfter)&&source.includes(p.appliedOwner);
  if(!applied){if(source.includes('MTKuseReasoning'))throw Error('Partial reasoning module patch');for(const fragment of[p.ownerFunction,p.decisionBefore,p.owner])one(source,fragment);
- if(command==='apply'){if(!readRendererModule(rosterOwner48034(root)).includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze('))throw Error('Reasoning retention requires agent-roster');source=source.replace(p.ownerFunction,()=>helper+p.ownerFunction).replace(p.decisionBefore,()=>p.decisionAfter).replace(p.owner,()=>p.appliedOwner);writeRendererModule(o.turn,source)}}
+ if(command==='apply'){if(!readRendererModule(rosterOwner49173(root)).includes('globalThis.__MTK_AGENT_ROSTER__=Object.freeze('))throw Error('Reasoning retention requires agent-roster');source=source.replace(p.ownerFunction,()=>helper+p.ownerFunction).replace(p.decisionBefore,()=>p.decisionAfter).replace(p.owner,()=>p.appliedOwner);writeRendererModule(o.turn,source)}}
  let unified=readRendererModule(o.unified);
  for(const fragment of ['i=n("PsLZ")','I=n("iUFZ")','isTurnInProgress:x,activityDisclosureScope:N,unit:D','canAnimateTool:H,conversationId:q,hostId:B,conversationDetailLevel:W,isTurnCancelled:K'])one(unified,fragment);
  // Stock now owns a scope-aware group hook. Keep its state and track manual folds with

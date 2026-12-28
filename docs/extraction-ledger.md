@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1218.51550` / `48034` | 19 default, 20 with preserved Computer Use | Supervised 20-patch upgrade passed. Installed notice helper verified by isolated replay. |
+| macOS ARM64 application | `26.1218.102019` / `49173` | 19 default, 20 with preserved Computer Use | Initial 20-patch upgrade live. TinRelay timestamp correction awaits live qualification. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,17 +40,18 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.52 targets build `48034` with stock CLI `0.180.0-alpha.5.1`.
+TMTK 0.2.53 targets build `49173` with stock CLI `0.180.0-alpha.5.1`.
 The ARM64 upgrade preserves the qualified 1002408 Computer Use helper.
 The vendor 1002638 helper closed before answering the isolated IPC check.
-Only the native instruction helper changed from 0.2.51. The installed
-catalog still delivered local descriptions, and replay of the installed
-helper verified that acknowledged variants stay quiet. The app-context
-builder fingerprint and renderer archive stayed identical.
+The sidebar now uses different local names for pending and unified
+entries. Guard the pending archive callback by client thread ID. For a
+unified entry prefer the conversation ID and fall back to its thread key.
+Check both rename and archive callbacks independently. The vendor also
+changed pin handling while a chat acquires its permanent ID.
 
-On 0.2.51, native window capture and dedicated Chrome access passed after restart.
-The existing named chat reported 475,000 usable tokens. The operator
-confirmed card placement after the turn finished.
+The app-context fingerprint matches 48034. Tool notices still track known
+wording per tool. The 0.2.52 fix remains relevant because the packaged
+`open_in_codex` builder still varies its wording with Pages availability.
 
 The renderer keeps the turn policy inside the component that receives
 the host catalog. Bind reasoning retention there and apply the outbound
@@ -59,6 +60,12 @@ The completed-command projection shares a chunk with the turn and history
 components. Read the current file when changing the projection so earlier
 component edits survive. Preserve the send’s transcript slot when folding
 a turn and align the outgoing TinRelay body with its label in both layouts.
+
+The native TinRelay observer supplies the original local observation time
+when a turn first loads. A delayed lookup must preserve that time across
+restart and hoisting. Existing turn records keep their saved timestamps.
+The [presentation notes](../patches/tinrelay-pointer-presentation/README.md)
+describe the file and memory paths.
 
 The [terminal shortcut](../patches/terminal-toggle/) still invokes an
 open/focus action. Hiding the tab on a second press remains unverified.
@@ -72,7 +79,7 @@ the current renderer owners. A turn subscribes to native item details for task s
 commands independently of whether a collapsed activity child mounts. Native transcript order
 still determines task-card placement. The stdio route for local task messaging remains in place.
 
-The 48034 CLI fixture verified 475,000 usable tokens on named Astra 6.3 cold
+The 49173 CLI fixture verified 475,000 usable tokens on named Astra 6.3 cold
 resume, 258,400 on anonymous and other-model controls, and automatic compaction.
 The packaged sender retains its version-gated `retain: true` and adds
 `kind: "delegation"` for compatible servers. General unmarked-output retention and handled-input replay remain separate questions.
