@@ -15,6 +15,40 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.54 — Desktop 49173
+
+The 21-patch upgrade uses the same vendor ZIP as 0.2.53 and includes the TinRelay timestamp correction,
+the preserved Computer Use helper and `video-clock`. It passed composed
+and repacked probes, byte-identical reapplication, the binding audit,
+archive integrity and strict signature verification. The native archive
+matched the 0.2.53 timestamp correction.
+Only the registry and four player chunks changed in the renderer JavaScript.
+
+| Installed 21-patch artifact | SHA-256 |
+| --- | --- |
+| Native archive | `4df383818eb5c5358921836cbd24c1f002f2aa5eea25570795ab8239b6265f9d` |
+| Renderer archive | `d7ed0a5da77af9890aa1652f0b033e52f5334851d49c8df855141b631fcef1e8` |
+
+The disposable renderer probe exercised the player and clock in all four
+lazy chunks. In a local Chrome fixture on macOS, the extracted Markdown
+player and bundled React ran against a 60 fps H.264 clip with surrounding
+UI dependencies stubbed. The media stream had frames at 4.800000 and
+4.816667 seconds. Paused seeks showed `0:04.800` and `0:04.817`. A seek
+to 4.825 displayed `0:04.817`, matching the presented frame. Repeated
+seeks, play/pause and the player's arrow-key handler passed. The clock
+width stayed constant in that fixture.
+
+**Live upgrade accepted.** The supervisor reached renderer readiness
+in 13.0 seconds without rescue. Both archive hashes, integrity checks,
+the strict signature and all 3,646 installed files matched the signed
+candidate. The renderer registered `videoClock` version 1, and the
+operator accepted the embedded player on a 60 fps clip.
+
+The individual frame comparisons above came from the isolated fixture.
+Narrow and fullscreen layouts were not separately measured in Desktop.
+The TinRelay correction is installed. Its delayed first display remains
+verified by the packaged tests only.
+
 ## TMTK 0.2.53 — Desktop 49173
 
 The December 28 macOS ARM64 offer is
@@ -85,7 +119,7 @@ renderer matched byte for byte. Of 1,015 entries in the native archive,
 only the startup module changed. Its diff was confined to the TinRelay
 observer and lookup code. The signing identity and helper stayed the same.
 Delayed first display, restart before first display and a failed cache
-write passed in the packaged probe. **Live timestamp verification is pending.**
+write passed in the packaged probe. The fix was adopted with 0.2.54.
 Check a new send with the source chat in the background, open it in a later minute
 and verify the time and order with **Worked** collapsed.
 

@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1218.102019` / `49173` | 19 default, 20 with preserved Computer Use | Initial 20-patch upgrade live. TinRelay timestamp correction awaits live qualification. |
+| macOS ARM64 application | `26.1218.102019` / `49173` | 19 default, 21 with preserved Computer Use and video clock | Supervised 21-patch upgrade and live embedded video accepted. Delayed TinRelay display tested in fixtures. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,7 +40,7 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.53 targets build `49173` with stock CLI `0.180.0-alpha.5.1`.
+TMTK 0.2.54 targets build `49173` with stock CLI `0.180.0-alpha.5.1`.
 The ARM64 upgrade preserves the qualified 1002408 Computer Use helper.
 The vendor 1002638 helper closed before answering the isolated IPC check.
 The sidebar now uses different local names for pending and unified
@@ -78,6 +78,12 @@ The hot roster, room palette, protected menus, named waits and manual reasoning 
 the current renderer owners. A turn subscribes to native item details for task sends and TinRelay
 commands independently of whether a collapsed activity child mounts. Native transcript order
 still determines task-card placement. The stdio route for local task messaging remains in place.
+
+The optional [video clock](../patches/video-clock/) targets the four
+`dKxO` copies of the Markdown player in macOS 49173. It adds one patch
+to the selected fleet. All four copies must match before any writes.
+The [macOS runbook](../qualification/macos.md) records the frame-level
+tests and live acceptance separately.
 
 The 49173 CLI fixture verified 475,000 usable tokens on named Astra 6.3 cold
 resume, 258,400 on anonymous and other-model controls, and automatic compaction.

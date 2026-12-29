@@ -64,6 +64,11 @@ const definitions = [
     requires: ["agent-roster"]
   },
   {
+    name: "video-clock",
+    script: "patches/video-clock/patch.mjs",
+    probe: "test/video-clock.test.mjs"
+  },
+  {
     name: "terminal-toggle",
     script: "patches/terminal-toggle/patch.mjs",
     probe: "test/terminal-toggle.test.mjs"

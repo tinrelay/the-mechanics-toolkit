@@ -1,10 +1,28 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.53` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.54` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.54
+
+The macOS ARM64 target stays at Desktop `26.1218.102019` / `49173`.
+To enable the [video clock](patches/video-clock/), add `"video-clock"`
+once to your local `enabledPatches` array. The default example still
+selects 19 patches. The tested 21-patch configuration also selects
+`macos-computer-use-service` and preserves the existing qualified helper
+as described below. Keep your signing identity and other settings.
+
+Stage from the pristine ZIP and restart under supervision. The native
+archive matches the corrected 0.2.53 build. Use the renderer archive
+hash in the [macOS runbook](qualification/macos.md) to distinguish them.
+
+Pause an embedded video and scrub. The elapsed time and duration should
+show three decimal places. Allow the frame to settle after a seek. The
+clock follows the playhead until the player reports a presented frame.
+Playback controls and seek increments are unchanged.
 
 ## 0.2.53
 

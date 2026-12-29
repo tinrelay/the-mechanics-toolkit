@@ -21,13 +21,16 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.53` targets macOS Desktop `26.1218.102019` / build `49173`.
-The 20-patch upgrade keeps the [Computer Use helper](patches/macos-computer-use-service/)
-from an existing qualified installation and requires the same local signing identity.
-The [initial live upgrade](qualification/macos.md) passed protected and ordinary
-menu checks. Outgoing TinRelay cards now use the time the local observer saw
-the accepted send, even when the sender opens the chat later. The correction
-passed packaged tests and awaits a live check after restart.
+TMTK `0.2.54` targets macOS Desktop `26.1218.102019` / build `49173`.
+Add `video-clock` to `enabledPatches` for millisecond timestamps in chat
+videos. On a paused clip, the [clock](patches/video-clock/) shows the
+presented frame time when available. A seek to 4.825 seconds can show
+`0:04.817` if that is the frame on screen.
+
+The [live 21-patch upgrade](qualification/macos.md) included the clock,
+the TinRelay timestamp correction and the previously qualified
+[Computer Use helper](patches/macos-computer-use-service/). Preserving
+that helper requires the same local signing identity.
 
 **Terminal shortcut.** On 45005 the shortcut opened or focused a right-hand terminal
 tab and left it open on a second press. Build 49173 still calls the stock open/focus action.
@@ -60,7 +63,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1218.102019`, build `49173` | [Initial upgrade live, timestamp fix awaiting restart](qualification/macos.md). |
+| macOS ARM64 application | `26.1218.102019`, build `49173` | [21-patch upgrade adopted, embedded video clock accepted](qualification/macos.md). |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |
@@ -151,6 +154,7 @@ evidence, configuration, and non-goals.
 | [Reasoning retention](patches/reasoning-retention/) | Keeps completed reasoning open for opted-in exact task IDs while preserving manual collapse. |
 | [Model identity guard](patches/model-identity-guard/) | Blocks input when a pinned task silently changes model or reasoning effort. |
 | [Task attention policy](patches/task-attention-policy/) | Mutes selected ordinary completion notifications without hiding failures or output. |
+| [Video clock](patches/video-clock/) | Optional macOS Markdown player clock shows the presented frame time in milliseconds while playing, paused or scrubbing. |
 | [Terminal toggle](patches/terminal-toggle/) | Enables the shortcut in editable fields. The macOS action opens or focuses the tab. Hiding it failed on 45005. |
 | [TinRelay presentation](patches/tinrelay-pointer-presentation/) | Renders verified incoming and accepted outgoing TinRelay correspondence in the conversation. |
 | [macOS menu title](patches/macos-menu-title/) | Restores `Codex` as the leading macOS application-menu label. |
