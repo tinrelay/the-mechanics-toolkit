@@ -1,16 +1,16 @@
 import {hasVideoClock} from "../../video-clock/owners.mjs";
 import {instructionAsset} from '../../app-context-override/transform.mjs';
-import {terminalKeyboardOwners49173} from '../../terminal-toggle/profiles/build49173.mjs';
-import path from 'node:path';import fs from 'node:fs';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset}from '../../../src/main-process-asset.mjs';import{runtimeOwner49173}from '../../runtime-json-reload/profiles/build49173.mjs';import{rosterOwner49173}from '../../agent-roster/profiles/build49173.mjs';import{modelOwner49173}from '../../model-identity-guard/profiles/build49173.mjs';import{attributionOwner49173}from '../../cross-task-attribution/profiles/build49173.mjs';import{reasoningOwners49173}from '../../reasoning-retention/profiles/build49173.mjs';import{waitOwners49173}from '../../wait-thread-roster/profiles/build49173.mjs';
-export function registryOwners49173(root){return{runtime:runtimeOwner49173(root),app:rosterOwner49173(root),model:modelOwner49173(root),conversation:attributionOwner49173(root),turn:reasoningOwners49173(root).turn,tools:waitOwners49173(root)}}
-export function runBuild49173({root,command,bootstrap}){
- const o=registryOwners49173(root),native=fs.readFileSync(mainProcessAsset(root),'utf8'),entries=[];
+import {terminalKeyboardOwners49946} from '../../terminal-toggle/profiles/build49946.mjs';
+import path from 'node:path';import fs from 'node:fs';import{readRendererModule,writeRendererModule}from '../../../src/renderer-module.mjs';import{mainProcessAsset}from '../../../src/main-process-asset.mjs';import{runtimeOwner49946}from '../../runtime-json-reload/profiles/build49946.mjs';import{rosterOwner49946}from '../../agent-roster/profiles/build49946.mjs';import{modelOwner49946}from '../../model-identity-guard/profiles/build49946.mjs';import{attributionOwner49946}from '../../cross-task-attribution/profiles/build49946.mjs';import{reasoningOwners49946}from '../../reasoning-retention/profiles/build49946.mjs';import{waitOwners49946}from '../../wait-thread-roster/profiles/build49946.mjs';
+export function registryOwners49946(root){return{runtime:runtimeOwner49946(root),app:rosterOwner49946(root),model:modelOwner49946(root),conversation:attributionOwner49946(root),turn:reasoningOwners49946(root).turn,tools:waitOwners49946(root)}}
+export function runBuild49946({root,command,bootstrap}){
+ const o=registryOwners49946(root),native=fs.readFileSync(mainProcessAsset(root),'utf8'),entries=[];
  if(command==='check'&&!readRendererModule(o.runtime).includes('function MTKinstallRuntimeJsonReload(')){
   const source=readRendererModule(o.runtime);if(!source.includes('let s=r.getInstance();s.initialize(),d.d(a,{},{J:function(e,a,d){'))throw Error('Unknown pristine registry runtime');
   for(const owner of[o.app,o.model,o.conversation,o.turn,...o.tools])readRendererModule(owner);
   return{state:'needs-apply',apiVersion:1,packages:[],targets:[path.relative(root,o.runtime.file)]};
  }
- for(const owner of terminalKeyboardOwners49173(root))if(!readRendererModule(owner).includes(owner.after))throw Error('Registry requires composed terminal owner');
+ for(const owner of terminalKeyboardOwners49946(root))if(!readRendererModule(owner).includes(owner.after))throw Error('Registry requires composed terminal owner');
  const reg=(name,descriptor)=>`globalThis.__MTK_PATCH_REGISTRY__?.register?.("${name}",${descriptor});`;
  const add=(owner,markers,registrations)=>{const source=readRendererModule(owner);for(const marker of markers)if(!source.includes(marker))throw Error('Registry requires composed module '+marker);entries.push({owner,source,registrations})};
  add(o.runtime,['function MTKinstallRuntimeJsonReload('],[reg('runtimeJsonReload','{version:2,files:["agent-roster.json"]}')]);

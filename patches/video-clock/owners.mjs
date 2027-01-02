@@ -1,6 +1,6 @@
 import {readRendererModule} from "../../src/renderer-module.mjs";
 import path from "node:path";
-import {matchesBuild49173} from "../runtime-json-reload/profiles/build49173.mjs";
+import {matchesBuild49946} from "../runtime-json-reload/profiles/build49946.mjs";
 
 // The same lazy Markdown player is bundled in four chunks with different bindings.
 const variants = [
@@ -12,7 +12,7 @@ const variants = [
 ];
 
 export function players(root) {
-  if (!matchesBuild49173(root)) throw Error("Unknown Markdown video player build");
+  if (!matchesBuild49946(root)) throw Error("Unknown Markdown video player build");
   return variants.map(([chunk, hash, jsx, react, ref, src, duration, intl, label, output]) => {
     return {
       file: path.join(root, "webview/assets/async", chunk + ".js"), id: "dKxO",

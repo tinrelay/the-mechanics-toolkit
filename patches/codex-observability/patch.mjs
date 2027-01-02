@@ -60,9 +60,9 @@ function patchMain(value) {
 }
 
 function mainProfile(value) {
-  if (value.includes('ev=new af;ev.add(er),ev.add(ep)')) {
-    for(const contract of ['ev=new af;ev.add(er),ev.add(ep)', 'await tA.app.whenReady(),', 'eg("main app.whenReady resolved",eS)']) {
-      if(count(value,contract)!==1)throw Error("Upstream changed: build-49173 app-ready owner");
+  if (value.includes('ev=new ad;ev.add(er),ev.add(ep)')) {
+    for(const contract of ['ev=new ad;ev.add(er),ev.add(ep)', 'await tA.app.whenReady(),', 'eg("main app.whenReady resolved",eS)']) {
+      if(count(value,contract)!==1)throw Error("Upstream changed: build-49946 app-ready owner");
     }
     return {helperOwner:mainLoggerOwner(value)[0],startup:'eg("main app.whenReady resolved",eS)',electron:"tA",disposers:"ev"};
   }

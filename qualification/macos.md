@@ -15,6 +15,70 @@ This document contains two related qualifications with separate conclusions:
 Do not report a rescued patchset launch as a patchset pass. Do not report a clean patchset launch as
 proof of the supervisor's Terminal rescue path.
 
+## TMTK 0.2.55 — Desktop 49946
+
+**Static stage and supervised upgrade passed.** The January 1 macOS
+ARM64 offer is [26.1218.151242 / 49946](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.151242.zip).
+The 746,941,524-byte ZIP passed Sparkle Ed25519 verification. The
+pristine application passed strict signature verification, stapled
+notarization and both archive integrity checks.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| ZIP | `ca37ef76582607f1d90ee4e5d01a9c190f764894a37cd8474b3563d07c7137ee` |
+| Vendor native archive | `f269f23cb75e3468e53f619578c471394494be22df21313d11aacb0a66ec9770` |
+| Vendor renderer archive | `47ca92a55e959974bda927bb02f1229f0216e62399091733ec29ef09a50f92a2` |
+| Staged 21-patch native archive | `5bec8dfbc8c4c0ad90c36768901b176cf932a2a470f5c78f18c573020fbf29d0` |
+| Staged 21-patch renderer archive | `45a1f51a510c97bf267a8d7ccdccd0c422b95a1a0c10a910d93898f15ecb8e66` |
+
+The upgrade includes the optional video clock and preserved Computer Use
+helper. Composed probes passed before and after repacking. Reapplication
+was byte-identical. Both archive integrity checks and strict signature
+verification passed. The binding audit checked 34 changed modules in
+16 files. All 242 added import references resolved, with no new
+unbound names or duplicate patch bindings. The default 19-patch
+configuration was not staged separately.
+
+Startup moved to module `91551`. The app-context fingerprint matches
+49173. The packaged notice test replayed both known Pages descriptions
+across reload and alerted on unseen wording. The transcript fixtures
+kept the task send ahead of its reply and the outgoing TinRelay card
+above **Worked**. The layout fixture matched 49173 byte for byte.
+The four video player copies passed their packaged tests.
+
+The vendor 1002638 helper closed before answering an isolated ping.
+The preserved 1002408 helper answered `CodexComputerUseIPC-5`. The
+staged helper matched the installed and canonical copies. Signing
+requirements were unchanged. The staged Node binary matches the new
+package. The stock CLI `0.180.0-alpha.5.1` is byte-identical to 49173.
+
+The isolated App Server test used a local mock endpoint and Astra
+metadata from a 0.180.0 catalog. Named cold resume reported 475,000
+usable tokens. Anonymous and other-model controls reported 258,400.
+Automatic compaction ran on the request after 460,000 simulated tokens.
+An older client's cache omitted the target model during staging.
+Check the effective window on a live cold resume, especially if multiple
+clients refresh the same cache.
+
+**Live results.** Renderer readiness took 15.9 seconds from launch.
+No rescue or rollback occurred. The installed archives, both integrity
+checks, strict signature and all 3,646 file and link entries matched the
+signed candidate. The existing named Astra 6.3 chat reported 475,000
+usable tokens after restart.
+
+A native task send appeared above its acknowledgment. A TinRelay
+self-ping was accepted, routed and received. The active turn showed
+one left-aligned outgoing card above one right-aligned return with
+matching minute timestamps. Screen capture and menu control worked
+through Computer Use. The separate Chrome extension opened, read and
+closed a test tab. The three configured task tool descriptions matched
+the live catalog. The room mark, sidebar colors and video clock registration
+were present.
+
+The completed-turn ordering check used the packaged replay fixture.
+The live turn was still in progress during inspection. Frame-level video
+playback evidence carries forward from 49173 with the same player code.
+
 ## TMTK 0.2.54 — Desktop 49173
 
 The 21-patch upgrade uses the same vendor ZIP as 0.2.53 and includes the TinRelay timestamp correction,

@@ -1,10 +1,28 @@
 # Upgrading The Mechanic's Toolkit
 
-TMTK `0.2.54` is source-only. Use an exact published toolkit revision and inspect the official
+TMTK `0.2.55` is source-only. Use an exact published toolkit revision and inspect the official
 package's **inner** Codex Desktop version and build before staging. An outer MSIX, DEB, or RPM
 version alone is not a generated-JavaScript compatibility claim. The
 [current build matrix](docs/extraction-ledger.md#current-build-matrix) and platform runbooks own
 the evidence; Git history holds older port instructions.
+
+## 0.2.55
+
+Use the [full macOS ARM64 ZIP](https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.151242.zip)
+for Desktop `26.1218.151242` / `49946`. Keep the 49173 roster, overrides,
+acknowledgments and signing identity. The bundled CLI and app-context
+wording are unchanged. The startup module and several renderer filenames
+changed, so stage from pristine vendor files with the new profiles.
+
+Keep `video-clock` in `enabledPatches` if you use the embedded frame clock.
+The 21-patch upgrade also selects `macos-computer-use-service` with
+`"preserveInstalledComputerUse": true`. It requires the previously qualified
+helper and matching local signer. This path does not qualify a fresh helper.
+
+After supervised restart, open an existing named chat and check its effective
+context window. Test native messaging, a TinRelay round trip after activity
+collapses, Computer Use and Chrome. Pause and seek an embedded video if
+the clock is enabled. See [macOS qualification](qualification/macos.md).
 
 ## 0.2.54
 

@@ -21,27 +21,27 @@ Compatibility belongs to an exact Desktop build and platform package, not a near
 The detailed evidence and residual boundaries live in the platform runbooks and
 [extraction ledger](docs/extraction-ledger.md).
 
-TMTK `0.2.54` targets macOS Desktop `26.1218.102019` / build `49173`.
+TMTK `0.2.55` targets macOS Desktop `26.1218.151242` / build `49946`.
 Add `video-clock` to `enabledPatches` for millisecond timestamps in chat
 videos. On a paused clip, the [clock](patches/video-clock/) shows the
 presented frame time when available. A seek to 4.825 seconds can show
 `0:04.817` if that is the frame on screen.
 
-The [live 21-patch upgrade](qualification/macos.md) included the clock,
+The [qualified 21-patch upgrade](qualification/macos.md) carries forward the clock,
 the TinRelay timestamp correction and the previously qualified
 [Computer Use helper](patches/macos-computer-use-service/). Preserving
 that helper requires the same local signing identity.
 
 **Terminal shortcut.** On 45005 the shortcut opened or focused a right-hand terminal
-tab and left it open on a second press. Build 49173 still calls the stock open/focus action.
+tab and left it open on a second press. Build 49946 still calls the stock open/focus action.
 
 The stock `0.180.0-alpha.5.1` CLI receives task messages marked for retention
 with an explicit `delegation` kind. The local compaction repair remains inactive.
 
 [Model context preferences for named agents](patches/named-agent-context/) apply per-model
-limits to exact roster IDs on cold resume. The isolated 49173 test verified 475,000 usable
+limits to exact roster IDs on cold resume. The isolated 49946 test verified 475,000 usable
 tokens on a named Astra 6.3 chat, 258,400 on the controls and automatic compaction.
-The live 49173 check also reported 475,000 usable tokens.
+The live 49946 check also reported 475,000 usable tokens.
 
 On 40556 the direct Desktop MCP socket rejected locally signed ancestry during initial adoption. TMTK
 selects the stock bundled app-tools stdio server, preserving its native
@@ -63,7 +63,7 @@ did not emit; see [reasoning retention](patches/reasoning-retention/).
 
 | Platform package | Current Desktop target | Qualification boundary |
 | --- | --- | --- |
-| macOS ARM64 application | `26.1218.102019`, build `49173` | [21-patch upgrade adopted, embedded video clock accepted](qualification/macos.md). |
+| macOS ARM64 application | `26.1218.151242`, build `49946` | [21-patch upgrade adopted and verified](qualification/macos.md). |
 | Windows MSIX | `26.917.71314`, build `10954` | x64 and ARM64 tooling; ARM64 signed-package stage and genuine task-led supervised replacement opened a usable task. |
 | Ubuntu DEB | `26.917.71314`, build `10954` | `arm64` and `amd64` package support; ARM64 authenticated stage and direct install opened a usable task. Supervisor adoption on this build was not exercised. |
 | Fedora RPM | `26.911.61220`, build `9647` | `aarch64` and `x86_64` package support; AArch64 authenticated reconstruction, supervised adoption, and renderer readiness. |

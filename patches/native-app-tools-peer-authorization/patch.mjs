@@ -114,13 +114,13 @@ function ownerFor(profile, defaultAuthorizer) {
 function ownershipProfile(value) {
   const profiles = [
     {
-      owner: "", authorizer: "lW.z", helperAnchor: `let l$=tO.v("local-plugin-mcp")`,
+      owner: "", authorizer: "lj.z", helperAnchor: `let lN=tO.v("local-plugin-mcp")`,
       ownerPrefix: "callTool:e,listTools:t,readBrowserAccess:n,getBrowserSessionPipeKey:i,prepareTaskWorkspace:s,assignTaskProject:a,listTaskProjects:o,readTaskThread:l,token:c,mcpPeerAuthorizer:u,socketPeerAuthorizer:d=",
-      contracts: ['lW=r(85069)', '85069(e,t,r){"use strict";r.d(t,{v:()=>g,z:()=>m,l:()=>y})', 'function m(){return("darwin"===process.platform?w("browser-use"):null)', 'i=!n&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION', 't=f((0,a.join)(s,"native",h))', 'h="browser-use-peer-authorization.node"', 't.authorizeSocketPeer(n,i,"app-server"===e)', 'dynamic_app_tools_peer_rejected', 'reason:"missing-socket-file-descriptor"}:t.authorizeSocketPeer', 'w={enabled:p,command:a?.command??process.execPath,args:a?.args??[]', '...d?{args:[...a.args,"--require-browser-access"]}:{},env:function'],
+      contracts: ['lj=r(85069)', '85069(e,t,r){"use strict";r.d(t,{v:()=>g,z:()=>m,l:()=>y})', 'function m(){return("darwin"===process.platform?w("browser-use"):null)', 'i=!n&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION', 't=f((0,a.join)(s,"native",h))', 'h="browser-use-peer-authorization.node"', 't.authorizeSocketPeer(n,i,"app-server"===e)', 'dynamic_app_tools_peer_rejected', 'reason:"missing-socket-file-descriptor"}:t.authorizeSocketPeer', 'w={enabled:p,command:a?.command??process.execPath,args:a?.args??[]', '...d?{args:[...a.args,"--require-browser-access"]}:{},env:function'],
       computerUseOwners: [
-        'async function({apiImpl:e,sessionPipeKey:t}){let r,n=lW.z();',
-        'async function({services:e,pipePath:t=gp.v(),socketPeerAuthorizer:r=lW.z()})',
-        'b=await fc({sessionPipeKey:i,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:lW.z()})'
+        'async function({apiImpl:e,sessionPipeKey:t}){let r,n=lj.z();',
+        'async function({services:e,pipePath:t=gu.v(),socketPeerAuthorizer:r=lj.z()})',
+        'b=await fa({sessionPipeKey:i,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:lj.z()})'
       ],
       // The direct MCP binding rejects the locally signed Desktop ancestry. Without its
       // advertisement, stock Core uses the bundled codex_app stdio server instead.

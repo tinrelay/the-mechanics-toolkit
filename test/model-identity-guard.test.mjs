@@ -3,22 +3,22 @@ import {parse} from "acorn";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import {matchesBuild49173} from "../patches/runtime-json-reload/profiles/build49173.mjs";
-import {build49173, modelOwner49173} from "../patches/model-identity-guard/profiles/build49173.mjs";
+import {matchesBuild49946} from "../patches/runtime-json-reload/profiles/build49946.mjs";
+import {build49946, modelOwner49946} from "../patches/model-identity-guard/profiles/build49946.mjs";
 import {readRendererModule} from "../src/renderer-module.mjs";
 
 const root = path.resolve(process.argv[2] ?? "");
 if (!process.argv[2]) throw new Error("usage: model-identity-guard.test.mjs EXTRACTED_ASAR_ROOT");
 const assets = path.join(root, "webview/assets");
-const moduleOwner = matchesBuild49173(root) ? modelOwner49173(root) : null;
+const moduleOwner = matchesBuild49946(root) ? modelOwner49946(root) : null;
 const owner = moduleOwner == null ? uniqueOwner(source => source.includes("function MTKinstallModelIdentityGuard(")) : {file: moduleOwner.file, source: readRendererModule(moduleOwner)};
 const rosterPolicy = owner.source.includes("function MTKmodelPinForTask(");
 const start = owner.source.indexOf(rosterPolicy ? "function MTKmodelPinForTask(" : 'const MTKmodelGuardStyleId=');
 const componentBoundary = owner.source.slice(start).match(/function [A-Za-z_$][\w$]*\(e\)\{let t=\(0,[A-Za-z_$][\w$]*\.c\)\(/);
 const end = moduleOwner != null ? parse(owner.source,{ecmaVersion:"latest"}).body.find(x=>x.type==="FunctionDeclaration"&&x.id?.name==="MTKuseModelIdentityGuard").end : componentBoundary == null ? -1 : start + componentBoundary.index;
 if (moduleOwner != null) {
-  assert.ok(owner.source.includes(build49173.appliedPublication), "loading clears the task publication until the effective model and effort are ready");
-  assert.ok(owner.source.includes(build49173.selectionOwner) && owner.source.includes(build49173.loadingGateOwner), "publication follows the effective selection and complete stock loading state");
+  assert.ok(owner.source.includes(build49946.appliedPublication), "loading clears the task publication until the effective model and effort are ready");
+  assert.ok(owner.source.includes(build49946.selectionOwner) && owner.source.includes(build49946.loadingGateOwner), "publication follows the effective selection and complete stock loading state");
 }
 assert.ok(start >= 0 && end > start, "model guard helper seam");
 const helper = owner.source.slice(start, end);

@@ -8,7 +8,7 @@ package hashes and operational receipts. Git history holds superseded ports.
 
 | Platform package | Current Desktop target | Fleet | Highest proved gate |
 | --- | --- | --- | --- |
-| macOS ARM64 application | `26.1218.102019` / `49173` | 19 default, 21 with preserved Computer Use and video clock | Supervised 21-patch upgrade and live embedded video accepted. Delayed TinRelay display tested in fixtures. |
+| macOS ARM64 application | `26.1218.151242` / `49946` | 19 default, 21 with preserved Computer Use and video clock | 21-patch upgrade verified after supervised restart. |
 | Windows MSIX | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 signed stage, genuine task-led supervised adoption, usable task, and visible roster/palette |
 | Ubuntu DEB | `26.917.71314` / `10954` | Prior 16-patch receipt | ARM64 authenticated stage, direct installation, usable task, and visible roster/palette; supervisor not exercised |
 | Fedora RPM | `26.911.61220` / `9647` | Prior 16-patch receipt | AArch64 authenticated stage, supervised adoption, renderer readiness, and focused live features |
@@ -40,10 +40,13 @@ No current macOS patch is disabled or installed differently by this cleanup.
 
 ## Fleet-wide evidence and limits
 
-TMTK 0.2.54 targets build `49173` with stock CLI `0.180.0-alpha.5.1`.
+TMTK 0.2.55 targets build `49946` with stock CLI `0.180.0-alpha.5.1`.
+Startup moved from module `21691` to `91551`. Recheck the app-ready
+callback, readiness writer, instruction builder and native peer imports
+together when this module changes.
 The ARM64 upgrade preserves the qualified 1002408 Computer Use helper.
 The vendor 1002638 helper closed before answering the isolated IPC check.
-The sidebar now uses different local names for pending and unified
+Since 49173 the sidebar uses different local names for pending and unified
 entries. Guard the pending archive callback by client thread ID. For a
 unified entry prefer the conversation ID and fall back to its thread key.
 Check both rename and archive callbacks independently. The vendor also
@@ -80,12 +83,12 @@ commands independently of whether a collapsed activity child mounts. Native tran
 still determines task-card placement. The stdio route for local task messaging remains in place.
 
 The optional [video clock](../patches/video-clock/) targets the four
-`dKxO` copies of the Markdown player in macOS 49173. It adds one patch
+`dKxO` copies of the Markdown player in macOS 49946. It adds one patch
 to the selected fleet. All four copies must match before any writes.
 The [macOS runbook](../qualification/macos.md) records the frame-level
 tests and live acceptance separately.
 
-The 49173 CLI fixture verified 475,000 usable tokens on named Astra 6.3 cold
+The 49946 CLI fixture verified 475,000 usable tokens on named Astra 6.3 cold
 resume, 258,400 on anonymous and other-model controls, and automatic compaction.
 The packaged sender retains its version-gated `retain: true` and adds
 `kind: "delegation"` for compatible servers. General unmarked-output retention and handled-input replay remain separate questions.

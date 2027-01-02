@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {matchesBuild49173} from '../runtime-json-reload/profiles/build49173.mjs';
+import {matchesBuild49946} from '../runtime-json-reload/profiles/build49946.mjs';
 import {namedAgentContextParams} from './runtime.mjs';
 
 export const transportBefore='throw new E.l("Codex app-server process is not available","transport-unavailable");this.ioStatsTracker.trackWritten(';
@@ -27,7 +27,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  const [command,argument]=process.argv.slice(2);
  if(!['check','apply'].includes(command)||!argument)throw Error('usage: named-agent-context/patch.mjs check|apply EXTRACTED_ASAR_ROOT');
  const root=path.resolve(argument);
- if(!matchesBuild49173(root))throw Error('Unsupported Desktop identity for named-agent-context');
+ if(!matchesBuild49946(root))throw Error('Unsupported Desktop identity for named-agent-context');
  const file=path.join(root,'.vite/build/app-server-host.js'),original=fs.readFileSync(file,'utf8');
  let result=transformNamedAgentContext(original);
  if(command==='apply'&&result.state==='needs-apply'){

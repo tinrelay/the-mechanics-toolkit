@@ -2,7 +2,7 @@ import {parse} from 'acorn';
 import {createHash} from 'node:crypto';
 import {instructionNoticeRuntime} from './notice-runtime.mjs';
 
-export const instructionAsset='.vite/build/early-bootstrap-601-25fd1694ab86a9a9.js';
+export const instructionAsset='.vite/build/early-bootstrap-601-393cae427ba07c6b.js';
 const expressionBefore='`<app-context>\n${t}\n</app-context>`';
 const expressionAfter='`<app-context>\n${MTKappContextFromFile(t)}\n</app-context>`';
 export const readyBefore='await tA.app.whenReady(),';
@@ -13,12 +13,12 @@ export function instructionOwner(source){
   const expressions=tree.body.filter(n=>n.type==='ExpressionStatement').flatMap(n=>n.expression.type==='SequenceExpression'?n.expression.expressions:[n.expression]);
   const registries=expressions.filter(n=>n.type==='AssignmentExpression'&&n.left.type==='MemberExpression'&&n.left.object.name==='exports'&&n.left.property.name==='modules').map(n=>n.right);
   const properties=registries.flatMap(n=>n.type==='ObjectExpression'?n.properties:[]);
-  const owners=properties.filter(n=>n.key.value===21691);
+  const owners=properties.filter(n=>n.key.value===91551);
   if(registries.length!==1||owners.length!==1||owners[0].value.type!=='FunctionExpression')throw Error('Upstream changed: native instruction owner is not unique');
   const owner=owners[0].value;
   if(owner.params.map(n=>n.name).join(',')!=='e,t,r')throw Error('Upstream changed: instruction owner parameters');
   const body=source.slice(owner.body.start+1,owner.body.end-1);
-  for(const marker of ['runMainAppStartup:()=>eGp','instructionOverrides:n','n?.desktopContextSection??','desktop:`<app-context>','hostedAutomationsEnabled:o=!1'])one(body,marker);
+  for(const marker of ['runMainAppStartup:()=>eGu','instructionOverrides:n','n?.desktopContextSection??','desktop:`<app-context>','hostedAutomationsEnabled:o=!1'])one(body,marker);
   return{owner,body,properties};
 }
 
@@ -26,8 +26,8 @@ export function instructionOwner(source){
 export function instructionFingerprint(source){
   const {owner}=instructionOwner(source),nodes=owner.body.body;
   const vars=new Map(nodes.filter(n=>n.type==='VariableDeclaration').flatMap(n=>n.declarations).map(n=>[n.id.name,n.init]));
-  const selected=['cL'].map(name=>{const node=vars.get(name);if(!node)throw Error('Upstream changed: missing instruction section '+name);return node});
-  const builder=nodes.find(n=>n.type==='FunctionDeclaration'&&n.id?.name==='cj');
+  const selected=['cM'].map(name=>{const node=vars.get(name);if(!node)throw Error('Upstream changed: missing instruction section '+name);return node});
+  const builder=nodes.find(n=>n.type==='FunctionDeclaration'&&n.id?.name==='cO');
   if(!builder)throw Error('Upstream changed: missing instruction builder');
   selected.push(builder);
   const values=[];

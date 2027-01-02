@@ -24,7 +24,7 @@ try {
       "production main process contains one observability bridge");
     assert.equal(suppliedSource.split(".add(await MTKobserveStart(").length - 1, 1,
       "production main process starts one observability bridge at app readiness");
-    if(suppliedSource.includes('ev=new af;ev.add(er),ev.add(ep)')){
+    if(suppliedSource.includes('ev=new ad;ev.add(er),ev.add(ep)')){
       const startup=suppliedSource.match(/eg\("main app\.whenReady resolved",eS\),[A-Za-z_$][\w$]*\.add\(await MTKobserveStart\(tA\.webContents\)\)/)?.[0];
       assert.ok(startup,"the observer follows the stock ready log");
       const events=[],disposer={add:value=>events.push(value)},webContents={};

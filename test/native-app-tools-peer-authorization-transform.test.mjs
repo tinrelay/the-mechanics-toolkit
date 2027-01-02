@@ -17,12 +17,12 @@ try {
   fs.mkdirSync(latestBuild, {recursive: true});
   const latestTarget = path.join(latestBuild, "main-fixture.js");
   fs.writeFileSync(latestTarget, [
-    'const modules={85069(e,t,r){"use strict";r.d(t,{v:()=>g,z:()=>m,l:()=>y});function m(){return("darwin"===process.platform?w("browser-use"):null)}function w(e){let n=false,i=!n&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION;let h="browser-use-peer-authorization.node",t=f((0,a.join)(s,"native",h));return r=>{let n=1;return null==n?{reason:"missing-socket-file-descriptor"}:t.authorizeSocketPeer(n,i,"app-server"===e)}}}};var lW=r(85069);let l$=tO.v("local-plugin-mcp");',
-    'const server=async function({callTool:e,listTools:t,readBrowserAccess:n,getBrowserSessionPipeKey:i,prepareTaskWorkspace:s,assignTaskProject:a,listTaskProjects:o,readTaskThread:l,token:c,mcpPeerAuthorizer:u,socketPeerAuthorizer:d=lW.z()}){};',
+    'const modules={85069(e,t,r){"use strict";r.d(t,{v:()=>g,z:()=>m,l:()=>y});function m(){return("darwin"===process.platform?w("browser-use"):null)}function w(e){let n=false,i=!n&&"1"===process.env.CODEX_BROWSER_USE_PEER_AUTHORIZATION;let h="browser-use-peer-authorization.node",t=f((0,a.join)(s,"native",h));return r=>{let n=1;return null==n?{reason:"missing-socket-file-descriptor"}:t.authorizeSocketPeer(n,i,"app-server"===e)}}}};var lj=r(85069);let lN=tO.v("local-plugin-mcp");',
+    'const server=async function({callTool:e,listTools:t,readBrowserAccess:n,getBrowserSessionPipeKey:i,prepareTaskWorkspace:s,assignTaskProject:a,listTaskProjects:o,readTaskThread:l,token:c,mcpPeerAuthorizer:u,socketPeerAuthorizer:d=lj.z()}){};',
     'function appToolsTransport(g,w,p){return{pipePath:g.pipePath,mcpBinding:w?.binding??null,verifyingIdentity:p.export({type:"spki",format:"der"}).toString("base64")}}',
-    'const browser=async function({apiImpl:e,sessionPipeKey:t}){let r,n=lW.z();};',
-    'const services=async function({services:e,pipePath:t=gp.v(),socketPeerAuthorizer:r=lW.z()}){};',
-    'async function apps(){let b=await fc({sessionPipeKey:i,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:lW.z()});}',
+    'const browser=async function({apiImpl:e,sessionPipeKey:t}){let r,n=lj.z();};',
+    'const services=async function({services:e,pipePath:t=gu.v(),socketPeerAuthorizer:r=lj.z()}){};',
+    'async function apps(){let b=await fa({sessionPipeKey:i,maxIncomingFrameBytes:8388608,maxOutgoingFrameBytes:0x4000000,socketPeerAuthorizer:lj.z()});}',
     'async function g({source:e,codexHome:t}){"darwin"===process.platform&&e;};',
     'var p=r(66711),f=r(16755);const forwarding={serviceNativePipePath:"darwin"===E.platform&&P?s().env[p.J]:null};',
     'const reasons=["dynamic_app_tools_peer_rejected"];',
@@ -45,7 +45,7 @@ try {
   const helper = parse(patched,{ecmaVersion:"latest",sourceType:"module"}).body.find(node =>
     node.type === "FunctionDeclaration" && node.id.name === "MTKnativeAppToolsPeerAuthorizer");
   assert.ok(helper, "the retained native authorizer is executable");
-  const load = Function("lW", patched.slice(helper.start,helper.end) + ";return MTKnativeAppToolsPeerAuthorizer");
+  const load = Function("lj", patched.slice(helper.start,helper.end) + ";return MTKnativeAppToolsPeerAuthorizer");
   for (const [result, expected] of [
     [{authorized:true,teamId:"OTHERTEAM1",signingIdentifier:"anything"},true],
     [{authorized:false,reason:"missing-code-signing-identity",teamId:"2DC432GLL2",signingIdentifier:"node"},true],

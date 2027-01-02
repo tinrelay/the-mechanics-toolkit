@@ -11,15 +11,15 @@ try {
   const legacy = path.join(build, "main-fixture.js");
   fs.writeFileSync(legacy, "export const fixture=true;");
   assert.equal(mainProcessAsset(root), legacy);
-  const next = path.join(build, "early-bootstrap-601-25fd1694ab86a9a9.js");
-  fs.writeFileSync(next, 'exports.ids=[601],exports.modules={};loadMain:function(){return Promise.resolve().then(()=>r(21691))};let eb1=tO.v("electron-message-handler");');
-  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({main: ".vite/build/early-bootstrap.js", version: "26.1218.102019", codexBuildNumber: "49173"}));
-  fs.writeFileSync(path.join(build, "early-bootstrap.js"), '80:"2a389aa2af9d5225",601:"25fd1694ab86a9a9"');
+  const next = path.join(build, "early-bootstrap-601-393cae427ba07c6b.js");
+  fs.writeFileSync(next, 'exports.ids=[601],exports.modules={};loadMain:function(){return Promise.resolve().then(()=>r(91551))};let ebY=tO.v("electron-message-handler");');
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({main: ".vite/build/early-bootstrap.js", version: "26.1218.151242", codexBuildNumber: "49946"}));
+  fs.writeFileSync(path.join(build, "early-bootstrap.js"), '80:"2a389aa2af9d5225",601:"393cae427ba07c6b"');
   fs.writeFileSync(path.join(build, "early-bootstrap-80-2a389aa2af9d5225.js"), 'let{loadMain:i}=await a.e(601).then(()=>a(72656)),{runMainAppStartup:o}=await i();e.startPreloadQuietPeriod(u),await o("startup-task"===eb)');
   assert.throws(() => mainProcessAsset(root), /ambiguous/, "mixed package owners are rejected");
   fs.rmSync(legacy);
   assert.equal(mainProcessAsset(root), next);
-  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({main:"other.js",version:"26.1218.102019",codexBuildNumber:"49173"}));
+  fs.writeFileSync(path.join(root, "package.json"), JSON.stringify({main:"other.js",version:"26.1218.151242",codexBuildNumber:"49946"}));
   assert.throws(() => mainProcessAsset(root), /unrecognized/, "an orphaned familiar chunk is not the entry owner");
   console.log("main-process asset ownership probe passed");
 } finally {
